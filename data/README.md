@@ -98,7 +98,7 @@ The observed visual acceptance rate was 90%. The assessment was qualitative, use
 
 ## 6. Training Representation
 
-Resample20 is the provisional primary training representation based on preliminary visual assessment. Final selection is subject to numerical validation and training performance. Original trajectories remain the reference representation. Resample25 is retained as a potential controlled experimental alternative.
+Resample20 is selected as the primary training representation based on numerical validation, preliminary visual assessment, complete character coverage, and reduced maximum trajectory length. Original trajectories remain the reference representation. Resample25 is retained as a potential controlled experimental alternative.
 
 ## 7. Dataset Partitioning
 
@@ -247,3 +247,72 @@ Record-level eligibility and exclusion manifests are generated in `data/processe
 Record-level manifests are excluded from version control.
 
 All automated dataset audit acceptance checks passed. The dataset decoder and validator also passed all 39 automated tests.
+
+## 13. Trajectory Preprocessing
+
+### 13.1 Coordinate Representation
+
+Absolute handwriting coordinates are converted into relative pen displacements. The first pen point is translated to the coordinate origin. Subsequent points represent horizontal and vertical movement relative to the preceding point. Movement between strokes is retained to preserve the spatial relationships between individual strokes. The original coordinate origin is retained as reconstruction metadata and is not supplied to the generative model.
+
+### 13.2 Normalization
+
+A shared root mean square scaling factor is calculated from horizontal and vertical displacements in the training partition. The artificial initial zero displacement of each trajectory is excluded from normalization fitting.
+
+|Parameter|Value|
+|---|---|
+|Normalization method|Shared root mean square|
+|Shared scaling factor|32.35177095500801|
+|Fitting partition|Training|
+|Fitting records|22,162|
+|Fitting pen movements|6,150,471|
+|Normalized training RMS|0.99999999909874|
+
+The same scaling factor is applied to both coordinate axes to preserve handwriting proportions. Validation and test trajectories use the training-derived scaling factor without modification.
+
+### 13.3 Model-Ready Features
+
+Each handwriting trajectory is represented as a Float32 array with shape `(number_of_points, 4)`.
+
+| Column | Feature      | Description                          |
+| ------ | ------------ | ------------------------------------ |
+| 0      | delta_x      | Normalized horizontal displacement   |
+| 1      | delta_y      | Normalized vertical displacement     |
+| 2      | stroke_end   | Binary stroke termination indicator  |
+| 3      | sequence_end | Binary sequence completion indicator |
+
+The sequence completion indicator is active only at the final pen point. All original stroke termination indicators are preserved.
+
+### 13.4 Reconstruction Validation
+
+Preprocessed trajectories are reconstructed by reversing the normalization and accumulating relative displacements. Coordinate calculations and reconstruction use Float64 precision. Model-ready features use Float32 precision to reduce training memory requirements.
+
+|Metric|Training|Validation|Testing|
+|---|---|---|---|
+|Records validated|22,162|2,747|2,726|
+|Successful reconstructions|22,162|2,747|2,726|
+|Maximum absolute coordinate error|0.00007863|0.00007615|0.00007741|
+|Mean absolute coordinate error|0.00000710|0.00000710|0.00000741|
+|Stroke preservation|100%|100%|100%|
+|Valid sequence termination|100%|100%|100%|
+
+All 27,635 eligible handwriting records satisfied the reconstruction tolerance of 0.001 dataset coordinate units. No eligible records were excluded during preprocessing. All 31 trajectory preprocessing unit tests and all 24 full-dataset preprocessing acceptance checks passed.
+
+### 13.5 Reproducibility
+
+Execute preprocessing validation from the project root:
+
+```
+python scripts/validate_preprocessing.py
+```
+
+Normalization parameters are stored in:
+
+`configs/normalization.json`
+
+Aggregate validation results are stored in:
+
+`reports/trajectory_preprocessing/summary.json`
+
+Partition fingerprints and individual trajectory fingerprints are verified before processing.
+
+Normalization parameters remain fixed throughout model training, validation, testing, and inference.
