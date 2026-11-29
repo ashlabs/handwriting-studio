@@ -102,14 +102,67 @@ Resample20 is the provisional primary training representation based on prelimina
 
 ## 7. Dataset Partitioning
 
-Dataset partitions must satisfy the following requirements:
+### 7.1 Partitioning Strategy
 
-- Training, validation, and test writers are mutually exclusive.
-- Original and derived representations of the same handwriting record remain within the same partition.
-- Dataset partition assignments are reproducible.
-- Data-dependent normalization parameters are calculated using training data only.
-- Character coverage is evaluated independently for each partition.
-- Additional evaluation prompts are reserved to assess unseen text generation.
+Writer-disjoint dataset partitioning prevents handwriting samples from the same writer from appearing across training, validation, and test partitions. Writer identifiers are allocated using a deterministic random generator with seed 42 and an allocation ratio of 80:10:10. All 27,635 eligible Resample20 records are retained.
+
+### 7.2 Final Partition Allocation
+
+| Metric                | Training | Validation | Testing |
+| --------------------- | -------- | ---------- | ------- |
+| Records               | 22,162   | 2,747      | 2,726   |
+| Writers               | 136      | 17         | 17      |
+| Distinct text prompts | 2,216    | 652        | 603     |
+| Distinct characters   | 86       | 86         | 86      |
+
+All primary partitions retain complete character coverage.
+
+### 7.3 Test Subsets
+
+Test records are classified according to target text exposure during model development.
+
+| Subset               | Records | Writers | Distinct Texts | Distinct Characters |
+| -------------------- | ------- | ------- | -------------- | ------------------- |
+| Familiar text        | 2,464   | 17      | 344            | 86                  |
+| Validation-only text | 6       | 4       | 6              | 36                  |
+| Unseen text          | 256     | 17      | 253            | 85                  |
+
+Familiar-text records contain target text present in the training partition.
+Validation-only text records contain target text present in validation but absent from training.
+Unseen-text records contain target text absent from both training and validation.
+The naturally occurring unseen-text subset supports content generalization assessment without requiring additional training record exclusions.
+The validation-only subset is retained for completeness but is insufficient for meaningful standalone statistical conclusions.
+
+### 7.4 Leakage Prevention
+
+Partition validation confirmed:
+
+- No writer overlap.
+- No record identifier overlap.
+- No exact trajectory hash overlap.
+- No unseen-text prompt exposure in training or validation.
+- Complete record conservation.
+- Mutually exclusive test subset assignments.
+
+Exact text comparison does not establish semantic novelty. Exact trajectory hashing does not detect near-duplicate trajectories. Data-dependent preprocessing parameters must be calculated exclusively from the training partition.
+
+### 7.5 Reproducibility
+
+Generate dataset partitions from the validated eligibility manifest:
+
+```
+python scripts/partition_dataset.py
+```
+
+Record-level partition manifests are stored in `data/processed/partitions/`
+
+Aggregate partition statistics, character coverage, configuration, and manifest fingerprints are stored in `reports/dataset_partitioning/`
+
+Record-level manifests are excluded from version control.
+
+All 21 partition generation acceptance checks and all 24 partitioning unit tests passed.
+
+Repeated partition generation produced identical report fingerprints, confirming deterministic partition allocation and serialization.
 
 ## 8. Serialization and Security
 

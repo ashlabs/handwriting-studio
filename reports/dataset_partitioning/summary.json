@@ -1,0 +1,83 @@
+{
+  "acceptance_checks": {
+    "all_records_preserved": true,
+    "all_test_records_classified": true,
+    "complete_training_character_coverage": true,
+    "deterministic_partitioning": true,
+    "familiar_text_testing_available": true,
+    "familiar_text_testing_record_count_matches": true,
+    "no_record_overlap": true,
+    "no_trajectory_overlap": true,
+    "no_unseen_text_exposure": true,
+    "no_writer_overlap": true,
+    "test_subsets_are_disjoint": true,
+    "testing_record_count_matches": true,
+    "testing_writer_count_matches": true,
+    "training_character_count_matches": true,
+    "training_record_count_matches": true,
+    "training_writer_count_matches": true,
+    "unseen_text_testing_available": true,
+    "unseen_text_testing_record_count_matches": true,
+    "validation_only_text_testing_record_count_matches": true,
+    "validation_record_count_matches": true,
+    "validation_writer_count_matches": true
+  },
+  "configuration": {
+    "random_seed": 42,
+    "testing_fraction": 0.1,
+    "training_fraction": 0.8,
+    "training_representation": "resample20",
+    "validation_fraction": 0.1
+  },
+  "eligible_record_count": 27635,
+  "input_manifest_sha256": "ebe140127834de84d17012074805a096528f9b47024eac0015c68ef2fd5a96c4",
+  "missing_unseen_text_characters": [
+    "%"
+  ],
+  "partition_manifest_sha256": {
+    "familiar_text_testing": "35ac6cd53dbc7bd37515aa77832d6ca0763fa3130d631ea10b2137a63d1726d3",
+    "testing": "b7cbb252310aa54b9a9c822925e3dc26a8f9a7589a2a7fb646b348c36e3c27bc",
+    "training": "d3abdefd00aca5e51405c05c1a5e1470c576031f78c083b110c8cd8f10fb6f21",
+    "unseen_text_testing": "13b4cc4db2baa4a90ce86a69aece3005487fcd7cadca07b8aad46f2b39fdc578",
+    "validation": "6971c2b811f07d06fd5ed33b8a76285c9e5889f67ebd6d7db5bb718a1c802e35",
+    "validation_only_text_testing": "587c6912ea6f85d52d7eee73d96554b2c0f7f9b356bed97a16505e02105c2df0"
+  },
+  "partitions": {
+    "familiar_text_testing": {
+      "distinct_characters": 86,
+      "distinct_texts": 344,
+      "records": 2464,
+      "writers": 17
+    },
+    "testing": {
+      "distinct_characters": 86,
+      "distinct_texts": 603,
+      "records": 2726,
+      "writers": 17
+    },
+    "training": {
+      "distinct_characters": 86,
+      "distinct_texts": 2216,
+      "records": 22162,
+      "writers": 136
+    },
+    "unseen_text_testing": {
+      "distinct_characters": 85,
+      "distinct_texts": 253,
+      "records": 256,
+      "writers": 17
+    },
+    "validation": {
+      "distinct_characters": 86,
+      "distinct_texts": 652,
+      "records": 2747,
+      "writers": 17
+    },
+    "validation_only_text_testing": {
+      "distinct_characters": 36,
+      "distinct_texts": 6,
+      "records": 6,
+      "writers": 4
+    }
+  }
+}
