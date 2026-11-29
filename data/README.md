@@ -382,3 +382,120 @@ Repeated execution produced identical configuration and report fingerprints. The
 The tokenizer supports only characters represented in the training vocabulary. Additional Unicode characters, accented letters, emojis, and unsupported punctuation are outside the supported character set.
 
 Successful tokenization establishes numerical text representation correctness but does not establish generated handwriting readability.
+
+## 15. Model-Ready Dataset and Batch Construction
+
+### 15.1 Processed Dataset Cache
+
+Validated handwriting records are transformed using the frozen character tokenizer and trajectory normalization parameters. Variable-length text and trajectory sequences are concatenated into contiguous numerical arrays. Offset arrays identify individual sample boundaries. Each partition is stored as a NumPy NPZ archive containing:
+
+|Array|Data type|Shape|
+|---|---|---|
+|text_tokens|Int64|(total_text_tokens,)|
+|text_offsets|Int64|(number_of_records + 1,)|
+|trajectory_features|Float32|(total_trajectory_points, 4)|
+|trajectory_offsets|Int64|(number_of_records + 1,)|
+
+Processed caches are loaded without allowing pickle deserialization.
+
+### 15.2 Cache Preparation Results
+
+|Metric|Training|Validation|Testing|
+|---|---|---|---|
+|Records|22,162|2,747|2,726|
+|Text tokens|430,650|52,991|52,797|
+|Trajectory points|6,172,633|719,836|738,087|
+|Minimum trajectory length|41|57|69|
+|Maximum trajectory length|801|645|650|
+|Cache size (MiB)|97.81|11.43|11.71|
+
+All 27,635 eligible records were retained. All 33 cache preparation acceptance checks passed.
+
+### 15.3 PyTorch Dataset
+
+The custom map-style PyTorch Dataset loads packed numerical arrays into memory and retrieves individual samples using sequence offsets. Each sample contains its partition index, text token identifiers, and normalized trajectory features. Returned tensors contain independent copies to prevent unintended modification of cached data. Dataset validation includes fingerprint verification, offset consistency, numerical validity, token identifier bounds, data types, and record counts.
+
+### 15.4 Dynamic Batch Construction
+
+Variable-length sequences are padded to the longest corresponding sequence within each batch.
+
+|Tensor|Shape|Data type|
+|---|---|---|
+|sample_indices|(B,)|Int64|
+|text_tokens|(B, S)|Int64|
+|text_lengths|(B,)|Int64|
+|text_padding_mask|(B, S)|Boolean|
+|decoder_inputs|(B, T, 5)|Float32|
+|trajectory_targets|(B, T, 4)|Float32|
+|trajectory_lengths|(B,)|Int64|
+|trajectory_padding_mask|(B, T)|Boolean|
+
+B represents batch size, S represents the maximum text sequence length, and T represents the maximum trajectory sequence length within the batch. Boolean padding masks use True for padded positions and False for valid positions.
+
+### 15.5 Teacher Forcing
+
+Autoregressive decoder inputs are constructed by shifting ground-truth trajectory features by one position. A fifth feature identifies the beginning of the trajectory sequence. The initial decoder input is `[0.0, 0.0, 0.0, 0.0, 1.0]`. Subsequent decoder inputs contain the preceding ground-truth trajectory features with the sequence-start indicator set to zero. Prediction targets retain the original four-feature trajectory representation. The final target point is excluded from the shifted decoder input. Causal attention masking is implemented separately within the Transformer model.
+
+### 15.6 Length-Aware Batch Sampling
+
+Randomized bucket sampling groups trajectories with similar sequence lengths while maintaining reproducible, epoch-dependent sample ordering.
+
+|Parameter|Initial value|
+|---|---|
+|Batch size|8|
+|Bucket size multiplier|100|
+|Bucket size|800|
+|Random seed|42|
+|Drop incomplete batches|False|
+
+Every training record is included exactly once per epoch.
+
+### 15.7 Batching Efficiency
+
+Random and length-aware batching were compared using the complete training partition, batch size eight, random seed 42, and epoch zero.
+
+|Metric|Random batching|Length-aware batching|
+|---|---|---|
+|Training records|22,162|22,162|
+|Batches|2,771|2,771|
+|Valid trajectory positions|6,172,633|6,172,633|
+|Allocated positions|9,278,862|6,237,964|
+|Padded positions|3,106,229|65,331|
+|Padding percentage|33.48%|1.05%|
+|Attention cost proxy|4,020,660,722|1,949,262,032|
+
+Length-aware batching reduced padded positions by 97.90%, allocated positions by 32.77%, and estimated decoder self-attention computation by 51.52%. The attention cost proxy is calculated as the sum of batch size multiplied by squared padded trajectory length across all batches. It does not represent measured GPU runtime.
+
+### 15.8 Validation Results
+
+| Validation activity                      | Result         |
+| ---------------------------------------- | -------------- |
+| Cache preparation acceptance checks      | 33/33 passed   |
+| Representative sample inspections        | 9/9 passed     |
+| CPU batch integration checks             | 12/12 passed   |
+| MPS tensor transfer checks               | 8/8 passed     |
+| Length-aware batching integration checks | 11/11 passed   |
+| Handwriting Dataset unit tests           | 28/28 passed   |
+| Batch collation unit tests               | 25/25 passed   |
+| Length-aware batch sampler unit tests    | 22/22 passed   |
+| Complete regression suite                | 201/201 passed |
+
+### 15.9 Reproducibility
+
+Generate model-ready dataset caches from the project root:
+
+```
+python scripts/prepare_training_data.py
+```
+
+Processed dataset caches are stored in:
+
+`data/processed/model_ready/`
+
+Aggregate preparation results are stored in:
+
+`reports/training_data_preparation/summary.json`
+
+Record-level dataset caches are excluded from version control.
+
+Actual Transformer training throughput, GPU memory consumption, and training stability remain subject to model-level validation.

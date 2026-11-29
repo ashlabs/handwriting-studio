@@ -1,0 +1,87 @@
+{
+  "cache_format": "numpy_npz",
+  "normalization_configuration_sha256": "325a288c25654668aad8d74d2a3361b470c1774deebb153616bfffdb2668ecb2",
+  "partitions": {
+    "testing": {
+      "acceptance_checks": {
+        "cache_serialization_matches": true,
+        "record_count_matches": true,
+        "token_count_matches": true,
+        "token_dtype_matches": true,
+        "token_identifiers_are_valid": true,
+        "token_lengths_are_positive": true,
+        "trajectory_count_matches": true,
+        "trajectory_dtype_matches": true,
+        "trajectory_feature_shape_matches": true,
+        "trajectory_features_are_finite": true,
+        "trajectory_lengths_are_positive": true
+      },
+      "cache_sha256": "69fb063dcc73e0857c6e6f619464377ce122d31b7bf283a2222602ce51a9adaf",
+      "cache_size_bytes": 12276470,
+      "manifest_sha256": "b7cbb252310aa54b9a9c822925e3dc26a8f9a7589a2a7fb646b348c36e3c27bc",
+      "maximum_text_sequence_length": 25,
+      "maximum_trajectory_length": 650,
+      "minimum_text_sequence_length": 11,
+      "minimum_trajectory_length": 69,
+      "records": 2726,
+      "text_tokens": 52797,
+      "trajectory_points": 738087
+    },
+    "training": {
+      "acceptance_checks": {
+        "cache_serialization_matches": true,
+        "record_count_matches": true,
+        "token_count_matches": true,
+        "token_dtype_matches": true,
+        "token_identifiers_are_valid": true,
+        "token_lengths_are_positive": true,
+        "trajectory_count_matches": true,
+        "trajectory_dtype_matches": true,
+        "trajectory_feature_shape_matches": true,
+        "trajectory_features_are_finite": true,
+        "trajectory_lengths_are_positive": true
+      },
+      "cache_sha256": "02ad4797afa780d5710c2ac885e4eb4189786ab44a5dd712242635fcb7bf0f6b",
+      "cache_size_bytes": 102563006,
+      "manifest_sha256": "d3abdefd00aca5e51405c05c1a5e1470c576031f78c083b110c8cd8f10fb6f21",
+      "maximum_text_sequence_length": 26,
+      "maximum_trajectory_length": 801,
+      "minimum_text_sequence_length": 5,
+      "minimum_trajectory_length": 41,
+      "records": 22162,
+      "text_tokens": 430650,
+      "trajectory_points": 6172633
+    },
+    "validation": {
+      "acceptance_checks": {
+        "cache_serialization_matches": true,
+        "record_count_matches": true,
+        "token_count_matches": true,
+        "token_dtype_matches": true,
+        "token_identifiers_are_valid": true,
+        "token_lengths_are_positive": true,
+        "trajectory_count_matches": true,
+        "trajectory_dtype_matches": true,
+        "trajectory_feature_shape_matches": true,
+        "trajectory_features_are_finite": true,
+        "trajectory_lengths_are_positive": true
+      },
+      "cache_sha256": "7f3de2c764888066e17a8afbf2e14d2c628d1c7c7aa0902b2b19a3d9e8728f4c",
+      "cache_size_bytes": 11986342,
+      "manifest_sha256": "6971c2b811f07d06fd5ed33b8a76285c9e5889f67ebd6d7db5bb718a1c802e35",
+      "maximum_text_sequence_length": 25,
+      "maximum_trajectory_length": 645,
+      "minimum_text_sequence_length": 7,
+      "minimum_trajectory_length": 57,
+      "records": 2747,
+      "text_tokens": 52991,
+      "trajectory_points": 719836
+    }
+  },
+  "text_dtype": "int64",
+  "tokenizer_configuration_sha256": "44a987242520021e8f4383028a99faa1c4cb04c40e9609f71ed713ad5c5b8314",
+  "total_records": 27635,
+  "trajectory_dtype": "float32",
+  "trajectory_feature_count": 4,
+  "vocabulary_size": 89
+}
