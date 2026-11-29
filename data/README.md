@@ -499,3 +499,69 @@ Aggregate preparation results are stored in:
 Record-level dataset caches are excluded from version control.
 
 Actual Transformer training throughput, GPU memory consumption, and training stability remain subject to model-level validation.
+
+## 16. End-to-End Data Pipeline Integration
+
+### 16.1 Unified DataLoader Interface
+
+The reusable DataLoader factory integrates validated dataset caches, frozen preprocessing configurations, length-aware batch sampling, and autoregressive batch collation. The factory verifies tokenizer, normalization, and dataset cache fingerprints before constructing a DataLoader. Training sample ordering changes deterministically between epochs. Validation and testing sample ordering remains fixed. No incomplete batches are discarded, ensuring complete partition coverage.
+
+### 16.2 Pipeline Configuration
+
+|Parameter|Initial value|
+|---|---|
+|Batch size|8|
+|Bucket size multiplier|100|
+|Random seed|42|
+|DataLoader workers|0|
+|Drop incomplete batches|False|
+
+These parameters establish the initial data loading configuration and may be adjusted based on model training requirements.
+
+### 16.3 Full-Epoch Validation Results
+
+|Metric|Training|Validation|Testing|
+|---|---|---|---|
+|Records|22,162|2,747|2,726|
+|Batches|2,771|344|341|
+|Valid text tokens|430,650|52,991|52,797|
+|Valid trajectory points|6,172,633|719,836|738,087|
+|Text padding percentage|10.26%|10.60%|10.41%|
+|Trajectory padding percentage|1.05%|1.06%|1.04%|
+|Maximum trajectory length|801|645|650|
+|Acceptance checks|9/9|9/9|9/9|
+
+All 27,635 eligible records, 536,438 text tokens, and 7,630,556 trajectory points were successfully consumed across 3,456 batches. Full-epoch validation confirmed complete sample coverage, correct sequence lengths, numerical validity, padding consistency, teacher-forcing alignment, and reproducible partition-specific ordering. No records were omitted or duplicated.
+
+### 16.4 Reproducibility
+
+Execute complete data pipeline validation from the project root:
+
+```
+python scripts/validate_data_pipeline.py
+```
+
+Aggregate validation results are stored in:
+
+`reports/data_pipeline/summary.json`
+
+Repeated execution produced identical SHA-256 report fingerprints.
+
+Execution time and throughput measurements are excluded from the persisted report because these measurements may vary across executions and hardware configurations.
+
+### 16.5 Automated Testing
+
+|Component|Passing tests|
+|---|---|
+|Dataset decoder|17|
+|Dataset validator|22|
+|Dataset partitioning|24|
+|Trajectory preprocessing|31|
+|Character tokenizer|32|
+|Handwriting Dataset|28|
+|Batch collation|25|
+|Length-aware batch sampler|22|
+|DataLoader factory|17|
+|Total|218|
+
+All automated regression tests passed. The data pipeline is validated for conditional autoregressive handwriting model development. Transformer training stability, computational requirements, convergence, and generated handwriting quality remain subject to model-level evaluation.
