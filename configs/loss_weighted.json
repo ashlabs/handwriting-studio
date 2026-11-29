@@ -1,0 +1,7 @@
+{
+  "coordinate_loss_weight": 1.0,
+  "stroke_end_loss_weight": 1.0,
+  "sequence_end_loss_weight": 1.0,
+  "stroke_end_positive_weight": 10.0,
+  "sequence_end_positive_weight": 100.0
+}

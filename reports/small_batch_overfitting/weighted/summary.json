@@ -1,0 +1,2898 @@
+{
+  "acceptance_checks": {
+    "all_gradient_norms_finite": true,
+    "all_optimization_steps_completed": true,
+    "all_training_losses_finite": true,
+    "coordinate_loss_reduced": true,
+    "final_parameters_finite": true,
+    "model_parameters_updated": true,
+    "sequence_end_loss_reduced": true,
+    "stroke_end_loss_reduced": true,
+    "total_loss_reduced": true
+  },
+  "evaluation_history": [
+    {
+      "coordinate_loss": 2.7553658485412598,
+      "sequence_end_loss": 0.9980218410491943,
+      "sequence_end_metrics": {
+        "f1_score": 0.00783545543584721,
+        "false_negatives": 0,
+        "false_positives": 2026,
+        "mean_positive_probability": 0.5301967859268188,
+        "precision": 0.003933136676499509,
+        "recall": 1.0,
+        "true_negatives": 54,
+        "true_positives": 8
+      },
+      "step": 0,
+      "stroke_end_loss": 1.1028454303741455,
+      "stroke_end_metrics": {
+        "f1_score": 0.1188118811881188,
+        "false_negatives": 105,
+        "false_positives": 429,
+        "mean_positive_probability": 0.4892744719982147,
+        "precision": 0.07741935483870968,
+        "recall": 0.2553191489361702,
+        "true_negatives": 1518,
+        "true_positives": 36
+      },
+      "total_loss": 4.8562331199646,
+      "unweighted_sequence_end_loss": 0.7573108673095703,
+      "unweighted_stroke_end_loss": 0.668036699295044
+    },
+    {
+      "coordinate_loss": 1.505477786064148,
+      "sequence_end_loss": 0.31926459074020386,
+      "sequence_end_metrics": {
+        "f1_score": 0.3902439024390244,
+        "false_negatives": 0,
+        "false_positives": 25,
+        "mean_positive_probability": 0.7824913263320923,
+        "precision": 0.24242424242424243,
+        "recall": 1.0,
+        "true_negatives": 2055,
+        "true_positives": 8
+      },
+      "step": 25,
+      "stroke_end_loss": 1.0685076713562012,
+      "stroke_end_metrics": {
+        "f1_score": 0.11398963730569947,
+        "false_negatives": 130,
+        "false_positives": 41,
+        "mean_positive_probability": 0.4144120216369629,
+        "precision": 0.21153846153846154,
+        "recall": 0.07801418439716312,
+        "true_negatives": 1906,
+        "true_positives": 11
+      },
+      "total_loss": 2.8932502269744873,
+      "unweighted_sequence_end_loss": 0.22619514167308807,
+      "unweighted_stroke_end_loss": 0.5280343294143677
+    },
+    {
+      "coordinate_loss": 0.8722097277641296,
+      "sequence_end_loss": 0.17460112273693085,
+      "sequence_end_metrics": {
+        "f1_score": 0.7272727272727273,
+        "false_negatives": 0,
+        "false_positives": 6,
+        "mean_positive_probability": 0.899559497833252,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "true_negatives": 2074,
+        "true_positives": 8
+      },
+      "step": 50,
+      "stroke_end_loss": 1.054792881011963,
+      "stroke_end_metrics": {
+        "f1_score": 0.11392405063291139,
+        "false_negatives": 132,
+        "false_positives": 8,
+        "mean_positive_probability": 0.4276219606399536,
+        "precision": 0.5294117647058824,
+        "recall": 0.06382978723404255,
+        "true_negatives": 1939,
+        "true_positives": 9
+      },
+      "total_loss": 2.1016037464141846,
+      "unweighted_sequence_end_loss": 0.13444602489471436,
+      "unweighted_stroke_end_loss": 0.5326099991798401
+    },
+    {
+      "coordinate_loss": 0.5231499671936035,
+      "sequence_end_loss": 0.1270391047000885,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.9244961738586426,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 75,
+      "stroke_end_loss": 1.0366795063018799,
+      "stroke_end_metrics": {
+        "f1_score": 0.14723926380368096,
+        "false_negatives": 129,
+        "false_positives": 10,
+        "mean_positive_probability": 0.4249624013900757,
+        "precision": 0.5454545454545454,
+        "recall": 0.0851063829787234,
+        "true_negatives": 1937,
+        "true_positives": 12
+      },
+      "total_loss": 1.6868685483932495,
+      "unweighted_sequence_end_loss": 0.09725979715585709,
+      "unweighted_stroke_end_loss": 0.5065517425537109
+    },
+    {
+      "coordinate_loss": 0.10016053169965744,
+      "sequence_end_loss": 0.11855044215917587,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.9331493377685547,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 100,
+      "stroke_end_loss": 1.025922417640686,
+      "stroke_end_metrics": {
+        "f1_score": 0.17708333333333331,
+        "false_negatives": 124,
+        "false_positives": 34,
+        "mean_positive_probability": 0.4399016499519348,
+        "precision": 0.3333333333333333,
+        "recall": 0.12056737588652482,
+        "true_negatives": 1913,
+        "true_positives": 17
+      },
+      "total_loss": 1.2446333169937134,
+      "unweighted_sequence_end_loss": 0.09230313450098038,
+      "unweighted_stroke_end_loss": 0.516405463218689
+    },
+    {
+      "coordinate_loss": -0.23463180661201477,
+      "sequence_end_loss": 0.1162426695227623,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.934991717338562,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 125,
+      "stroke_end_loss": 1.008584976196289,
+      "stroke_end_metrics": {
+        "f1_score": 0.2184873949579832,
+        "false_negatives": 115,
+        "false_positives": 71,
+        "mean_positive_probability": 0.4508053660392761,
+        "precision": 0.26804123711340205,
+        "recall": 0.18439716312056736,
+        "true_negatives": 1876,
+        "true_positives": 26
+      },
+      "total_loss": 0.8901958465576172,
+      "unweighted_sequence_end_loss": 0.09074434638023376,
+      "unweighted_stroke_end_loss": 0.5124049186706543
+    },
+    {
+      "coordinate_loss": -0.5520709753036499,
+      "sequence_end_loss": 0.11012975126504898,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.940535843372345,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 150,
+      "stroke_end_loss": 0.9862512946128845,
+      "stroke_end_metrics": {
+        "f1_score": 0.26811594202898553,
+        "false_negatives": 104,
+        "false_positives": 98,
+        "mean_positive_probability": 0.4613904058933258,
+        "precision": 0.2740740740740741,
+        "recall": 0.2624113475177305,
+        "true_negatives": 1849,
+        "true_positives": 37
+      },
+      "total_loss": 0.5443100929260254,
+      "unweighted_sequence_end_loss": 0.08687382936477661,
+      "unweighted_stroke_end_loss": 0.5022664666175842
+    },
+    {
+      "coordinate_loss": -0.6542788147926331,
+      "sequence_end_loss": 0.10944592207670212,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.942605197429657,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 175,
+      "stroke_end_loss": 0.9652132391929626,
+      "stroke_end_metrics": {
+        "f1_score": 0.3111111111111111,
+        "false_negatives": 92,
+        "false_positives": 125,
+        "mean_positive_probability": 0.47033220529556274,
+        "precision": 0.28160919540229884,
+        "recall": 0.3475177304964539,
+        "true_negatives": 1822,
+        "true_positives": 49
+      },
+      "total_loss": 0.4203803539276123,
+      "unweighted_sequence_end_loss": 0.08702373504638672,
+      "unweighted_stroke_end_loss": 0.49094358086586
+    },
+    {
+      "coordinate_loss": -0.2754916250705719,
+      "sequence_end_loss": 0.11045877635478973,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.9432273507118225,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 200,
+      "stroke_end_loss": 0.9390154480934143,
+      "stroke_end_metrics": {
+        "f1_score": 0.3266475644699141,
+        "false_negatives": 84,
+        "false_positives": 151,
+        "mean_positive_probability": 0.48359009623527527,
+        "precision": 0.27403846153846156,
+        "recall": 0.40425531914893614,
+        "true_negatives": 1796,
+        "true_positives": 57
+      },
+      "total_loss": 0.773982584476471,
+      "unweighted_sequence_end_loss": 0.08828408271074295,
+      "unweighted_stroke_end_loss": 0.4796837568283081
+    },
+    {
+      "coordinate_loss": -0.5182871222496033,
+      "sequence_end_loss": 0.11749345064163208,
+      "sequence_end_metrics": {
+        "f1_score": 0.888888888888889,
+        "false_negatives": 0,
+        "false_positives": 2,
+        "mean_positive_probability": 0.9475522041320801,
+        "precision": 0.8,
+        "recall": 1.0,
+        "true_negatives": 2078,
+        "true_positives": 8
+      },
+      "step": 225,
+      "stroke_end_loss": 0.9014904499053955,
+      "stroke_end_metrics": {
+        "f1_score": 0.32193158953722334,
+        "false_negatives": 61,
+        "false_positives": 276,
+        "mean_positive_probability": 0.5255259275436401,
+        "precision": 0.2247191011235955,
+        "recall": 0.5673758865248227,
+        "true_negatives": 1671,
+        "true_positives": 80
+      },
+      "total_loss": 0.5006967782974243,
+      "unweighted_sequence_end_loss": 0.09705629199743271,
+      "unweighted_stroke_end_loss": 0.4884547293186188
+    },
+    {
+      "coordinate_loss": -1.0611999034881592,
+      "sequence_end_loss": 0.10761375725269318,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.9489259123802185,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 250,
+      "stroke_end_loss": 0.8829782009124756,
+      "stroke_end_metrics": {
+        "f1_score": 0.32282003710575136,
+        "false_negatives": 54,
+        "false_positives": 311,
+        "mean_positive_probability": 0.5529242157936096,
+        "precision": 0.2185929648241206,
+        "recall": 0.6170212765957447,
+        "true_negatives": 1636,
+        "true_positives": 87
+      },
+      "total_loss": -0.07060794532299042,
+      "unweighted_sequence_end_loss": 0.08772598952054977,
+      "unweighted_stroke_end_loss": 0.5032529830932617
+    },
+    {
+      "coordinate_loss": -0.9217185974121094,
+      "sequence_end_loss": 0.09792342036962509,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.9499307870864868,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 275,
+      "stroke_end_loss": 0.8757495284080505,
+      "stroke_end_metrics": {
+        "f1_score": 0.4109589041095891,
+        "false_negatives": 81,
+        "false_positives": 91,
+        "mean_positive_probability": 0.4834177494049072,
+        "precision": 0.3973509933774834,
+        "recall": 0.425531914893617,
+        "true_negatives": 1856,
+        "true_positives": 60
+      },
+      "total_loss": 0.051954351365566254,
+      "unweighted_sequence_end_loss": 0.0784359723329544,
+      "unweighted_stroke_end_loss": 0.40985196828842163
+    },
+    {
+      "coordinate_loss": -1.43386971950531,
+      "sequence_end_loss": 0.10149268805980682,
+      "sequence_end_metrics": {
+        "f1_score": 0.9411764705882353,
+        "false_negatives": 0,
+        "false_positives": 1,
+        "mean_positive_probability": 0.951678991317749,
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "true_negatives": 2079,
+        "true_positives": 8
+      },
+      "step": 300,
+      "stroke_end_loss": 0.8223862051963806,
+      "stroke_end_metrics": {
+        "f1_score": 0.3744292237442922,
+        "false_negatives": 59,
+        "false_positives": 215,
+        "mean_positive_probability": 0.5579084753990173,
+        "precision": 0.2760942760942761,
+        "recall": 0.5815602836879432,
+        "true_negatives": 1732,
+        "true_positives": 82
+      },
+      "total_loss": -0.5099908113479614,
+      "unweighted_sequence_end_loss": 0.08270419389009476,
+      "unweighted_stroke_end_loss": 0.4422049820423126
+    }
+  ],
+  "experiment": "small_batch_overfitting",
+  "final_evaluation": {
+    "coordinate_loss": -1.43386971950531,
+    "sequence_end_loss": 0.10149268805980682,
+    "sequence_end_metrics": {
+      "f1_score": 0.9411764705882353,
+      "false_negatives": 0,
+      "false_positives": 1,
+      "mean_positive_probability": 0.951678991317749,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "true_negatives": 2079,
+      "true_positives": 8
+    },
+    "step": 300,
+    "stroke_end_loss": 0.8223862051963806,
+    "stroke_end_metrics": {
+      "f1_score": 0.3744292237442922,
+      "false_negatives": 59,
+      "false_positives": 215,
+      "mean_positive_probability": 0.5579084753990173,
+      "precision": 0.2760942760942761,
+      "recall": 0.5815602836879432,
+      "true_negatives": 1732,
+      "true_positives": 82
+    },
+    "total_loss": -0.5099908113479614,
+    "unweighted_sequence_end_loss": 0.08270419389009476,
+    "unweighted_stroke_end_loss": 0.4422049820423126
+  },
+  "initial_evaluation": {
+    "coordinate_loss": 2.7553658485412598,
+    "sequence_end_loss": 0.9980218410491943,
+    "sequence_end_metrics": {
+      "f1_score": 0.00783545543584721,
+      "false_negatives": 0,
+      "false_positives": 2026,
+      "mean_positive_probability": 0.5301967859268188,
+      "precision": 0.003933136676499509,
+      "recall": 1.0,
+      "true_negatives": 54,
+      "true_positives": 8
+    },
+    "stroke_end_loss": 1.1028454303741455,
+    "stroke_end_metrics": {
+      "f1_score": 0.1188118811881188,
+      "false_negatives": 105,
+      "false_positives": 429,
+      "mean_positive_probability": 0.4892744719982147,
+      "precision": 0.07741935483870968,
+      "recall": 0.2553191489361702,
+      "true_negatives": 1518,
+      "true_positives": 36
+    },
+    "total_loss": 4.8562331199646,
+    "unweighted_sequence_end_loss": 0.7573108673095703,
+    "unweighted_stroke_end_loss": 0.668036699295044
+  },
+  "loss_configuration": {
+    "coordinate_loss_weight": 1.0,
+    "sequence_end_loss_weight": 1.0,
+    "sequence_end_positive_weight": 100.0,
+    "stroke_end_loss_weight": 1.0,
+    "stroke_end_positive_weight": 10.0
+  },
+  "loss_reductions": {
+    "coordinate_loss": 4.18923556804657,
+    "sequence_end_loss": 0.8965291529893875,
+    "stroke_end_loss": 0.2804592251777649,
+    "total_loss": 5.366223931312561
+  },
+  "model_configuration": {
+    "attention_heads": 4,
+    "correlation_limit": 0.95,
+    "decoder_input_features": 5,
+    "decoder_layers": 3,
+    "dropout_probability": 0.0,
+    "encoder_layers": 2,
+    "feedforward_dimension": 512,
+    "maximum_log_standard_deviation": 3.0,
+    "maximum_text_length": 26,
+    "maximum_trajectory_length": 1024,
+    "minimum_log_standard_deviation": -5.0,
+    "mixture_components": 10,
+    "model_dimension": 128,
+    "padding_token_id": 0,
+    "trajectory_target_features": 4,
+    "vocabulary_size": 89
+  },
+  "optimization_configuration": {
+    "batch_size": 8,
+    "device": "mps",
+    "evaluation_interval": 25,
+    "learning_rate": 0.0003,
+    "maximum_gradient_norm": 1.0,
+    "number_of_steps": 300,
+    "optimizer": "AdamW",
+    "random_seed": 42,
+    "termination_threshold": 0.5,
+    "weight_decay": 0.01
+  },
+  "partition": "training",
+  "training_history": [
+    {
+      "coordinate_loss": 2.7553658485412598,
+      "gradient_norm_before_clipping": 4.828530311584473,
+      "sequence_end_loss": 0.9980218410491943,
+      "step": 1,
+      "stroke_end_loss": 1.1028454303741455,
+      "total_loss": 4.8562331199646
+    },
+    {
+      "coordinate_loss": 2.6099941730499268,
+      "gradient_norm_before_clipping": 4.481394290924072,
+      "sequence_end_loss": 0.8982188105583191,
+      "step": 2,
+      "stroke_end_loss": 1.0917179584503174,
+      "total_loss": 4.599930763244629
+    },
+    {
+      "coordinate_loss": 2.501960039138794,
+      "gradient_norm_before_clipping": 4.480281829833984,
+      "sequence_end_loss": 0.8518784046173096,
+      "step": 3,
+      "stroke_end_loss": 1.0901813507080078,
+      "total_loss": 4.444019794464111
+    },
+    {
+      "coordinate_loss": 2.408759832382202,
+      "gradient_norm_before_clipping": 4.816508769989014,
+      "sequence_end_loss": 0.8273822069168091,
+      "step": 4,
+      "stroke_end_loss": 1.089921236038208,
+      "total_loss": 4.32606315612793
+    },
+    {
+      "coordinate_loss": 2.3186028003692627,
+      "gradient_norm_before_clipping": 4.8490447998046875,
+      "sequence_end_loss": 0.8128409385681152,
+      "step": 5,
+      "stroke_end_loss": 1.089704990386963,
+      "total_loss": 4.221148490905762
+    },
+    {
+      "coordinate_loss": 2.236480951309204,
+      "gradient_norm_before_clipping": 4.717398166656494,
+      "sequence_end_loss": 0.8025485277175903,
+      "step": 6,
+      "stroke_end_loss": 1.0893700122833252,
+      "total_loss": 4.12839937210083
+    },
+    {
+      "coordinate_loss": 2.1626267433166504,
+      "gradient_norm_before_clipping": 4.513278484344482,
+      "sequence_end_loss": 0.7937334179878235,
+      "step": 7,
+      "stroke_end_loss": 1.0887829065322876,
+      "total_loss": 4.045143127441406
+    },
+    {
+      "coordinate_loss": 2.0958733558654785,
+      "gradient_norm_before_clipping": 4.342689514160156,
+      "sequence_end_loss": 0.7850579619407654,
+      "step": 8,
+      "stroke_end_loss": 1.0880063772201538,
+      "total_loss": 3.968937873840332
+    },
+    {
+      "coordinate_loss": 2.0348637104034424,
+      "gradient_norm_before_clipping": 4.200116157531738,
+      "sequence_end_loss": 0.7759281992912292,
+      "step": 9,
+      "stroke_end_loss": 1.087253451347351,
+      "total_loss": 3.898045301437378
+    },
+    {
+      "coordinate_loss": 1.9785146713256836,
+      "gradient_norm_before_clipping": 4.0733137130737305,
+      "sequence_end_loss": 0.7660253643989563,
+      "step": 10,
+      "stroke_end_loss": 1.0866725444793701,
+      "total_loss": 3.8312125205993652
+    },
+    {
+      "coordinate_loss": 1.9258196353912354,
+      "gradient_norm_before_clipping": 3.9518818855285645,
+      "sequence_end_loss": 0.7550469636917114,
+      "step": 11,
+      "stroke_end_loss": 1.0862306356430054,
+      "total_loss": 3.767096996307373
+    },
+    {
+      "coordinate_loss": 1.87605619430542,
+      "gradient_norm_before_clipping": 3.82850980758667,
+      "sequence_end_loss": 0.7425673007965088,
+      "step": 12,
+      "stroke_end_loss": 1.085766315460205,
+      "total_loss": 3.704389810562134
+    },
+    {
+      "coordinate_loss": 1.8289412260055542,
+      "gradient_norm_before_clipping": 3.7012810707092285,
+      "sequence_end_loss": 0.7279602289199829,
+      "step": 13,
+      "stroke_end_loss": 1.0851160287857056,
+      "total_loss": 3.642017364501953
+    },
+    {
+      "coordinate_loss": 1.7846174240112305,
+      "gradient_norm_before_clipping": 3.574462652206421,
+      "sequence_end_loss": 0.7103517055511475,
+      "step": 14,
+      "stroke_end_loss": 1.0841909646987915,
+      "total_loss": 3.57915997505188
+    },
+    {
+      "coordinate_loss": 1.7435948848724365,
+      "gradient_norm_before_clipping": 3.4587185382843018,
+      "sequence_end_loss": 0.6885972023010254,
+      "step": 15,
+      "stroke_end_loss": 1.0829663276672363,
+      "total_loss": 3.5151584148406982
+    },
+    {
+      "coordinate_loss": 1.7066900730133057,
+      "gradient_norm_before_clipping": 3.371767044067383,
+      "sequence_end_loss": 0.661344051361084,
+      "step": 16,
+      "stroke_end_loss": 1.0814427137374878,
+      "total_loss": 3.449476718902588
+    },
+    {
+      "coordinate_loss": 1.6748830080032349,
+      "gradient_norm_before_clipping": 3.3332836627960205,
+      "sequence_end_loss": 0.6273396611213684,
+      "step": 17,
+      "stroke_end_loss": 1.0796316862106323,
+      "total_loss": 3.381854295730591
+    },
+    {
+      "coordinate_loss": 1.6492475271224976,
+      "gradient_norm_before_clipping": 3.349403142929077,
+      "sequence_end_loss": 0.5861748456954956,
+      "step": 18,
+      "stroke_end_loss": 1.0775834321975708,
+      "total_loss": 3.3130059242248535
+    },
+    {
+      "coordinate_loss": 1.6308921575546265,
+      "gradient_norm_before_clipping": 3.4043662548065186,
+      "sequence_end_loss": 0.5393980145454407,
+      "step": 19,
+      "stroke_end_loss": 1.075431227684021,
+      "total_loss": 3.2457213401794434
+    },
+    {
+      "coordinate_loss": 1.6193275451660156,
+      "gradient_norm_before_clipping": 3.465479612350464,
+      "sequence_end_loss": 0.49123701453208923,
+      "step": 20,
+      "stroke_end_loss": 1.0734139680862427,
+      "total_loss": 3.183978319168091
+    },
+    {
+      "coordinate_loss": 1.609268069267273,
+      "gradient_norm_before_clipping": 3.4860849380493164,
+      "sequence_end_loss": 0.4474177360534668,
+      "step": 21,
+      "stroke_end_loss": 1.071855068206787,
+      "total_loss": 3.1285409927368164
+    },
+    {
+      "coordinate_loss": 1.5937917232513428,
+      "gradient_norm_before_clipping": 3.429682970046997,
+      "sequence_end_loss": 0.41148900985717773,
+      "step": 22,
+      "stroke_end_loss": 1.0710121393203735,
+      "total_loss": 3.0762929916381836
+    },
+    {
+      "coordinate_loss": 1.5727989673614502,
+      "gradient_norm_before_clipping": 3.3226661682128906,
+      "sequence_end_loss": 0.38297784328460693,
+      "step": 23,
+      "stroke_end_loss": 1.0707470178604126,
+      "total_loss": 3.026524066925049
+    },
+    {
+      "coordinate_loss": 1.5504854917526245,
+      "gradient_norm_before_clipping": 3.220982313156128,
+      "sequence_end_loss": 0.35934847593307495,
+      "step": 24,
+      "stroke_end_loss": 1.0704962015151978,
+      "total_loss": 2.980330228805542
+    },
+    {
+      "coordinate_loss": 1.5284446477890015,
+      "gradient_norm_before_clipping": 3.1488516330718994,
+      "sequence_end_loss": 0.3383301794528961,
+      "step": 25,
+      "stroke_end_loss": 1.0697557926177979,
+      "total_loss": 2.936530590057373
+    },
+    {
+      "coordinate_loss": 1.5054779052734375,
+      "gradient_norm_before_clipping": 3.1211934089660645,
+      "sequence_end_loss": 0.31926459074020386,
+      "step": 26,
+      "stroke_end_loss": 1.0685076713562012,
+      "total_loss": 2.8932502269744873
+    },
+    {
+      "coordinate_loss": 1.4800679683685303,
+      "gradient_norm_before_clipping": 3.143526554107666,
+      "sequence_end_loss": 0.30272263288497925,
+      "step": 27,
+      "stroke_end_loss": 1.0671757459640503,
+      "total_loss": 2.849966287612915
+    },
+    {
+      "coordinate_loss": 1.4510565996170044,
+      "gradient_norm_before_clipping": 3.2253835201263428,
+      "sequence_end_loss": 0.28918856382369995,
+      "step": 28,
+      "stroke_end_loss": 1.0661684274673462,
+      "total_loss": 2.8064136505126953
+    },
+    {
+      "coordinate_loss": 1.4170811176300049,
+      "gradient_norm_before_clipping": 3.291630744934082,
+      "sequence_end_loss": 0.27861297130584717,
+      "step": 29,
+      "stroke_end_loss": 1.0654821395874023,
+      "total_loss": 2.761176109313965
+    },
+    {
+      "coordinate_loss": 1.3790258169174194,
+      "gradient_norm_before_clipping": 3.4070417881011963,
+      "sequence_end_loss": 0.2710977792739868,
+      "step": 30,
+      "stroke_end_loss": 1.0649412870407104,
+      "total_loss": 2.7150650024414062
+    },
+    {
+      "coordinate_loss": 1.338075876235962,
+      "gradient_norm_before_clipping": 3.4887118339538574,
+      "sequence_end_loss": 0.26646989583969116,
+      "step": 31,
+      "stroke_end_loss": 1.0644431114196777,
+      "total_loss": 2.6689889430999756
+    },
+    {
+      "coordinate_loss": 1.2964874505996704,
+      "gradient_norm_before_clipping": 3.6060590744018555,
+      "sequence_end_loss": 0.2629859745502472,
+      "step": 32,
+      "stroke_end_loss": 1.0640273094177246,
+      "total_loss": 2.6235005855560303
+    },
+    {
+      "coordinate_loss": 1.2563327550888062,
+      "gradient_norm_before_clipping": 4.04116153717041,
+      "sequence_end_loss": 0.25932255387306213,
+      "step": 33,
+      "stroke_end_loss": 1.0637208223342896,
+      "total_loss": 2.579376220703125
+    },
+    {
+      "coordinate_loss": 1.2198482751846313,
+      "gradient_norm_before_clipping": 5.627906322479248,
+      "sequence_end_loss": 0.25662660598754883,
+      "step": 34,
+      "stroke_end_loss": 1.0630261898040771,
+      "total_loss": 2.539501190185547
+    },
+    {
+      "coordinate_loss": 1.190913200378418,
+      "gradient_norm_before_clipping": 7.711231708526611,
+      "sequence_end_loss": 0.2518574297428131,
+      "step": 35,
+      "stroke_end_loss": 1.0628339052200317,
+      "total_loss": 2.5056045055389404
+    },
+    {
+      "coordinate_loss": 1.152462363243103,
+      "gradient_norm_before_clipping": 3.746976613998413,
+      "sequence_end_loss": 0.24848806858062744,
+      "step": 36,
+      "stroke_end_loss": 1.062134861946106,
+      "total_loss": 2.463085174560547
+    },
+    {
+      "coordinate_loss": 1.1230396032333374,
+      "gradient_norm_before_clipping": 5.133378982543945,
+      "sequence_end_loss": 0.24320931732654572,
+      "step": 37,
+      "stroke_end_loss": 1.0616552829742432,
+      "total_loss": 2.4279041290283203
+    },
+    {
+      "coordinate_loss": 1.10972261428833,
+      "gradient_norm_before_clipping": 13.262804985046387,
+      "sequence_end_loss": 0.23629316687583923,
+      "step": 38,
+      "stroke_end_loss": 1.0614430904388428,
+      "total_loss": 2.407458782196045
+    },
+    {
+      "coordinate_loss": 1.0673402547836304,
+      "gradient_norm_before_clipping": 4.010214805603027,
+      "sequence_end_loss": 0.2309902310371399,
+      "step": 39,
+      "stroke_end_loss": 1.0607794523239136,
+      "total_loss": 2.359109878540039
+    },
+    {
+      "coordinate_loss": 1.0913093090057373,
+      "gradient_norm_before_clipping": 25.20930290222168,
+      "sequence_end_loss": 0.2255668044090271,
+      "step": 40,
+      "stroke_end_loss": 1.059800148010254,
+      "total_loss": 2.376676321029663
+    },
+    {
+      "coordinate_loss": 1.0582526922225952,
+      "gradient_norm_before_clipping": 23.936203002929688,
+      "sequence_end_loss": 0.21935491263866425,
+      "step": 41,
+      "stroke_end_loss": 1.0591981410980225,
+      "total_loss": 2.336805582046509
+    },
+    {
+      "coordinate_loss": 1.0051628351211548,
+      "gradient_norm_before_clipping": 10.327475547790527,
+      "sequence_end_loss": 0.21259447932243347,
+      "step": 42,
+      "stroke_end_loss": 1.0588293075561523,
+      "total_loss": 2.2765865325927734
+    },
+    {
+      "coordinate_loss": 0.9904432892799377,
+      "gradient_norm_before_clipping": 12.823883056640625,
+      "sequence_end_loss": 0.20713461935520172,
+      "step": 43,
+      "stroke_end_loss": 1.05832040309906,
+      "total_loss": 2.2558984756469727
+    },
+    {
+      "coordinate_loss": 0.9831317663192749,
+      "gradient_norm_before_clipping": 18.98108673095703,
+      "sequence_end_loss": 0.20280902087688446,
+      "step": 44,
+      "stroke_end_loss": 1.0577213764190674,
+      "total_loss": 2.243662118911743
+    },
+    {
+      "coordinate_loss": 0.9586647152900696,
+      "gradient_norm_before_clipping": 15.241534233093262,
+      "sequence_end_loss": 0.19783052802085876,
+      "step": 45,
+      "stroke_end_loss": 1.0573114156723022,
+      "total_loss": 2.213806629180908
+    },
+    {
+      "coordinate_loss": 0.960282027721405,
+      "gradient_norm_before_clipping": 24.553436279296875,
+      "sequence_end_loss": 0.19242171943187714,
+      "step": 46,
+      "stroke_end_loss": 1.057102084159851,
+      "total_loss": 2.209805727005005
+    },
+    {
+      "coordinate_loss": 0.946455717086792,
+      "gradient_norm_before_clipping": 25.500932693481445,
+      "sequence_end_loss": 0.18817241489887238,
+      "step": 47,
+      "stroke_end_loss": 1.0567371845245361,
+      "total_loss": 2.1913652420043945
+    },
+    {
+      "coordinate_loss": 0.9079288244247437,
+      "gradient_norm_before_clipping": 11.478531837463379,
+      "sequence_end_loss": 0.184932678937912,
+      "step": 48,
+      "stroke_end_loss": 1.0561788082122803,
+      "total_loss": 2.1490402221679688
+    },
+    {
+      "coordinate_loss": 0.8922727704048157,
+      "gradient_norm_before_clipping": 11.054819107055664,
+      "sequence_end_loss": 0.18132320046424866,
+      "step": 49,
+      "stroke_end_loss": 1.055733323097229,
+      "total_loss": 2.1293294429779053
+    },
+    {
+      "coordinate_loss": 0.8976240158081055,
+      "gradient_norm_before_clipping": 24.883861541748047,
+      "sequence_end_loss": 0.17744627594947815,
+      "step": 50,
+      "stroke_end_loss": 1.0553579330444336,
+      "total_loss": 2.1304283142089844
+    },
+    {
+      "coordinate_loss": 0.8722097277641296,
+      "gradient_norm_before_clipping": 19.430265426635742,
+      "sequence_end_loss": 0.17460112273693085,
+      "step": 51,
+      "stroke_end_loss": 1.054792881011963,
+      "total_loss": 2.1016037464141846
+    },
+    {
+      "coordinate_loss": 0.8640303015708923,
+      "gradient_norm_before_clipping": 24.1770076751709,
+      "sequence_end_loss": 0.1728259027004242,
+      "step": 52,
+      "stroke_end_loss": 1.0541067123413086,
+      "total_loss": 2.0909628868103027
+    },
+    {
+      "coordinate_loss": 0.856630265712738,
+      "gradient_norm_before_clipping": 27.407922744750977,
+      "sequence_end_loss": 0.17063027620315552,
+      "step": 53,
+      "stroke_end_loss": 1.0535495281219482,
+      "total_loss": 2.080810070037842
+    },
+    {
+      "coordinate_loss": 0.8182482719421387,
+      "gradient_norm_before_clipping": 7.089561939239502,
+      "sequence_end_loss": 0.16779044270515442,
+      "step": 54,
+      "stroke_end_loss": 1.0530585050582886,
+      "total_loss": 2.039097309112549
+    },
+    {
+      "coordinate_loss": 0.7998649477958679,
+      "gradient_norm_before_clipping": 3.2372872829437256,
+      "sequence_end_loss": 0.16498857736587524,
+      "step": 55,
+      "stroke_end_loss": 1.052415132522583,
+      "total_loss": 2.017268657684326
+    },
+    {
+      "coordinate_loss": 0.7891445159912109,
+      "gradient_norm_before_clipping": 20.37899398803711,
+      "sequence_end_loss": 0.16190305352210999,
+      "step": 56,
+      "stroke_end_loss": 1.0515087842941284,
+      "total_loss": 2.002556324005127
+    },
+    {
+      "coordinate_loss": 0.7553141117095947,
+      "gradient_norm_before_clipping": 3.157820701599121,
+      "sequence_end_loss": 0.15925730764865875,
+      "step": 57,
+      "stroke_end_loss": 1.0506954193115234,
+      "total_loss": 1.9652668237686157
+    },
+    {
+      "coordinate_loss": 0.7254976034164429,
+      "gradient_norm_before_clipping": 6.643135070800781,
+      "sequence_end_loss": 0.15749876201152802,
+      "step": 58,
+      "stroke_end_loss": 1.0494186878204346,
+      "total_loss": 1.9324150085449219
+    },
+    {
+      "coordinate_loss": 0.7282994985580444,
+      "gradient_norm_before_clipping": 34.54835891723633,
+      "sequence_end_loss": 0.15664727985858917,
+      "step": 59,
+      "stroke_end_loss": 1.0479642152786255,
+      "total_loss": 1.9329110383987427
+    },
+    {
+      "coordinate_loss": 0.6831203699111938,
+      "gradient_norm_before_clipping": 23.239917755126953,
+      "sequence_end_loss": 0.15565705299377441,
+      "step": 60,
+      "stroke_end_loss": 1.0466042757034302,
+      "total_loss": 1.8853816986083984
+    },
+    {
+      "coordinate_loss": 0.6982734799385071,
+      "gradient_norm_before_clipping": 45.83252716064453,
+      "sequence_end_loss": 0.15432679653167725,
+      "step": 61,
+      "stroke_end_loss": 1.0452533960342407,
+      "total_loss": 1.8978537321090698
+    },
+    {
+      "coordinate_loss": 0.6878468990325928,
+      "gradient_norm_before_clipping": 52.26565170288086,
+      "sequence_end_loss": 0.15380990505218506,
+      "step": 62,
+      "stroke_end_loss": 1.0440399646759033,
+      "total_loss": 1.8856967687606812
+    },
+    {
+      "coordinate_loss": 0.5964993834495544,
+      "gradient_norm_before_clipping": 6.4413743019104,
+      "sequence_end_loss": 0.1540292650461197,
+      "step": 63,
+      "stroke_end_loss": 1.043006420135498,
+      "total_loss": 1.7935351133346558
+    },
+    {
+      "coordinate_loss": 0.5676719546318054,
+      "gradient_norm_before_clipping": 11.8273344039917,
+      "sequence_end_loss": 0.15269827842712402,
+      "step": 64,
+      "stroke_end_loss": 1.0417746305465698,
+      "total_loss": 1.7621448040008545
+    },
+    {
+      "coordinate_loss": 0.5904085040092468,
+      "gradient_norm_before_clipping": 46.178749084472656,
+      "sequence_end_loss": 0.15202179551124573,
+      "step": 65,
+      "stroke_end_loss": 1.040493369102478,
+      "total_loss": 1.7829235792160034
+    },
+    {
+      "coordinate_loss": 0.5447340607643127,
+      "gradient_norm_before_clipping": 29.331586837768555,
+      "sequence_end_loss": 0.15286079049110413,
+      "step": 66,
+      "stroke_end_loss": 1.0394164323806763,
+      "total_loss": 1.7370113134384155
+    },
+    {
+      "coordinate_loss": 0.5799878239631653,
+      "gradient_norm_before_clipping": 55.23257064819336,
+      "sequence_end_loss": 0.15396718680858612,
+      "step": 67,
+      "stroke_end_loss": 1.0385584831237793,
+      "total_loss": 1.7725133895874023
+    },
+    {
+      "coordinate_loss": 0.5780473947525024,
+      "gradient_norm_before_clipping": 62.10433578491211,
+      "sequence_end_loss": 0.1530674695968628,
+      "step": 68,
+      "stroke_end_loss": 1.0377253293991089,
+      "total_loss": 1.7688401937484741
+    },
+    {
+      "coordinate_loss": 0.4633895754814148,
+      "gradient_norm_before_clipping": 4.1784586906433105,
+      "sequence_end_loss": 0.15018750727176666,
+      "step": 69,
+      "stroke_end_loss": 1.0369123220443726,
+      "total_loss": 1.650489330291748
+    },
+    {
+      "coordinate_loss": 0.4913480877876282,
+      "gradient_norm_before_clipping": 54.38893508911133,
+      "sequence_end_loss": 0.14280828833580017,
+      "step": 70,
+      "stroke_end_loss": 1.0366051197052002,
+      "total_loss": 1.6707614660263062
+    },
+    {
+      "coordinate_loss": 0.4717572331428528,
+      "gradient_norm_before_clipping": 27.560348510742188,
+      "sequence_end_loss": 0.14083722233772278,
+      "step": 71,
+      "stroke_end_loss": 1.0366039276123047,
+      "total_loss": 1.649198293685913
+    },
+    {
+      "coordinate_loss": 0.5558673143386841,
+      "gradient_norm_before_clipping": 69.6403579711914,
+      "sequence_end_loss": 0.14919880032539368,
+      "step": 72,
+      "stroke_end_loss": 1.0370079278945923,
+      "total_loss": 1.7420740127563477
+    },
+    {
+      "coordinate_loss": 0.630976140499115,
+      "gradient_norm_before_clipping": 87.74467468261719,
+      "sequence_end_loss": 0.1645755171775818,
+      "step": 73,
+      "stroke_end_loss": 1.0376641750335693,
+      "total_loss": 1.8332159519195557
+    },
+    {
+      "coordinate_loss": 0.5206384658813477,
+      "gradient_norm_before_clipping": 50.8956184387207,
+      "sequence_end_loss": 0.1503884643316269,
+      "step": 74,
+      "stroke_end_loss": 1.0372984409332275,
+      "total_loss": 1.7083253860473633
+    },
+    {
+      "coordinate_loss": 0.5089845061302185,
+      "gradient_norm_before_clipping": 48.22990798950195,
+      "sequence_end_loss": 0.1318769007921219,
+      "step": 75,
+      "stroke_end_loss": 1.0367491245269775,
+      "total_loss": 1.6776106357574463
+    },
+    {
+      "coordinate_loss": 0.5231499671936035,
+      "gradient_norm_before_clipping": 69.48690032958984,
+      "sequence_end_loss": 0.1270391047000885,
+      "step": 76,
+      "stroke_end_loss": 1.0366795063018799,
+      "total_loss": 1.6868685483932495
+    },
+    {
+      "coordinate_loss": 0.3932992219924927,
+      "gradient_norm_before_clipping": 23.068756103515625,
+      "sequence_end_loss": 0.12489133328199387,
+      "step": 77,
+      "stroke_end_loss": 1.0366473197937012,
+      "total_loss": 1.5548378229141235
+    },
+    {
+      "coordinate_loss": 0.4681375324726105,
+      "gradient_norm_before_clipping": 82.34841918945312,
+      "sequence_end_loss": 0.12461927533149719,
+      "step": 78,
+      "stroke_end_loss": 1.0365747213363647,
+      "total_loss": 1.6293314695358276
+    },
+    {
+      "coordinate_loss": 0.5749606490135193,
+      "gradient_norm_before_clipping": 104.03153991699219,
+      "sequence_end_loss": 0.12419132888317108,
+      "step": 79,
+      "stroke_end_loss": 1.0365451574325562,
+      "total_loss": 1.7356970310211182
+    },
+    {
+      "coordinate_loss": 0.4656026065349579,
+      "gradient_norm_before_clipping": 78.54669189453125,
+      "sequence_end_loss": 0.1230127215385437,
+      "step": 80,
+      "stroke_end_loss": 1.0365402698516846,
+      "total_loss": 1.6251556873321533
+    },
+    {
+      "coordinate_loss": 0.3197767734527588,
+      "gradient_norm_before_clipping": 7.372345924377441,
+      "sequence_end_loss": 0.1211044043302536,
+      "step": 81,
+      "stroke_end_loss": 1.0365207195281982,
+      "total_loss": 1.477401852607727
+    },
+    {
+      "coordinate_loss": 0.5148049592971802,
+      "gradient_norm_before_clipping": 82.46422576904297,
+      "sequence_end_loss": 0.12045988440513611,
+      "step": 82,
+      "stroke_end_loss": 1.0344849824905396,
+      "total_loss": 1.6697498559951782
+    },
+    {
+      "coordinate_loss": 0.7491380572319031,
+      "gradient_norm_before_clipping": 99.19281005859375,
+      "sequence_end_loss": 0.12321443110704422,
+      "step": 83,
+      "stroke_end_loss": 1.0325409173965454,
+      "total_loss": 1.904893398284912
+    },
+    {
+      "coordinate_loss": 0.7233635783195496,
+      "gradient_norm_before_clipping": 61.9156494140625,
+      "sequence_end_loss": 0.12615478038787842,
+      "step": 84,
+      "stroke_end_loss": 1.030799150466919,
+      "total_loss": 1.8803175687789917
+    },
+    {
+      "coordinate_loss": 0.6463868618011475,
+      "gradient_norm_before_clipping": 29.901315689086914,
+      "sequence_end_loss": 0.1285196989774704,
+      "step": 85,
+      "stroke_end_loss": 1.0297986268997192,
+      "total_loss": 1.8047051429748535
+    },
+    {
+      "coordinate_loss": 0.5486611723899841,
+      "gradient_norm_before_clipping": 59.43751525878906,
+      "sequence_end_loss": 0.1299181580543518,
+      "step": 86,
+      "stroke_end_loss": 1.0298678874969482,
+      "total_loss": 1.7084472179412842
+    },
+    {
+      "coordinate_loss": 0.368356317281723,
+      "gradient_norm_before_clipping": 32.76234817504883,
+      "sequence_end_loss": 0.1314808428287506,
+      "step": 87,
+      "stroke_end_loss": 1.030734658241272,
+      "total_loss": 1.5305718183517456
+    },
+    {
+      "coordinate_loss": 0.4003514349460602,
+      "gradient_norm_before_clipping": 56.918033599853516,
+      "sequence_end_loss": 0.13186998665332794,
+      "step": 88,
+      "stroke_end_loss": 1.0312448740005493,
+      "total_loss": 1.5634663105010986
+    },
+    {
+      "coordinate_loss": 0.5112761855125427,
+      "gradient_norm_before_clipping": 78.96261596679688,
+      "sequence_end_loss": 0.1296839565038681,
+      "step": 89,
+      "stroke_end_loss": 1.0309287309646606,
+      "total_loss": 1.671888828277588
+    },
+    {
+      "coordinate_loss": 0.42618682980537415,
+      "gradient_norm_before_clipping": 47.912017822265625,
+      "sequence_end_loss": 0.1261182576417923,
+      "step": 90,
+      "stroke_end_loss": 1.0302767753601074,
+      "total_loss": 1.582581877708435
+    },
+    {
+      "coordinate_loss": 0.3043363094329834,
+      "gradient_norm_before_clipping": 38.526275634765625,
+      "sequence_end_loss": 0.12146090716123581,
+      "step": 91,
+      "stroke_end_loss": 1.0294097661972046,
+      "total_loss": 1.4552069902420044
+    },
+    {
+      "coordinate_loss": 0.2766358256340027,
+      "gradient_norm_before_clipping": 53.70766067504883,
+      "sequence_end_loss": 0.11810088157653809,
+      "step": 92,
+      "stroke_end_loss": 1.0288574695587158,
+      "total_loss": 1.4235942363739014
+    },
+    {
+      "coordinate_loss": 0.27479106187820435,
+      "gradient_norm_before_clipping": 30.025556564331055,
+      "sequence_end_loss": 0.11680158972740173,
+      "step": 93,
+      "stroke_end_loss": 1.0291894674301147,
+      "total_loss": 1.420782208442688
+    },
+    {
+      "coordinate_loss": 0.265289306640625,
+      "gradient_norm_before_clipping": 42.97661590576172,
+      "sequence_end_loss": 0.11771264672279358,
+      "step": 94,
+      "stroke_end_loss": 1.030192255973816,
+      "total_loss": 1.413194179534912
+    },
+    {
+      "coordinate_loss": 0.2698732912540436,
+      "gradient_norm_before_clipping": 52.959320068359375,
+      "sequence_end_loss": 0.11954707652330399,
+      "step": 95,
+      "stroke_end_loss": 1.0310715436935425,
+      "total_loss": 1.4204919338226318
+    },
+    {
+      "coordinate_loss": 0.22435840964317322,
+      "gradient_norm_before_clipping": 18.85905647277832,
+      "sequence_end_loss": 0.12052670866250992,
+      "step": 96,
+      "stroke_end_loss": 1.0310373306274414,
+      "total_loss": 1.375922441482544
+    },
+    {
+      "coordinate_loss": 0.14496828615665436,
+      "gradient_norm_before_clipping": 48.73210144042969,
+      "sequence_end_loss": 0.11686386168003082,
+      "step": 97,
+      "stroke_end_loss": 1.0285693407058716,
+      "total_loss": 1.2904014587402344
+    },
+    {
+      "coordinate_loss": 0.21867641806602478,
+      "gradient_norm_before_clipping": 48.39421844482422,
+      "sequence_end_loss": 0.11513002961874008,
+      "step": 98,
+      "stroke_end_loss": 1.02687668800354,
+      "total_loss": 1.3606832027435303
+    },
+    {
+      "coordinate_loss": 0.2704417407512665,
+      "gradient_norm_before_clipping": 25.038898468017578,
+      "sequence_end_loss": 0.11487407982349396,
+      "step": 99,
+      "stroke_end_loss": 1.0259312391281128,
+      "total_loss": 1.4112471342086792
+    },
+    {
+      "coordinate_loss": 0.16169632971286774,
+      "gradient_norm_before_clipping": 33.175926208496094,
+      "sequence_end_loss": 0.11606880277395248,
+      "step": 100,
+      "stroke_end_loss": 1.0256866216659546,
+      "total_loss": 1.3034517765045166
+    },
+    {
+      "coordinate_loss": 0.10016056150197983,
+      "gradient_norm_before_clipping": 12.16972541809082,
+      "sequence_end_loss": 0.11855043470859528,
+      "step": 101,
+      "stroke_end_loss": 1.0259222984313965,
+      "total_loss": 1.2446333169937134
+    },
+    {
+      "coordinate_loss": 0.07224073261022568,
+      "gradient_norm_before_clipping": 22.008623123168945,
+      "sequence_end_loss": 0.11877993494272232,
+      "step": 102,
+      "stroke_end_loss": 1.0251623392105103,
+      "total_loss": 1.2161829471588135
+    },
+    {
+      "coordinate_loss": 0.0942959412932396,
+      "gradient_norm_before_clipping": 24.780744552612305,
+      "sequence_end_loss": 0.11792784184217453,
+      "step": 103,
+      "stroke_end_loss": 1.024653434753418,
+      "total_loss": 1.236877202987671
+    },
+    {
+      "coordinate_loss": 0.059072110801935196,
+      "gradient_norm_before_clipping": 26.55927085876465,
+      "sequence_end_loss": 0.11602620780467987,
+      "step": 104,
+      "stroke_end_loss": 1.0244343280792236,
+      "total_loss": 1.1995326280593872
+    },
+    {
+      "coordinate_loss": 0.00841055903583765,
+      "gradient_norm_before_clipping": 20.48787498474121,
+      "sequence_end_loss": 0.11495906114578247,
+      "step": 105,
+      "stroke_end_loss": 1.0242619514465332,
+      "total_loss": 1.1476316452026367
+    },
+    {
+      "coordinate_loss": 0.009205786511301994,
+      "gradient_norm_before_clipping": 17.65144157409668,
+      "sequence_end_loss": 0.1162579283118248,
+      "step": 106,
+      "stroke_end_loss": 1.023517370223999,
+      "total_loss": 1.1489810943603516
+    },
+    {
+      "coordinate_loss": -0.0176077987998724,
+      "gradient_norm_before_clipping": 36.793495178222656,
+      "sequence_end_loss": 0.11799588799476624,
+      "step": 107,
+      "stroke_end_loss": 1.0212655067443848,
+      "total_loss": 1.1216535568237305
+    },
+    {
+      "coordinate_loss": -0.05812867730855942,
+      "gradient_norm_before_clipping": 18.84512710571289,
+      "sequence_end_loss": 0.12045766413211823,
+      "step": 108,
+      "stroke_end_loss": 1.018936276435852,
+      "total_loss": 1.0812653303146362
+    },
+    {
+      "coordinate_loss": -0.04242135211825371,
+      "gradient_norm_before_clipping": 60.651573181152344,
+      "sequence_end_loss": 0.12270063161849976,
+      "step": 109,
+      "stroke_end_loss": 1.0173149108886719,
+      "total_loss": 1.0975942611694336
+    },
+    {
+      "coordinate_loss": -0.043477900326251984,
+      "gradient_norm_before_clipping": 44.96553039550781,
+      "sequence_end_loss": 0.12468371540307999,
+      "step": 110,
+      "stroke_end_loss": 1.0159443616867065,
+      "total_loss": 1.097150206565857
+    },
+    {
+      "coordinate_loss": -0.03887924179434776,
+      "gradient_norm_before_clipping": 50.26854705810547,
+      "sequence_end_loss": 0.12493981420993805,
+      "step": 111,
+      "stroke_end_loss": 1.015181541442871,
+      "total_loss": 1.101242184638977
+    },
+    {
+      "coordinate_loss": -0.10426601022481918,
+      "gradient_norm_before_clipping": 32.06325912475586,
+      "sequence_end_loss": 0.12263751775026321,
+      "step": 112,
+      "stroke_end_loss": 1.0156364440917969,
+      "total_loss": 1.0340080261230469
+    },
+    {
+      "coordinate_loss": -0.07890263199806213,
+      "gradient_norm_before_clipping": 81.41853332519531,
+      "sequence_end_loss": 0.11983694136142731,
+      "step": 113,
+      "stroke_end_loss": 1.0168291330337524,
+      "total_loss": 1.0577634572982788
+    },
+    {
+      "coordinate_loss": -0.08385183662176132,
+      "gradient_norm_before_clipping": 70.6991195678711,
+      "sequence_end_loss": 0.11835767328739166,
+      "step": 114,
+      "stroke_end_loss": 1.01761794090271,
+      "total_loss": 1.052123785018921
+    },
+    {
+      "coordinate_loss": -0.11523084342479706,
+      "gradient_norm_before_clipping": 35.32948303222656,
+      "sequence_end_loss": 0.11715438216924667,
+      "step": 115,
+      "stroke_end_loss": 1.0179078578948975,
+      "total_loss": 1.0198314189910889
+    },
+    {
+      "coordinate_loss": -0.13076823949813843,
+      "gradient_norm_before_clipping": 49.527862548828125,
+      "sequence_end_loss": 0.11606143414974213,
+      "step": 116,
+      "stroke_end_loss": 1.0167735815048218,
+      "total_loss": 1.002066731452942
+    },
+    {
+      "coordinate_loss": -0.17717835307121277,
+      "gradient_norm_before_clipping": 35.36540222167969,
+      "sequence_end_loss": 0.11605817079544067,
+      "step": 117,
+      "stroke_end_loss": 1.0150220394134521,
+      "total_loss": 0.9539018273353577
+    },
+    {
+      "coordinate_loss": -0.22314560413360596,
+      "gradient_norm_before_clipping": 16.92881202697754,
+      "sequence_end_loss": 0.11750473827123642,
+      "step": 118,
+      "stroke_end_loss": 1.013210415840149,
+      "total_loss": 0.9075695276260376
+    },
+    {
+      "coordinate_loss": -0.1771036833524704,
+      "gradient_norm_before_clipping": 77.66162109375,
+      "sequence_end_loss": 0.1202276349067688,
+      "step": 119,
+      "stroke_end_loss": 1.0120049715042114,
+      "total_loss": 0.9551289081573486
+    },
+    {
+      "coordinate_loss": -0.13560672104358673,
+      "gradient_norm_before_clipping": 60.309898376464844,
+      "sequence_end_loss": 0.1221812292933464,
+      "step": 120,
+      "stroke_end_loss": 1.0107625722885132,
+      "total_loss": 0.9973371028900146
+    },
+    {
+      "coordinate_loss": -0.1542014628648758,
+      "gradient_norm_before_clipping": 61.84965133666992,
+      "sequence_end_loss": 0.12182741612195969,
+      "step": 121,
+      "stroke_end_loss": 1.0090965032577515,
+      "total_loss": 0.9767224788665771
+    },
+    {
+      "coordinate_loss": -0.2236173152923584,
+      "gradient_norm_before_clipping": 42.653995513916016,
+      "sequence_end_loss": 0.12037263810634613,
+      "step": 122,
+      "stroke_end_loss": 1.0071887969970703,
+      "total_loss": 0.9039441347122192
+    },
+    {
+      "coordinate_loss": -0.18474450707435608,
+      "gradient_norm_before_clipping": 82.4113540649414,
+      "sequence_end_loss": 0.11897403746843338,
+      "step": 123,
+      "stroke_end_loss": 1.0060408115386963,
+      "total_loss": 0.9402703642845154
+    },
+    {
+      "coordinate_loss": -0.20854902267456055,
+      "gradient_norm_before_clipping": 70.48619842529297,
+      "sequence_end_loss": 0.11762619018554688,
+      "step": 124,
+      "stroke_end_loss": 1.0061066150665283,
+      "total_loss": 0.9151837825775146
+    },
+    {
+      "coordinate_loss": -0.25299665331840515,
+      "gradient_norm_before_clipping": 74.43081665039062,
+      "sequence_end_loss": 0.1166563630104065,
+      "step": 125,
+      "stroke_end_loss": 1.007333517074585,
+      "total_loss": 0.8709931969642639
+    },
+    {
+      "coordinate_loss": -0.23463188111782074,
+      "gradient_norm_before_clipping": 90.18891906738281,
+      "sequence_end_loss": 0.1162426695227623,
+      "step": 126,
+      "stroke_end_loss": 1.008584976196289,
+      "total_loss": 0.8901957273483276
+    },
+    {
+      "coordinate_loss": -0.2904195785522461,
+      "gradient_norm_before_clipping": 18.841890335083008,
+      "sequence_end_loss": 0.11557305604219437,
+      "step": 127,
+      "stroke_end_loss": 1.0093916654586792,
+      "total_loss": 0.8345451354980469
+    },
+    {
+      "coordinate_loss": -0.2628432810306549,
+      "gradient_norm_before_clipping": 70.3731460571289,
+      "sequence_end_loss": 0.11291076987981796,
+      "step": 128,
+      "stroke_end_loss": 1.006551742553711,
+      "total_loss": 0.8566192388534546
+    },
+    {
+      "coordinate_loss": -0.15923631191253662,
+      "gradient_norm_before_clipping": 31.387340545654297,
+      "sequence_end_loss": 0.1126423180103302,
+      "step": 129,
+      "stroke_end_loss": 1.0045007467269897,
+      "total_loss": 0.9579067230224609
+    },
+    {
+      "coordinate_loss": -0.23882025480270386,
+      "gradient_norm_before_clipping": 105.5510482788086,
+      "sequence_end_loss": 0.11500069499015808,
+      "step": 130,
+      "stroke_end_loss": 1.0037068128585815,
+      "total_loss": 0.8798872232437134
+    },
+    {
+      "coordinate_loss": -0.28714194893836975,
+      "gradient_norm_before_clipping": 83.77513122558594,
+      "sequence_end_loss": 0.11830153316259384,
+      "step": 131,
+      "stroke_end_loss": 1.0031334161758423,
+      "total_loss": 0.834293007850647
+    },
+    {
+      "coordinate_loss": -0.23450052738189697,
+      "gradient_norm_before_clipping": 60.672080993652344,
+      "sequence_end_loss": 0.12089020013809204,
+      "step": 132,
+      "stroke_end_loss": 1.0024431943893433,
+      "total_loss": 0.8888328671455383
+    },
+    {
+      "coordinate_loss": -0.2949070334434509,
+      "gradient_norm_before_clipping": 69.6428451538086,
+      "sequence_end_loss": 0.1188022568821907,
+      "step": 133,
+      "stroke_end_loss": 1.0016041994094849,
+      "total_loss": 0.825499415397644
+    },
+    {
+      "coordinate_loss": -0.37002304196357727,
+      "gradient_norm_before_clipping": 40.525882720947266,
+      "sequence_end_loss": 0.11490900814533234,
+      "step": 134,
+      "stroke_end_loss": 1.001050353050232,
+      "total_loss": 0.7459363341331482
+    },
+    {
+      "coordinate_loss": -0.3709668815135956,
+      "gradient_norm_before_clipping": 16.860107421875,
+      "sequence_end_loss": 0.11182653158903122,
+      "step": 135,
+      "stroke_end_loss": 1.0006706714630127,
+      "total_loss": 0.7415302991867065
+    },
+    {
+      "coordinate_loss": -0.41154736280441284,
+      "gradient_norm_before_clipping": 65.00343322753906,
+      "sequence_end_loss": 0.11247452348470688,
+      "step": 136,
+      "stroke_end_loss": 1.0011563301086426,
+      "total_loss": 0.7020834684371948
+    },
+    {
+      "coordinate_loss": -0.33262118697166443,
+      "gradient_norm_before_clipping": 26.80845069885254,
+      "sequence_end_loss": 0.11366473138332367,
+      "step": 137,
+      "stroke_end_loss": 1.0018672943115234,
+      "total_loss": 0.7829108238220215
+    },
+    {
+      "coordinate_loss": -0.3945492208003998,
+      "gradient_norm_before_clipping": 58.99300765991211,
+      "sequence_end_loss": 0.11261865496635437,
+      "step": 138,
+      "stroke_end_loss": 0.9999500513076782,
+      "total_loss": 0.7180194854736328
+    },
+    {
+      "coordinate_loss": -0.44050654768943787,
+      "gradient_norm_before_clipping": 18.213714599609375,
+      "sequence_end_loss": 0.11180339753627777,
+      "step": 139,
+      "stroke_end_loss": 0.9978194832801819,
+      "total_loss": 0.6691163778305054
+    },
+    {
+      "coordinate_loss": -0.43764257431030273,
+      "gradient_norm_before_clipping": 63.95330047607422,
+      "sequence_end_loss": 0.11297237128019333,
+      "step": 140,
+      "stroke_end_loss": 0.9975141882896423,
+      "total_loss": 0.6728439927101135
+    },
+    {
+      "coordinate_loss": -0.3683137893676758,
+      "gradient_norm_before_clipping": 30.22911834716797,
+      "sequence_end_loss": 0.11477191746234894,
+      "step": 141,
+      "stroke_end_loss": 0.9965708255767822,
+      "total_loss": 0.7430289387702942
+    },
+    {
+      "coordinate_loss": -0.4511473774909973,
+      "gradient_norm_before_clipping": 60.69245910644531,
+      "sequence_end_loss": 0.11554358899593353,
+      "step": 142,
+      "stroke_end_loss": 0.9934170842170715,
+      "total_loss": 0.657813310623169
+    },
+    {
+      "coordinate_loss": -0.4661414325237274,
+      "gradient_norm_before_clipping": 29.663564682006836,
+      "sequence_end_loss": 0.11628368496894836,
+      "step": 143,
+      "stroke_end_loss": 0.991298496723175,
+      "total_loss": 0.641440749168396
+    },
+    {
+      "coordinate_loss": -0.5163325071334839,
+      "gradient_norm_before_clipping": 20.57485008239746,
+      "sequence_end_loss": 0.11427310109138489,
+      "step": 144,
+      "stroke_end_loss": 0.991885244846344,
+      "total_loss": 0.5898258686065674
+    },
+    {
+      "coordinate_loss": -0.4888237416744232,
+      "gradient_norm_before_clipping": 82.77603912353516,
+      "sequence_end_loss": 0.11210831254720688,
+      "step": 145,
+      "stroke_end_loss": 0.9946145415306091,
+      "total_loss": 0.6178991198539734
+    },
+    {
+      "coordinate_loss": -0.4263142943382263,
+      "gradient_norm_before_clipping": 52.95356369018555,
+      "sequence_end_loss": 0.11124514788389206,
+      "step": 146,
+      "stroke_end_loss": 0.9964264035224915,
+      "total_loss": 0.6813572645187378
+    },
+    {
+      "coordinate_loss": -0.4240174889564514,
+      "gradient_norm_before_clipping": 95.40968322753906,
+      "sequence_end_loss": 0.11004721373319626,
+      "step": 147,
+      "stroke_end_loss": 0.9949687123298645,
+      "total_loss": 0.6809984445571899
+    },
+    {
+      "coordinate_loss": -0.4303726553916931,
+      "gradient_norm_before_clipping": 87.99433135986328,
+      "sequence_end_loss": 0.10888668149709702,
+      "step": 148,
+      "stroke_end_loss": 0.9928334951400757,
+      "total_loss": 0.6713474988937378
+    },
+    {
+      "coordinate_loss": -0.4266887307167053,
+      "gradient_norm_before_clipping": 83.19647216796875,
+      "sequence_end_loss": 0.10830338299274445,
+      "step": 149,
+      "stroke_end_loss": 0.9904443621635437,
+      "total_loss": 0.6720589995384216
+    },
+    {
+      "coordinate_loss": -0.49547284841537476,
+      "gradient_norm_before_clipping": 73.43090057373047,
+      "sequence_end_loss": 0.10872171819210052,
+      "step": 150,
+      "stroke_end_loss": 0.9881319403648376,
+      "total_loss": 0.6013808250427246
+    },
+    {
+      "coordinate_loss": -0.5520709156990051,
+      "gradient_norm_before_clipping": 103.68724822998047,
+      "sequence_end_loss": 0.11012973636388779,
+      "step": 151,
+      "stroke_end_loss": 0.9862512946128845,
+      "total_loss": 0.5443100929260254
+    },
+    {
+      "coordinate_loss": -0.570074200630188,
+      "gradient_norm_before_clipping": 97.45953369140625,
+      "sequence_end_loss": 0.11222387105226517,
+      "step": 152,
+      "stroke_end_loss": 0.9843151569366455,
+      "total_loss": 0.5264648199081421
+    },
+    {
+      "coordinate_loss": -0.5522996187210083,
+      "gradient_norm_before_clipping": 90.18905639648438,
+      "sequence_end_loss": 0.11481200903654099,
+      "step": 153,
+      "stroke_end_loss": 0.9820473790168762,
+      "total_loss": 0.5445597767829895
+    },
+    {
+      "coordinate_loss": -0.5482017993927002,
+      "gradient_norm_before_clipping": 85.7799072265625,
+      "sequence_end_loss": 0.11622485518455505,
+      "step": 154,
+      "stroke_end_loss": 0.980331301689148,
+      "total_loss": 0.5483543872833252
+    },
+    {
+      "coordinate_loss": -0.5751237869262695,
+      "gradient_norm_before_clipping": 88.20069122314453,
+      "sequence_end_loss": 0.115662582218647,
+      "step": 155,
+      "stroke_end_loss": 0.9793636202812195,
+      "total_loss": 0.5199024081230164
+    },
+    {
+      "coordinate_loss": -0.614702582359314,
+      "gradient_norm_before_clipping": 73.34886932373047,
+      "sequence_end_loss": 0.1143987849354744,
+      "step": 156,
+      "stroke_end_loss": 0.9782819151878357,
+      "total_loss": 0.4779781103134155
+    },
+    {
+      "coordinate_loss": -0.5902953743934631,
+      "gradient_norm_before_clipping": 113.99668884277344,
+      "sequence_end_loss": 0.11269485950469971,
+      "step": 157,
+      "stroke_end_loss": 0.9774543046951294,
+      "total_loss": 0.49985378980636597
+    },
+    {
+      "coordinate_loss": -0.6087554097175598,
+      "gradient_norm_before_clipping": 110.63872528076172,
+      "sequence_end_loss": 0.11099386215209961,
+      "step": 158,
+      "stroke_end_loss": 0.977550208568573,
+      "total_loss": 0.4797886610031128
+    },
+    {
+      "coordinate_loss": -0.6546743512153625,
+      "gradient_norm_before_clipping": 74.29798126220703,
+      "sequence_end_loss": 0.10978186875581741,
+      "step": 159,
+      "stroke_end_loss": 0.9781774282455444,
+      "total_loss": 0.4332849383354187
+    },
+    {
+      "coordinate_loss": -0.677674412727356,
+      "gradient_norm_before_clipping": 62.88115692138672,
+      "sequence_end_loss": 0.10928412526845932,
+      "step": 160,
+      "stroke_end_loss": 0.9783682823181152,
+      "total_loss": 0.4099780023097992
+    },
+    {
+      "coordinate_loss": -0.6284496188163757,
+      "gradient_norm_before_clipping": 132.5280303955078,
+      "sequence_end_loss": 0.10946229845285416,
+      "step": 161,
+      "stroke_end_loss": 0.9776180386543274,
+      "total_loss": 0.4586307108402252
+    },
+    {
+      "coordinate_loss": -0.6202002167701721,
+      "gradient_norm_before_clipping": 132.2462158203125,
+      "sequence_end_loss": 0.1097978800535202,
+      "step": 162,
+      "stroke_end_loss": 0.9766446948051453,
+      "total_loss": 0.46624237298965454
+    },
+    {
+      "coordinate_loss": -0.6857150793075562,
+      "gradient_norm_before_clipping": 51.77012634277344,
+      "sequence_end_loss": 0.1099938303232193,
+      "step": 163,
+      "stroke_end_loss": 0.975525975227356,
+      "total_loss": 0.3998047113418579
+    },
+    {
+      "coordinate_loss": -0.7299314141273499,
+      "gradient_norm_before_clipping": 37.7357063293457,
+      "sequence_end_loss": 0.11002801358699799,
+      "step": 164,
+      "stroke_end_loss": 0.9734041094779968,
+      "total_loss": 0.35350072383880615
+    },
+    {
+      "coordinate_loss": -0.659761905670166,
+      "gradient_norm_before_clipping": 137.3263702392578,
+      "sequence_end_loss": 0.110179603099823,
+      "step": 165,
+      "stroke_end_loss": 0.9715848565101624,
+      "total_loss": 0.42200255393981934
+    },
+    {
+      "coordinate_loss": -0.6742592453956604,
+      "gradient_norm_before_clipping": 103.92767333984375,
+      "sequence_end_loss": 0.11038453131914139,
+      "step": 166,
+      "stroke_end_loss": 0.9705948829650879,
+      "total_loss": 0.4067201614379883
+    },
+    {
+      "coordinate_loss": -0.6455097198486328,
+      "gradient_norm_before_clipping": 112.9592514038086,
+      "sequence_end_loss": 0.11084283143281937,
+      "step": 167,
+      "stroke_end_loss": 0.9703378677368164,
+      "total_loss": 0.43567097187042236
+    },
+    {
+      "coordinate_loss": -0.6514089703559875,
+      "gradient_norm_before_clipping": 117.99136352539062,
+      "sequence_end_loss": 0.11147698760032654,
+      "step": 168,
+      "stroke_end_loss": 0.9697900414466858,
+      "total_loss": 0.4298580586910248
+    },
+    {
+      "coordinate_loss": -0.7324526906013489,
+      "gradient_norm_before_clipping": 63.0098991394043,
+      "sequence_end_loss": 0.11208925396203995,
+      "step": 169,
+      "stroke_end_loss": 0.968928337097168,
+      "total_loss": 0.34856489300727844
+    },
+    {
+      "coordinate_loss": -0.7741659879684448,
+      "gradient_norm_before_clipping": 56.353302001953125,
+      "sequence_end_loss": 0.11179262399673462,
+      "step": 170,
+      "stroke_end_loss": 0.9682077765464783,
+      "total_loss": 0.30583441257476807
+    },
+    {
+      "coordinate_loss": -0.7193322777748108,
+      "gradient_norm_before_clipping": 138.0704803466797,
+      "sequence_end_loss": 0.11041836440563202,
+      "step": 171,
+      "stroke_end_loss": 0.9677722454071045,
+      "total_loss": 0.3588583469390869
+    },
+    {
+      "coordinate_loss": -0.71178138256073,
+      "gradient_norm_before_clipping": 123.14739227294922,
+      "sequence_end_loss": 0.10952380299568176,
+      "step": 172,
+      "stroke_end_loss": 0.9670062065124512,
+      "total_loss": 0.36474862694740295
+    },
+    {
+      "coordinate_loss": -0.72181636095047,
+      "gradient_norm_before_clipping": 81.08501434326172,
+      "sequence_end_loss": 0.10920193046331406,
+      "step": 173,
+      "stroke_end_loss": 0.9660385251045227,
+      "total_loss": 0.3534241020679474
+    },
+    {
+      "coordinate_loss": -0.7814424633979797,
+      "gradient_norm_before_clipping": 54.20598602294922,
+      "sequence_end_loss": 0.10883444547653198,
+      "step": 174,
+      "stroke_end_loss": 0.9658646583557129,
+      "total_loss": 0.29325664043426514
+    },
+    {
+      "coordinate_loss": -0.693845808506012,
+      "gradient_norm_before_clipping": 163.0052947998047,
+      "sequence_end_loss": 0.10894935578107834,
+      "step": 175,
+      "stroke_end_loss": 0.9658698439598083,
+      "total_loss": 0.3809733986854553
+    },
+    {
+      "coordinate_loss": -0.6542788147926331,
+      "gradient_norm_before_clipping": 155.6459503173828,
+      "sequence_end_loss": 0.10944593697786331,
+      "step": 176,
+      "stroke_end_loss": 0.9652132391929626,
+      "total_loss": 0.4203803539276123
+    },
+    {
+      "coordinate_loss": -0.7472056150436401,
+      "gradient_norm_before_clipping": 47.96531677246094,
+      "sequence_end_loss": 0.10993143171072006,
+      "step": 177,
+      "stroke_end_loss": 0.9636883735656738,
+      "total_loss": 0.32641419768333435
+    },
+    {
+      "coordinate_loss": -0.7985420227050781,
+      "gradient_norm_before_clipping": 114.42382049560547,
+      "sequence_end_loss": 0.1106085479259491,
+      "step": 178,
+      "stroke_end_loss": 0.960079550743103,
+      "total_loss": 0.272146075963974
+    },
+    {
+      "coordinate_loss": -0.7871587872505188,
+      "gradient_norm_before_clipping": 25.044889450073242,
+      "sequence_end_loss": 0.11155961453914642,
+      "step": 179,
+      "stroke_end_loss": 0.9580662250518799,
+      "total_loss": 0.2824670672416687
+    },
+    {
+      "coordinate_loss": -0.7407074570655823,
+      "gradient_norm_before_clipping": 130.75457763671875,
+      "sequence_end_loss": 0.1110510528087616,
+      "step": 180,
+      "stroke_end_loss": 0.9607056379318237,
+      "total_loss": 0.33104923367500305
+    },
+    {
+      "coordinate_loss": -0.5855310559272766,
+      "gradient_norm_before_clipping": 49.12986373901367,
+      "sequence_end_loss": 0.11094973981380463,
+      "step": 181,
+      "stroke_end_loss": 0.9630807042121887,
+      "total_loss": 0.48849940299987793
+    },
+    {
+      "coordinate_loss": -0.7615988850593567,
+      "gradient_norm_before_clipping": 185.2367401123047,
+      "sequence_end_loss": 0.10887511819601059,
+      "step": 182,
+      "stroke_end_loss": 0.9586380124092102,
+      "total_loss": 0.3059142529964447
+    },
+    {
+      "coordinate_loss": -0.6762882471084595,
+      "gradient_norm_before_clipping": 159.752197265625,
+      "sequence_end_loss": 0.1075073778629303,
+      "step": 183,
+      "stroke_end_loss": 0.9553256034851074,
+      "total_loss": 0.38654473423957825
+    },
+    {
+      "coordinate_loss": -0.5752727389335632,
+      "gradient_norm_before_clipping": 95.18055725097656,
+      "sequence_end_loss": 0.10693521797657013,
+      "step": 184,
+      "stroke_end_loss": 0.9540159702301025,
+      "total_loss": 0.48567843437194824
+    },
+    {
+      "coordinate_loss": -0.5846594572067261,
+      "gradient_norm_before_clipping": 139.49639892578125,
+      "sequence_end_loss": 0.10687825083732605,
+      "step": 185,
+      "stroke_end_loss": 0.9532917737960815,
+      "total_loss": 0.4755105674266815
+    },
+    {
+      "coordinate_loss": -0.7627127170562744,
+      "gradient_norm_before_clipping": 23.954988479614258,
+      "sequence_end_loss": 0.10731968283653259,
+      "step": 186,
+      "stroke_end_loss": 0.9521315693855286,
+      "total_loss": 0.29673853516578674
+    },
+    {
+      "coordinate_loss": -0.7431188821792603,
+      "gradient_norm_before_clipping": 97.39820098876953,
+      "sequence_end_loss": 0.11334097385406494,
+      "step": 187,
+      "stroke_end_loss": 0.9508440494537354,
+      "total_loss": 0.32106614112854004
+    },
+    {
+      "coordinate_loss": -0.243923619389534,
+      "gradient_norm_before_clipping": 46.091732025146484,
+      "sequence_end_loss": 0.11788523197174072,
+      "step": 188,
+      "stroke_end_loss": 0.9518513679504395,
+      "total_loss": 0.8258129954338074
+    },
+    {
+      "coordinate_loss": -0.5425994992256165,
+      "gradient_norm_before_clipping": 82.99878692626953,
+      "sequence_end_loss": 0.11420383304357529,
+      "step": 189,
+      "stroke_end_loss": 0.9497613310813904,
+      "total_loss": 0.5213656425476074
+    },
+    {
+      "coordinate_loss": -0.855194091796875,
+      "gradient_norm_before_clipping": 96.27705383300781,
+      "sequence_end_loss": 0.11042322218418121,
+      "step": 190,
+      "stroke_end_loss": 0.9464097619056702,
+      "total_loss": 0.20163889229297638
+    },
+    {
+      "coordinate_loss": -0.800730288028717,
+      "gradient_norm_before_clipping": 66.27587890625,
+      "sequence_end_loss": 0.10828951001167297,
+      "step": 191,
+      "stroke_end_loss": 0.9447367787361145,
+      "total_loss": 0.25229600071907043
+    },
+    {
+      "coordinate_loss": -0.5907700061798096,
+      "gradient_norm_before_clipping": 172.36859130859375,
+      "sequence_end_loss": 0.10733526200056076,
+      "step": 192,
+      "stroke_end_loss": 0.9442773461341858,
+      "total_loss": 0.4608426094055176
+    },
+    {
+      "coordinate_loss": -0.48119598627090454,
+      "gradient_norm_before_clipping": 173.02813720703125,
+      "sequence_end_loss": 0.10659151524305344,
+      "step": 193,
+      "stroke_end_loss": 0.9433708190917969,
+      "total_loss": 0.5687663555145264
+    },
+    {
+      "coordinate_loss": -0.5401185154914856,
+      "gradient_norm_before_clipping": 53.049293518066406,
+      "sequence_end_loss": 0.10576149821281433,
+      "step": 194,
+      "stroke_end_loss": 0.9420487284660339,
+      "total_loss": 0.5076917409896851
+    },
+    {
+      "coordinate_loss": -0.7393373250961304,
+      "gradient_norm_before_clipping": 58.161067962646484,
+      "sequence_end_loss": 0.10474779456853867,
+      "step": 195,
+      "stroke_end_loss": 0.9416694641113281,
+      "total_loss": 0.307079941034317
+    },
+    {
+      "coordinate_loss": -0.8059868812561035,
+      "gradient_norm_before_clipping": 142.344970703125,
+      "sequence_end_loss": 0.10602875053882599,
+      "step": 196,
+      "stroke_end_loss": 0.9413877129554749,
+      "total_loss": 0.24142958223819733
+    },
+    {
+      "coordinate_loss": -0.8526772260665894,
+      "gradient_norm_before_clipping": 58.76496887207031,
+      "sequence_end_loss": 0.10900646448135376,
+      "step": 197,
+      "stroke_end_loss": 0.9403848648071289,
+      "total_loss": 0.1967141032218933
+    },
+    {
+      "coordinate_loss": -0.5408333539962769,
+      "gradient_norm_before_clipping": 244.03318786621094,
+      "sequence_end_loss": 0.11352317035198212,
+      "step": 198,
+      "stroke_end_loss": 0.9380637407302856,
+      "total_loss": 0.5107535719871521
+    },
+    {
+      "coordinate_loss": -0.3566904366016388,
+      "gradient_norm_before_clipping": 250.00572204589844,
+      "sequence_end_loss": 0.1163635179400444,
+      "step": 199,
+      "stroke_end_loss": 0.9371151924133301,
+      "total_loss": 0.6967883110046387
+    },
+    {
+      "coordinate_loss": -0.5442758798599243,
+      "gradient_norm_before_clipping": 59.51677322387695,
+      "sequence_end_loss": 0.11643014848232269,
+      "step": 200,
+      "stroke_end_loss": 0.9372857213020325,
+      "total_loss": 0.509440004825592
+    },
+    {
+      "coordinate_loss": -0.27549147605895996,
+      "gradient_norm_before_clipping": 318.32379150390625,
+      "sequence_end_loss": 0.11045877635478973,
+      "step": 201,
+      "stroke_end_loss": 0.9390154480934143,
+      "total_loss": 0.7739827632904053
+    },
+    {
+      "coordinate_loss": 0.08511020988225937,
+      "gradient_norm_before_clipping": 390.9884338378906,
+      "sequence_end_loss": 0.10702337324619293,
+      "step": 202,
+      "stroke_end_loss": 0.9402402639389038,
+      "total_loss": 1.1323738098144531
+    },
+    {
+      "coordinate_loss": -0.14333675801753998,
+      "gradient_norm_before_clipping": 310.8274230957031,
+      "sequence_end_loss": 0.1050366535782814,
+      "step": 203,
+      "stroke_end_loss": 0.9408149719238281,
+      "total_loss": 0.9025148749351501
+    },
+    {
+      "coordinate_loss": -0.5362182855606079,
+      "gradient_norm_before_clipping": 80.2658462524414,
+      "sequence_end_loss": 0.10358425229787827,
+      "step": 204,
+      "stroke_end_loss": 0.940462052822113,
+      "total_loss": 0.5078279972076416
+    },
+    {
+      "coordinate_loss": -0.5888570547103882,
+      "gradient_norm_before_clipping": 313.64727783203125,
+      "sequence_end_loss": 0.10298849642276764,
+      "step": 205,
+      "stroke_end_loss": 0.9350133538246155,
+      "total_loss": 0.44914478063583374
+    },
+    {
+      "coordinate_loss": -0.29145339131355286,
+      "gradient_norm_before_clipping": 321.3887939453125,
+      "sequence_end_loss": 0.10447417944669724,
+      "step": 206,
+      "stroke_end_loss": 0.9304103255271912,
+      "total_loss": 0.7434310913085938
+    },
+    {
+      "coordinate_loss": -0.26921579241752625,
+      "gradient_norm_before_clipping": 162.19595336914062,
+      "sequence_end_loss": 0.10677223652601242,
+      "step": 207,
+      "stroke_end_loss": 0.9273245334625244,
+      "total_loss": 0.7648809552192688
+    },
+    {
+      "coordinate_loss": -0.20183157920837402,
+      "gradient_norm_before_clipping": 168.64707946777344,
+      "sequence_end_loss": 0.10826972126960754,
+      "step": 208,
+      "stroke_end_loss": 0.9258275032043457,
+      "total_loss": 0.8322656154632568
+    },
+    {
+      "coordinate_loss": -0.13061043620109558,
+      "gradient_norm_before_clipping": 247.62745666503906,
+      "sequence_end_loss": 0.10876259207725525,
+      "step": 209,
+      "stroke_end_loss": 0.9245695471763611,
+      "total_loss": 0.9027217626571655
+    },
+    {
+      "coordinate_loss": -0.36664050817489624,
+      "gradient_norm_before_clipping": 194.90814208984375,
+      "sequence_end_loss": 0.10907197743654251,
+      "step": 210,
+      "stroke_end_loss": 0.923137366771698,
+      "total_loss": 0.6655688285827637
+    },
+    {
+      "coordinate_loss": -0.5419497489929199,
+      "gradient_norm_before_clipping": 64.82169342041016,
+      "sequence_end_loss": 0.1092248260974884,
+      "step": 211,
+      "stroke_end_loss": 0.9216417670249939,
+      "total_loss": 0.4889168441295624
+    },
+    {
+      "coordinate_loss": -0.6144595742225647,
+      "gradient_norm_before_clipping": 100.62703704833984,
+      "sequence_end_loss": 0.10740829259157181,
+      "step": 212,
+      "stroke_end_loss": 0.9217550754547119,
+      "total_loss": 0.4147037863731384
+    },
+    {
+      "coordinate_loss": -0.7354024648666382,
+      "gradient_norm_before_clipping": 82.6828842163086,
+      "sequence_end_loss": 0.1056949645280838,
+      "step": 213,
+      "stroke_end_loss": 0.9231646060943604,
+      "total_loss": 0.2934570908546448
+    },
+    {
+      "coordinate_loss": -0.9145598411560059,
+      "gradient_norm_before_clipping": 37.805606842041016,
+      "sequence_end_loss": 0.10450411587953568,
+      "step": 214,
+      "stroke_end_loss": 0.9241295456886292,
+      "total_loss": 0.11407382041215897
+    },
+    {
+      "coordinate_loss": -0.7288469076156616,
+      "gradient_norm_before_clipping": 188.6519775390625,
+      "sequence_end_loss": 0.10371018201112747,
+      "step": 215,
+      "stroke_end_loss": 0.9241758584976196,
+      "total_loss": 0.2990391254425049
+    },
+    {
+      "coordinate_loss": -0.4885862469673157,
+      "gradient_norm_before_clipping": 194.08102416992188,
+      "sequence_end_loss": 0.10349512100219727,
+      "step": 216,
+      "stroke_end_loss": 0.9246887564659119,
+      "total_loss": 0.5395976305007935
+    },
+    {
+      "coordinate_loss": -0.49066516757011414,
+      "gradient_norm_before_clipping": 41.33094787597656,
+      "sequence_end_loss": 0.10356635600328445,
+      "step": 217,
+      "stroke_end_loss": 0.924936830997467,
+      "total_loss": 0.5378380417823792
+    },
+    {
+      "coordinate_loss": -0.4685591459274292,
+      "gradient_norm_before_clipping": 223.5780487060547,
+      "sequence_end_loss": 0.10396841913461685,
+      "step": 218,
+      "stroke_end_loss": 0.9228760004043579,
+      "total_loss": 0.5582852959632874
+    },
+    {
+      "coordinate_loss": -0.4421197772026062,
+      "gradient_norm_before_clipping": 225.10398864746094,
+      "sequence_end_loss": 0.10502328723669052,
+      "step": 219,
+      "stroke_end_loss": 0.9204584956169128,
+      "total_loss": 0.5833619832992554
+    },
+    {
+      "coordinate_loss": -0.5311269164085388,
+      "gradient_norm_before_clipping": 39.8607177734375,
+      "sequence_end_loss": 0.10682418942451477,
+      "step": 220,
+      "stroke_end_loss": 0.9172157645225525,
+      "total_loss": 0.49291303753852844
+    },
+    {
+      "coordinate_loss": -0.38326188921928406,
+      "gradient_norm_before_clipping": 260.3170471191406,
+      "sequence_end_loss": 0.11172264814376831,
+      "step": 221,
+      "stroke_end_loss": 0.9106385707855225,
+      "total_loss": 0.6390992999076843
+    },
+    {
+      "coordinate_loss": -0.21921053528785706,
+      "gradient_norm_before_clipping": 275.4927062988281,
+      "sequence_end_loss": 0.11706601083278656,
+      "step": 222,
+      "stroke_end_loss": 0.9071874022483826,
+      "total_loss": 0.8050428628921509
+    },
+    {
+      "coordinate_loss": -0.39199313521385193,
+      "gradient_norm_before_clipping": 154.8513946533203,
+      "sequence_end_loss": 0.12138742208480835,
+      "step": 223,
+      "stroke_end_loss": 0.9059527516365051,
+      "total_loss": 0.6353470683097839
+    },
+    {
+      "coordinate_loss": -0.4559125006198883,
+      "gradient_norm_before_clipping": 118.65708923339844,
+      "sequence_end_loss": 0.12139955908060074,
+      "step": 224,
+      "stroke_end_loss": 0.905164361000061,
+      "total_loss": 0.5706514120101929
+    },
+    {
+      "coordinate_loss": -0.33346864581108093,
+      "gradient_norm_before_clipping": 236.19505310058594,
+      "sequence_end_loss": 0.11912433058023453,
+      "step": 225,
+      "stroke_end_loss": 0.9033918380737305,
+      "total_loss": 0.6890475153923035
+    },
+    {
+      "coordinate_loss": -0.5182871222496033,
+      "gradient_norm_before_clipping": 207.03224182128906,
+      "sequence_end_loss": 0.11749345809221268,
+      "step": 226,
+      "stroke_end_loss": 0.9014904499053955,
+      "total_loss": 0.5006967782974243
+    },
+    {
+      "coordinate_loss": -0.8185850381851196,
+      "gradient_norm_before_clipping": 30.879533767700195,
+      "sequence_end_loss": 0.11622541397809982,
+      "step": 227,
+      "stroke_end_loss": 0.8997482061386108,
+      "total_loss": 0.19738858938217163
+    },
+    {
+      "coordinate_loss": -0.7148939371109009,
+      "gradient_norm_before_clipping": 243.32740783691406,
+      "sequence_end_loss": 0.11033420264720917,
+      "step": 228,
+      "stroke_end_loss": 0.9036970734596252,
+      "total_loss": 0.2991373538970947
+    },
+    {
+      "coordinate_loss": -0.4993910491466522,
+      "gradient_norm_before_clipping": 303.1847229003906,
+      "sequence_end_loss": 0.1065419390797615,
+      "step": 229,
+      "stroke_end_loss": 0.9110196232795715,
+      "total_loss": 0.5181705355644226
+    },
+    {
+      "coordinate_loss": -0.5117836594581604,
+      "gradient_norm_before_clipping": 190.15728759765625,
+      "sequence_end_loss": 0.10438795387744904,
+      "step": 230,
+      "stroke_end_loss": 0.9175541996955872,
+      "total_loss": 0.5101584792137146
+    },
+    {
+      "coordinate_loss": -0.4476119875907898,
+      "gradient_norm_before_clipping": 112.26386260986328,
+      "sequence_end_loss": 0.1033259853720665,
+      "step": 231,
+      "stroke_end_loss": 0.919802188873291,
+      "total_loss": 0.5755161643028259
+    },
+    {
+      "coordinate_loss": -0.4997138977050781,
+      "gradient_norm_before_clipping": 183.17202758789062,
+      "sequence_end_loss": 0.10265132784843445,
+      "step": 232,
+      "stroke_end_loss": 0.9168261289596558,
+      "total_loss": 0.5197635889053345
+    },
+    {
+      "coordinate_loss": -0.7782264947891235,
+      "gradient_norm_before_clipping": 75.86735534667969,
+      "sequence_end_loss": 0.10242672264575958,
+      "step": 233,
+      "stroke_end_loss": 0.9121444821357727,
+      "total_loss": 0.23634470999240875
+    },
+    {
+      "coordinate_loss": -0.6210730671882629,
+      "gradient_norm_before_clipping": 207.40330505371094,
+      "sequence_end_loss": 0.10341279208660126,
+      "step": 234,
+      "stroke_end_loss": 0.9043402075767517,
+      "total_loss": 0.3866799473762512
+    },
+    {
+      "coordinate_loss": -0.3779720366001129,
+      "gradient_norm_before_clipping": 240.18434143066406,
+      "sequence_end_loss": 0.10461723804473877,
+      "step": 235,
+      "stroke_end_loss": 0.8980825543403625,
+      "total_loss": 0.624727725982666
+    },
+    {
+      "coordinate_loss": -0.5112481117248535,
+      "gradient_norm_before_clipping": 163.54771423339844,
+      "sequence_end_loss": 0.10546217858791351,
+      "step": 236,
+      "stroke_end_loss": 0.8943588137626648,
+      "total_loss": 0.488572895526886
+    },
+    {
+      "coordinate_loss": -0.7020933032035828,
+      "gradient_norm_before_clipping": 109.06441497802734,
+      "sequence_end_loss": 0.10526959598064423,
+      "step": 237,
+      "stroke_end_loss": 0.8937240839004517,
+      "total_loss": 0.2969003915786743
+    },
+    {
+      "coordinate_loss": -0.7043702602386475,
+      "gradient_norm_before_clipping": 225.0050506591797,
+      "sequence_end_loss": 0.10456240177154541,
+      "step": 238,
+      "stroke_end_loss": 0.8944672346115112,
+      "total_loss": 0.2946593761444092
+    },
+    {
+      "coordinate_loss": -0.8328306674957275,
+      "gradient_norm_before_clipping": 175.3616943359375,
+      "sequence_end_loss": 0.10434834659099579,
+      "step": 239,
+      "stroke_end_loss": 0.8951604962348938,
+      "total_loss": 0.16667817533016205
+    },
+    {
+      "coordinate_loss": -0.8966678380966187,
+      "gradient_norm_before_clipping": 52.34748077392578,
+      "sequence_end_loss": 0.10462503135204315,
+      "step": 240,
+      "stroke_end_loss": 0.8951338529586792,
+      "total_loss": 0.1030910462141037
+    },
+    {
+      "coordinate_loss": -0.9227659106254578,
+      "gradient_norm_before_clipping": 113.67060852050781,
+      "sequence_end_loss": 0.1049426794052124,
+      "step": 241,
+      "stroke_end_loss": 0.8927377462387085,
+      "total_loss": 0.07491451501846313
+    },
+    {
+      "coordinate_loss": -1.0285016298294067,
+      "gradient_norm_before_clipping": 26.87096405029297,
+      "sequence_end_loss": 0.10518012940883636,
+      "step": 242,
+      "stroke_end_loss": 0.8914274573326111,
+      "total_loss": -0.03189404308795929
+    },
+    {
+      "coordinate_loss": -0.9388447403907776,
+      "gradient_norm_before_clipping": 150.1608123779297,
+      "sequence_end_loss": 0.10452335327863693,
+      "step": 243,
+      "stroke_end_loss": 0.8921198844909668,
+      "total_loss": 0.05779849737882614
+    },
+    {
+      "coordinate_loss": -0.856577455997467,
+      "gradient_norm_before_clipping": 133.82000732421875,
+      "sequence_end_loss": 0.10406416654586792,
+      "step": 244,
+      "stroke_end_loss": 0.8952195644378662,
+      "total_loss": 0.1427062749862671
+    },
+    {
+      "coordinate_loss": -0.8406335115432739,
+      "gradient_norm_before_clipping": 53.30400848388672,
+      "sequence_end_loss": 0.10339193046092987,
+      "step": 245,
+      "stroke_end_loss": 0.8999111652374268,
+      "total_loss": 0.1626695841550827
+    },
+    {
+      "coordinate_loss": -1.0051305294036865,
+      "gradient_norm_before_clipping": 58.56546401977539,
+      "sequence_end_loss": 0.10140597820281982,
+      "step": 246,
+      "stroke_end_loss": 0.9001120328903198,
+      "total_loss": -0.003612518310546875
+    },
+    {
+      "coordinate_loss": -1.0393946170806885,
+      "gradient_norm_before_clipping": 92.70597076416016,
+      "sequence_end_loss": 0.09991103410720825,
+      "step": 247,
+      "stroke_end_loss": 0.8965480327606201,
+      "total_loss": -0.04293555021286011
+    },
+    {
+      "coordinate_loss": -0.9331620335578918,
+      "gradient_norm_before_clipping": 43.860469818115234,
+      "sequence_end_loss": 0.09948047995567322,
+      "step": 248,
+      "stroke_end_loss": 0.8930814862251282,
+      "total_loss": 0.059399932622909546
+    },
+    {
+      "coordinate_loss": -0.9756356477737427,
+      "gradient_norm_before_clipping": 172.410888671875,
+      "sequence_end_loss": 0.10173655301332474,
+      "step": 249,
+      "stroke_end_loss": 0.8861624002456665,
+      "total_loss": 0.012263305485248566
+    },
+    {
+      "coordinate_loss": -1.0033304691314697,
+      "gradient_norm_before_clipping": 167.62728881835938,
+      "sequence_end_loss": 0.10487990081310272,
+      "step": 250,
+      "stroke_end_loss": 0.8830978274345398,
+      "total_loss": -0.01535274088382721
+    },
+    {
+      "coordinate_loss": -1.0611999034881592,
+      "gradient_norm_before_clipping": 24.063825607299805,
+      "sequence_end_loss": 0.10761375725269318,
+      "step": 251,
+      "stroke_end_loss": 0.8829782009124756,
+      "total_loss": -0.07060794532299042
+    },
+    {
+      "coordinate_loss": -1.0335932970046997,
+      "gradient_norm_before_clipping": 198.29315185546875,
+      "sequence_end_loss": 0.10300688445568085,
+      "step": 252,
+      "stroke_end_loss": 0.8832417130470276,
+      "total_loss": -0.04734469950199127
+    },
+    {
+      "coordinate_loss": -1.0178827047348022,
+      "gradient_norm_before_clipping": 152.58987426757812,
+      "sequence_end_loss": 0.10030058771371841,
+      "step": 253,
+      "stroke_end_loss": 0.8906717300415039,
+      "total_loss": -0.026910386979579926
+    },
+    {
+      "coordinate_loss": -0.9552868604660034,
+      "gradient_norm_before_clipping": 131.2188720703125,
+      "sequence_end_loss": 0.09878306835889816,
+      "step": 254,
+      "stroke_end_loss": 0.901677131652832,
+      "total_loss": 0.045173339545726776
+    },
+    {
+      "coordinate_loss": -0.8626346588134766,
+      "gradient_norm_before_clipping": 207.4543914794922,
+      "sequence_end_loss": 0.09813421964645386,
+      "step": 255,
+      "stroke_end_loss": 0.9088784456253052,
+      "total_loss": 0.14437800645828247
+    },
+    {
+      "coordinate_loss": -1.006269931793213,
+      "gradient_norm_before_clipping": 82.49131774902344,
+      "sequence_end_loss": 0.09784594178199768,
+      "step": 256,
+      "stroke_end_loss": 0.9106684923171997,
+      "total_loss": 0.002244502305984497
+    },
+    {
+      "coordinate_loss": -0.9761781096458435,
+      "gradient_norm_before_clipping": 212.28781127929688,
+      "sequence_end_loss": 0.09788782894611359,
+      "step": 257,
+      "stroke_end_loss": 0.9030103087425232,
+      "total_loss": 0.024720028042793274
+    },
+    {
+      "coordinate_loss": -0.952258288860321,
+      "gradient_norm_before_clipping": 255.93675231933594,
+      "sequence_end_loss": 0.09815238416194916,
+      "step": 258,
+      "stroke_end_loss": 0.8967463374137878,
+      "total_loss": 0.042640432715415955
+    },
+    {
+      "coordinate_loss": -1.1041228771209717,
+      "gradient_norm_before_clipping": 86.08416748046875,
+      "sequence_end_loss": 0.09870102256536484,
+      "step": 259,
+      "stroke_end_loss": 0.8916246294975281,
+      "total_loss": -0.11379722505807877
+    },
+    {
+      "coordinate_loss": -0.9439972043037415,
+      "gradient_norm_before_clipping": 229.33531188964844,
+      "sequence_end_loss": 0.09996996819972992,
+      "step": 260,
+      "stroke_end_loss": 0.8837549686431885,
+      "total_loss": 0.03972773253917694
+    },
+    {
+      "coordinate_loss": -0.8635274767875671,
+      "gradient_norm_before_clipping": 288.16265869140625,
+      "sequence_end_loss": 0.10156279802322388,
+      "step": 261,
+      "stroke_end_loss": 0.8760082125663757,
+      "total_loss": 0.11404353380203247
+    },
+    {
+      "coordinate_loss": -1.121799111366272,
+      "gradient_norm_before_clipping": 153.942626953125,
+      "sequence_end_loss": 0.10338062047958374,
+      "step": 262,
+      "stroke_end_loss": 0.871117889881134,
+      "total_loss": -0.1473006010055542
+    },
+    {
+      "coordinate_loss": -1.1035032272338867,
+      "gradient_norm_before_clipping": 188.6833953857422,
+      "sequence_end_loss": 0.10513244569301605,
+      "step": 263,
+      "stroke_end_loss": 0.870519757270813,
+      "total_loss": -0.12785102427005768
+    },
+    {
+      "coordinate_loss": -0.9285516142845154,
+      "gradient_norm_before_clipping": 268.0388488769531,
+      "sequence_end_loss": 0.10708169639110565,
+      "step": 264,
+      "stroke_end_loss": 0.8717986345291138,
+      "total_loss": 0.05032871663570404
+    },
+    {
+      "coordinate_loss": -1.0626590251922607,
+      "gradient_norm_before_clipping": 165.015625,
+      "sequence_end_loss": 0.10922659188508987,
+      "step": 265,
+      "stroke_end_loss": 0.8733664155006409,
+      "total_loss": -0.08006601780653
+    },
+    {
+      "coordinate_loss": -1.1142836809158325,
+      "gradient_norm_before_clipping": 116.49066162109375,
+      "sequence_end_loss": 0.11061292141675949,
+      "step": 266,
+      "stroke_end_loss": 0.8727273344993591,
+      "total_loss": -0.1309434175491333
+    },
+    {
+      "coordinate_loss": -1.1051106452941895,
+      "gradient_norm_before_clipping": 179.58155822753906,
+      "sequence_end_loss": 0.10873331129550934,
+      "step": 267,
+      "stroke_end_loss": 0.8678667545318604,
+      "total_loss": -0.12851057946681976
+    },
+    {
+      "coordinate_loss": -1.2612378597259521,
+      "gradient_norm_before_clipping": 49.9302864074707,
+      "sequence_end_loss": 0.10576679557561874,
+      "step": 268,
+      "stroke_end_loss": 0.8643369674682617,
+      "total_loss": -0.2911340892314911
+    },
+    {
+      "coordinate_loss": -1.096421718597412,
+      "gradient_norm_before_clipping": 244.33546447753906,
+      "sequence_end_loss": 0.10126332193613052,
+      "step": 269,
+      "stroke_end_loss": 0.8664681911468506,
+      "total_loss": -0.1286902129650116
+    },
+    {
+      "coordinate_loss": -0.9764655828475952,
+      "gradient_norm_before_clipping": 291.0280456542969,
+      "sequence_end_loss": 0.09824932366609573,
+      "step": 270,
+      "stroke_end_loss": 0.8751115202903748,
+      "total_loss": -0.0031047388911247253
+    },
+    {
+      "coordinate_loss": -1.1412229537963867,
+      "gradient_norm_before_clipping": 135.13807678222656,
+      "sequence_end_loss": 0.09628235548734665,
+      "step": 271,
+      "stroke_end_loss": 0.8883770704269409,
+      "total_loss": -0.15656352043151855
+    },
+    {
+      "coordinate_loss": -1.0397473573684692,
+      "gradient_norm_before_clipping": 189.56851196289062,
+      "sequence_end_loss": 0.09528583288192749,
+      "step": 272,
+      "stroke_end_loss": 0.9012275338172913,
+      "total_loss": -0.04323399066925049
+    },
+    {
+      "coordinate_loss": -0.9621706008911133,
+      "gradient_norm_before_clipping": 255.4778594970703,
+      "sequence_end_loss": 0.09509837627410889,
+      "step": 273,
+      "stroke_end_loss": 0.9043979048728943,
+      "total_loss": 0.03732568025588989
+    },
+    {
+      "coordinate_loss": -1.195554494857788,
+      "gradient_norm_before_clipping": 121.96351623535156,
+      "sequence_end_loss": 0.09543243795633316,
+      "step": 274,
+      "stroke_end_loss": 0.8990454077720642,
+      "total_loss": -0.2010766565799713
+    },
+    {
+      "coordinate_loss": -1.1037191152572632,
+      "gradient_norm_before_clipping": 221.21939086914062,
+      "sequence_end_loss": 0.09659376740455627,
+      "step": 275,
+      "stroke_end_loss": 0.8851901888847351,
+      "total_loss": -0.1219351589679718
+    },
+    {
+      "coordinate_loss": -0.9217184782028198,
+      "gradient_norm_before_clipping": 299.233154296875,
+      "sequence_end_loss": 0.09792342782020569,
+      "step": 276,
+      "stroke_end_loss": 0.8757495284080505,
+      "total_loss": 0.0519544780254364
+    },
+    {
+      "coordinate_loss": -1.115431308746338,
+      "gradient_norm_before_clipping": 201.47088623046875,
+      "sequence_end_loss": 0.09923229366540909,
+      "step": 277,
+      "stroke_end_loss": 0.8693205714225769,
+      "total_loss": -0.1468784511089325
+    },
+    {
+      "coordinate_loss": -1.2661715745925903,
+      "gradient_norm_before_clipping": 92.66580200195312,
+      "sequence_end_loss": 0.10040634125471115,
+      "step": 278,
+      "stroke_end_loss": 0.8642517328262329,
+      "total_loss": -0.3015134930610657
+    },
+    {
+      "coordinate_loss": -1.2104963064193726,
+      "gradient_norm_before_clipping": 191.36135864257812,
+      "sequence_end_loss": 0.10147088021039963,
+      "step": 279,
+      "stroke_end_loss": 0.8587097525596619,
+      "total_loss": -0.25031566619873047
+    },
+    {
+      "coordinate_loss": -1.307816982269287,
+      "gradient_norm_before_clipping": 101.43828582763672,
+      "sequence_end_loss": 0.10246603190898895,
+      "step": 280,
+      "stroke_end_loss": 0.8547540307044983,
+      "total_loss": -0.35059690475463867
+    },
+    {
+      "coordinate_loss": -1.2605465650558472,
+      "gradient_norm_before_clipping": 154.76553344726562,
+      "sequence_end_loss": 0.1027974784374237,
+      "step": 281,
+      "stroke_end_loss": 0.8532698154449463,
+      "total_loss": -0.3044792711734772
+    },
+    {
+      "coordinate_loss": -1.1978362798690796,
+      "gradient_norm_before_clipping": 198.8812713623047,
+      "sequence_end_loss": 0.10284557193517685,
+      "step": 282,
+      "stroke_end_loss": 0.8521836996078491,
+      "total_loss": -0.24280700087547302
+    },
+    {
+      "coordinate_loss": -1.3056325912475586,
+      "gradient_norm_before_clipping": 70.74390411376953,
+      "sequence_end_loss": 0.10282327979803085,
+      "step": 283,
+      "stroke_end_loss": 0.8506115674972534,
+      "total_loss": -0.3521977365016937
+    },
+    {
+      "coordinate_loss": -1.195282220840454,
+      "gradient_norm_before_clipping": 194.1741485595703,
+      "sequence_end_loss": 0.10227145999670029,
+      "step": 284,
+      "stroke_end_loss": 0.8485321402549744,
+      "total_loss": -0.24447861313819885
+    },
+    {
+      "coordinate_loss": -1.1433449983596802,
+      "gradient_norm_before_clipping": 247.7332305908203,
+      "sequence_end_loss": 0.10170086473226547,
+      "step": 285,
+      "stroke_end_loss": 0.8472420573234558,
+      "total_loss": -0.1944020688533783
+    },
+    {
+      "coordinate_loss": -1.3424842357635498,
+      "gradient_norm_before_clipping": 116.19249725341797,
+      "sequence_end_loss": 0.10128767043352127,
+      "step": 286,
+      "stroke_end_loss": 0.8465369343757629,
+      "total_loss": -0.3946596384048462
+    },
+    {
+      "coordinate_loss": -1.2552136182785034,
+      "gradient_norm_before_clipping": 184.8137664794922,
+      "sequence_end_loss": 0.1009291484951973,
+      "step": 287,
+      "stroke_end_loss": 0.8463626503944397,
+      "total_loss": -0.307921826839447
+    },
+    {
+      "coordinate_loss": -1.1195940971374512,
+      "gradient_norm_before_clipping": 253.0192413330078,
+      "sequence_end_loss": 0.10050138831138611,
+      "step": 288,
+      "stroke_end_loss": 0.845684289932251,
+      "total_loss": -0.1734084188938141
+    },
+    {
+      "coordinate_loss": -1.2915794849395752,
+      "gradient_norm_before_clipping": 149.98809814453125,
+      "sequence_end_loss": 0.10000775754451752,
+      "step": 289,
+      "stroke_end_loss": 0.8448771238327026,
+      "total_loss": -0.34669458866119385
+    },
+    {
+      "coordinate_loss": -1.3291704654693604,
+      "gradient_norm_before_clipping": 150.01026916503906,
+      "sequence_end_loss": 0.09942523390054703,
+      "step": 290,
+      "stroke_end_loss": 0.8445988297462463,
+      "total_loss": -0.3851464092731476
+    },
+    {
+      "coordinate_loss": -1.2199656963348389,
+      "gradient_norm_before_clipping": 240.59347534179688,
+      "sequence_end_loss": 0.0992058590054512,
+      "step": 291,
+      "stroke_end_loss": 0.8441129326820374,
+      "total_loss": -0.2766469120979309
+    },
+    {
+      "coordinate_loss": -1.3557460308074951,
+      "gradient_norm_before_clipping": 141.4543914794922,
+      "sequence_end_loss": 0.09933160245418549,
+      "step": 292,
+      "stroke_end_loss": 0.8424929976463318,
+      "total_loss": -0.41392141580581665
+    },
+    {
+      "coordinate_loss": -1.3732476234436035,
+      "gradient_norm_before_clipping": 129.223388671875,
+      "sequence_end_loss": 0.09984543174505234,
+      "step": 293,
+      "stroke_end_loss": 0.8393253684043884,
+      "total_loss": -0.43407681584358215
+    },
+    {
+      "coordinate_loss": -1.3074487447738647,
+      "gradient_norm_before_clipping": 191.7892303466797,
+      "sequence_end_loss": 0.1006479263305664,
+      "step": 294,
+      "stroke_end_loss": 0.8356856107711792,
+      "total_loss": -0.37111520767211914
+    },
+    {
+      "coordinate_loss": -1.4233441352844238,
+      "gradient_norm_before_clipping": 76.4490737915039,
+      "sequence_end_loss": 0.10162200033664703,
+      "step": 295,
+      "stroke_end_loss": 0.8319360613822937,
+      "total_loss": -0.4897860884666443
+    },
+    {
+      "coordinate_loss": -1.3081778287887573,
+      "gradient_norm_before_clipping": 192.0145721435547,
+      "sequence_end_loss": 0.10243076831102371,
+      "step": 296,
+      "stroke_end_loss": 0.828273594379425,
+      "total_loss": -0.37747347354888916
+    },
+    {
+      "coordinate_loss": -1.2169713973999023,
+      "gradient_norm_before_clipping": 251.57276916503906,
+      "sequence_end_loss": 0.10300369560718536,
+      "step": 297,
+      "stroke_end_loss": 0.8256807923316956,
+      "total_loss": -0.2882869243621826
+    },
+    {
+      "coordinate_loss": -1.3988579511642456,
+      "gradient_norm_before_clipping": 133.51065063476562,
+      "sequence_end_loss": 0.1033596470952034,
+      "step": 298,
+      "stroke_end_loss": 0.8242965936660767,
+      "total_loss": -0.47120171785354614
+    },
+    {
+      "coordinate_loss": -1.3719024658203125,
+      "gradient_norm_before_clipping": 157.45448303222656,
+      "sequence_end_loss": 0.10294980555772781,
+      "step": 299,
+      "stroke_end_loss": 0.8244476914405823,
+      "total_loss": -0.444504976272583
+    },
+    {
+      "coordinate_loss": -1.2755045890808105,
+      "gradient_norm_before_clipping": 227.5203857421875,
+      "sequence_end_loss": 0.10218607634305954,
+      "step": 300,
+      "stroke_end_loss": 0.8237598538398743,
+      "total_loss": -0.34955865144729614
+    }
+  ],
+  "updated_parameter_tensors": 87,
+  "valid_trajectory_points": 2088
+}
