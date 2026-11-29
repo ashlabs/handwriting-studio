@@ -141,3 +141,56 @@ Generating Handwriting via Decoupled Style Descriptors. European Conference on C
 Project website: [https://dsd.cs.brown.edu/](https://dsd.cs.brown.edu/)
 
 Official implementation and dataset repository: [https://github.com/brownvc/decoupled-style-descriptors](https://github.com/brownvc/decoupled-style-descriptors)
+
+## 12. Final Dataset Validation
+
+The original and Resample20 handwriting representations were validated using the implemented dataset decoder and validator.
+
+Original records were validated before their corresponding Resample20 representations were considered for inclusion. Invalid original records and derived representations were excluded without modification.
+
+|Metric|Result|
+|---|---|
+|Original records|27,649|
+|Valid original records|27,639|
+|Invalid original records|10|
+|Resample20 candidates|27,639|
+|Valid Resample20 records|27,635|
+|Invalid Resample20 records|4|
+|Resample20 validation success rate|99.99%|
+|Original dataset retention|99.95%|
+|Eligible writers|170|
+|Distinct characters|86|
+|Distinct text prompts|2,795|
+|Exact duplicate trajectories|0|
+
+All excluded records contained non-whitespace characters without corresponding aligned pen points.
+
+### Selected Training Representation
+
+Resample20 is selected as the primary training representation based on numerical validity, preliminary visual quality assessment, character coverage, and reduced maximum trajectory length.
+
+|Sequence length statistic|Pen points|
+|---|---|
+|Minimum|41|
+|Median|265|
+|Mean|276.12|
+|90th percentile|392|
+|95th percentile|434|
+|99th percentile|527|
+|Maximum|801|
+
+### Reproduce Dataset Validation
+
+Execute the following command from the project root:
+
+```
+python scripts/audit_dataset.py
+```
+
+Aggregate validation results are recorded in `reports/dataset_validation/`
+
+Record-level eligibility and exclusion manifests are generated in `data/processed/validation/`
+
+Record-level manifests are excluded from version control.
+
+All automated dataset audit acceptance checks passed. The dataset decoder and validator also passed all 39 automated tests.
