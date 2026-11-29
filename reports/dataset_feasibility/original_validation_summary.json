@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "processed": 27649,
+    "decoded": 27649,
+    "valid": 27639
+  },
+  "valid_percentage": 99.96383232666642,
+  "issues": {
+    "unaligned_nonspace_character": 10
+  },
+  "valid_writers": 170,
+  "distinct_characters": 86,
+  "distinct_texts": 2797,
+  "distinct_trajectories": 27639,
+  "duplicate_trajectory_rows": 0,
+  "sequence_length_statistics": {
+    "min": 41,
+    "p50": 265.0,
+    "p90": 373.0,
+    "p95": 426.0,
+    "p99": 579.0,
+    "max": 1403,
+    "mean": 276.7495567857014
+  },
+  "text_length_statistics": {
+    "min": 3,
+    "p50": 18.0,
+    "p90": 19.0,
+    "p95": 19.0,
+    "p99": 22.0,
+    "max": 24,
+    "mean": 17.411773219002136
+  },
+  "stroke_count_statistics": {
+    "min": 2,
+    "p50": 20.0,
+    "p90": 24.0,
+    "p95": 26.0,
+    "p99": 30.0,
+    "max": 39,
+    "mean": 19.271174789247077
+  }
+}
