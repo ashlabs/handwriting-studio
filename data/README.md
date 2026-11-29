@@ -316,3 +316,69 @@ Aggregate validation results are stored in:
 Partition fingerprints and individual trajectory fingerprints are verified before processing.
 
 Normalization parameters remain fixed throughout model training, validation, testing, and inference.
+
+## 14. Character Tokenization
+
+### 14.1 Tokenization Strategy
+
+Character-level tokenization is used to preserve individual characters, capitalization, punctuation, whitespace, and character ordering. The vocabulary is constructed exclusively from text in the training partition. Characters are sorted deterministically to ensure reproducible token assignments. Unsupported characters are explicitly rejected. Unknown-character substitution, automatic spelling correction, and Unicode normalization are not applied.
+
+### 14.2 Vocabulary
+
+|Character category|Count|
+|---|---|
+|Uppercase English letters|26|
+|Lowercase English letters|26|
+|Numerical digits|10|
+|Punctuation and whitespace|24|
+|Supported characters|86|
+|Special tokens|3|
+|Total vocabulary size|89|
+
+### 14.3 Special Tokens
+
+|Token|Identifier|Purpose|
+|---|---|---|
+|PAD|0|Sequence padding|
+|BOS|1|Beginning of text sequence|
+|EOS|2|End of text sequence|
+
+Character token identifiers range from 3 to 88. Beginning and ending tokens are added during text encoding. Padding is introduced during batch construction.
+
+### 14.4 Dataset-Wide Validation
+
+|Metric|Training|Validation|Testing|
+|---|---|---|---|
+|Records processed|22,162|2,747|2,726|
+|Successful encodings|22,162|2,747|2,726|
+|Successful round trips|22,162|2,747|2,726|
+|Round-trip accuracy|100%|100%|100%|
+|Unsupported characters|0|0|0|
+|Minimum token sequence length|5|7|11|
+|Maximum token sequence length|26|25|25|
+
+All 27,635 eligible records were successfully encoded and reconstructed without text modification. All 32 tokenizer unit tests and 28 dataset-wide tokenization acceptance checks passed.
+
+### 14.5 Reproducibility
+
+Execute tokenizer fitting and validation from the project root:
+
+```
+python scripts/validate_tokenizer.py
+```
+
+The vocabulary configuration is stored in:
+
+`configs/tokenizer.json`
+
+Aggregate validation results are stored in:
+
+`reports/character_tokenization/summary.json`
+
+Repeated execution produced identical configuration and report fingerprints. The persisted vocabulary can reconstruct the tokenizer without accessing or refitting the training dataset. The vocabulary and token identifiers remain fixed throughout model training, validation, testing, and inference.
+
+### 14.6 Limitations
+
+The tokenizer supports only characters represented in the training vocabulary. Additional Unicode characters, accented letters, emojis, and unsupported punctuation are outside the supported character set.
+
+Successful tokenization establishes numerical text representation correctness but does not establish generated handwriting readability.
