@@ -1,0 +1,21 @@
+{
+  "random_seed": 42,
+  "device": "mps",
+  "batch_size": 8,
+  "bucket_size_multiplier": 100,
+  "num_workers": 0,
+  "number_of_epochs": 10,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.01,
+  "adam_beta1": 0.9,
+  "adam_beta2": 0.999,
+  "adam_epsilon": 1e-8,
+  "maximum_gradient_norm": 1.0,
+  "early_stopping_patience": 3,
+  "early_stopping_minimum_improvement": 0.001,
+  "model_configuration_path": "configs/model_baseline.json",
+  "loss_configuration_path": "configs/loss_weighted.json",
+  "checkpoint_directory": "checkpoints/baseline",
+  "report_directory": "reports/baseline_training",
+  "logging_interval": 100
+}
