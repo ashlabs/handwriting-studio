@@ -1,0 +1,32 @@
+{
+  "text": "Hello World",
+  "checkpoint": "checkpoints/baseline/best.pt",
+  "checkpoint_epoch": 3,
+  "checkpoint_validation_loss": -0.9018781503052438,
+  "checkpoint_execution_mode": "full_training",
+  "device": "mps",
+  "completed": false,
+  "termination_reason": "maximum_points_reached",
+  "number_of_points": 1024,
+  "number_of_strokes": 1,
+  "width": 2459.423060773149,
+  "height": 6352.930027994697,
+  "elapsed_seconds": 3.2258996251039207,
+  "points_per_second": 317.43083139699746,
+  "generation_configuration": {
+    "random_seed": 42,
+    "temperature": 0.8,
+    "stroke_end_threshold": 0.9,
+    "sequence_end_threshold": 0.95,
+    "minimum_points": 2,
+    "maximum_points": 1024
+  },
+  "rendering_configuration": {
+    "canvas_width": 1200,
+    "canvas_height": 400,
+    "ink_color": "#172554",
+    "background_color": "#FFFFFF",
+    "stroke_width": 2.5,
+    "margin": 24.0
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "experiment": "generation_gap_diagnostic",
+  "checkpoint_epoch": 3,
+  "sample_count": 6,
+  "random_seed": 42,
+  "samples": [
+    {
+      "sample_index": 2619,
+      "text": "DALHOUSIE. 'You'd",
+      "reference_points": 315,
+      "reference_strokes": 23,
+      "teacher_forced_mean_displacement_error": 0.40064194798469543,
+      "teacher_forced_median_displacement_error": 0.09356331825256348,
+      "teacher_forced_predicted_stroke_endings": 22,
+      "generated_points": 182,
+      "generated_strokes": 17,
+      "generated_completed": true
+    },
+    {
+      "sample_index": 456,
+      "text": "&&& ''' ''' (((",
+      "reference_points": 276,
+      "reference_strokes": 12,
+      "teacher_forced_mean_displacement_error": 0.3228036165237427,
+      "teacher_forced_median_displacement_error": 0.09866081178188324,
+      "teacher_forced_predicted_stroke_endings": 1,
+      "generated_points": 170,
+      "generated_strokes": 1,
+      "generated_completed": true
+    },
+    {
+      "sample_index": 102,
+      "text": "postponed: \"Wait!\"",
+      "reference_points": 207,
+      "reference_strokes": 22,
+      "teacher_forced_mean_displacement_error": 0.5238588452339172,
+      "teacher_forced_median_displacement_error": 0.14514684677124023,
+      "teacher_forced_predicted_stroke_endings": 7,
+      "generated_points": 357,
+      "generated_strokes": 5,
+      "generated_completed": true
+    },
+    {
+      "sample_index": 1126,
+      "text": "xxx yyy zzz",
+      "reference_points": 169,
+      "reference_strokes": 12,
+      "teacher_forced_mean_displacement_error": 0.4016259014606476,
+      "teacher_forced_median_displacement_error": 0.1535603106021881,
+      "teacher_forced_predicted_stroke_endings": 9,
+      "generated_points": 141,
+      "generated_strokes": 6,
+      "generated_completed": true
+    },
+    {
+      "sample_index": 1003,
+      "text": "\"LAUNCELOT explain.",
+      "reference_points": 251,
+      "reference_strokes": 27,
+      "teacher_forced_mean_displacement_error": 0.5305743217468262,
+      "teacher_forced_median_displacement_error": 0.18458789587020874,
+      "teacher_forced_predicted_stroke_endings": 25,
+      "generated_points": 391,
+      "generated_strokes": 3,
+      "generated_completed": true
+    },
+    {
+      "sample_index": 914,
+      "text": "Esquimau frugality",
+      "reference_points": 288,
+      "reference_strokes": 25,
+      "teacher_forced_mean_displacement_error": 0.5377992391586304,
+      "teacher_forced_median_displacement_error": 0.13697020709514618,
+      "teacher_forced_predicted_stroke_endings": 7,
+      "generated_points": 338,
+      "generated_strokes": 3,
+      "generated_completed": true
+    }
+  ]
+}

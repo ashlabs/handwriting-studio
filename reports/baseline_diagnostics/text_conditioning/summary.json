@@ -1,0 +1,42 @@
+{
+  "experiment": "text_conditioning_ablation",
+  "checkpoint_epoch": 3,
+  "checkpoint_validation_loss": -0.9018781503052438,
+  "sample_count": 2747,
+  "batch_count": 344,
+  "results": {
+    "correct_text": {
+      "total_loss": -0.9018781503052438,
+      "coordinate_loss": -2.2120000159864013,
+      "stroke_end_loss": 0.9758784324801001,
+      "sequence_end_loss": 0.3342434332010576,
+      "coordinate_point_count": 717089,
+      "termination_point_count": 719836,
+      "changed_text_count": 0,
+      "total_loss_change": 0.0,
+      "coordinate_loss_change": 0.0
+    },
+    "reversed_text": {
+      "total_loss": -0.8186442743782771,
+      "coordinate_loss": -2.196017810961963,
+      "stroke_end_loss": 0.9935781850463019,
+      "sequence_end_loss": 0.3837953515373838,
+      "coordinate_point_count": 717089,
+      "termination_point_count": 719836,
+      "changed_text_count": 2747,
+      "total_loss_change": 0.08323387592696663,
+      "coordinate_loss_change": 0.01598220502443848
+    },
+    "mismatched_text": {
+      "total_loss": -0.6660870454759521,
+      "coordinate_loss": -2.1673363850344343,
+      "stroke_end_loss": 1.0188039599287817,
+      "sequence_end_loss": 0.48244537962970047,
+      "coordinate_point_count": 717089,
+      "termination_point_count": 719836,
+      "changed_text_count": 2730,
+      "total_loss_change": 0.23579110482929166,
+      "coordinate_loss_change": 0.044663630951967015
+    }
+  }
+}

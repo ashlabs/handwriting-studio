@@ -1,0 +1,173 @@
+{
+  "checkpoint_paths": {
+    "best": "checkpoints/benchmark_pilot/best.pt",
+    "latest": "checkpoints/benchmark_pilot/latest.pt"
+  },
+  "execution_mode": "pilot",
+  "experiment": "handwriting_model_training",
+  "loss_configuration": {
+    "coordinate_loss_weight": 1.0,
+    "sequence_end_loss_weight": 1.0,
+    "sequence_end_positive_weight": 100.0,
+    "stroke_end_loss_weight": 1.0,
+    "stroke_end_positive_weight": 10.0
+  },
+  "model_configuration": {
+    "attention_heads": 4,
+    "correlation_limit": 0.95,
+    "decoder_input_features": 5,
+    "decoder_layers": 3,
+    "dropout_probability": 0.1,
+    "encoder_layers": 2,
+    "feedforward_dimension": 512,
+    "maximum_log_standard_deviation": 3.0,
+    "maximum_text_length": 26,
+    "maximum_trajectory_length": 1024,
+    "minimum_log_standard_deviation": -5.0,
+    "mixture_components": 10,
+    "model_dimension": 128,
+    "padding_token_id": 0,
+    "trajectory_target_features": 4,
+    "vocabulary_size": 89
+  },
+  "provenance": {
+    "execution_mode": "pilot",
+    "fingerprints": {
+      "data_preparation_report": "21980ede05f44700927c64052fb0f8d893e7e798a047269626b591e2d3978435",
+      "loss_configuration": "db15a5f1e67f8637476aff52014b144c6b9db4f71febedf5e80014b0abfd0974",
+      "model_configuration": "cffe3feebfe9d67fd50e8fbde5c75a3c306e654c294fd8630357a498385cccdc",
+      "normalization_configuration": "325a288c25654668aad8d74d2a3361b470c1774deebb153616bfffdb2668ecb2",
+      "tokenizer_configuration": "44a987242520021e8f4383028a99faa1c4cb04c40e9609f71ed713ad5c5b8314",
+      "training_configuration": "a27fdc4f4dba8f5da6f76ed20201fdfbdff719e55a2c76bb8c4a4b741fbd6d19"
+    },
+    "maximum_training_batches": 300,
+    "maximum_validation_batches": 50,
+    "pytorch_version": "2.15.0"
+  },
+  "selection_state": {
+    "best_epoch": 1,
+    "best_validation_loss": 1.7495493467841077,
+    "completed_epochs": 1,
+    "epochs_without_improvement": 0,
+    "patience_reference_loss": 1.7495493467841077
+  },
+  "status": "completed",
+  "training_configuration": {
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "batch_size": 8,
+    "bucket_size_multiplier": 100,
+    "checkpoint_directory": "checkpoints/benchmark",
+    "device": "mps",
+    "early_stopping_minimum_improvement": 0.001,
+    "early_stopping_patience": 3,
+    "learning_rate": 0.0003,
+    "logging_interval": 50,
+    "loss_configuration_path": "configs/loss_weighted.json",
+    "maximum_gradient_norm": 1.0,
+    "model_configuration_path": "configs/model_baseline.json",
+    "num_workers": 0,
+    "number_of_epochs": 1,
+    "random_seed": 42,
+    "report_directory": "reports/training_benchmark",
+    "weight_decay": 0.01
+  },
+  "training_history": [
+    {
+      "early_stopping_counter": 0,
+      "epoch": 1,
+      "is_best_model": true,
+      "training": {
+        "batch_count": 300,
+        "coordinate_loss": 0.4963221258823911,
+        "coordinate_point_count": 679891,
+        "elapsed_seconds": 17.299084750004113,
+        "epoch": 1,
+        "gaussian_scale_metrics": {
+          "lower_bound_fraction": 0.0,
+          "maximum_standard_deviation": 4.013595104217529,
+          "mean_standard_deviation": 0.5425863356164352,
+          "minimum_standard_deviation": 0.02387547865509987,
+          "parameter_count": 13597820,
+          "upper_bound_fraction": 0.0
+        },
+        "gradient_metrics": {
+          "clipped_step_count": 300,
+          "clipped_step_fraction": 1.0,
+          "maximum_gradient_norm": 299.305419921875,
+          "mean_gradient_norm": 59.277107222477596,
+          "step_count": 300
+        },
+        "mode": "training",
+        "sample_count": 2400,
+        "samples_per_second": 138.7356634575381,
+        "sequence_end_loss": 0.7212326875366377,
+        "sequence_end_metrics": {
+          "f1_score": 0.0036688832836505396,
+          "false_negatives": 2392,
+          "false_positives": 1953,
+          "precision": 0.00407955124936257,
+          "recall": 0.0033333333333333335,
+          "true_negatives": 677938,
+          "true_positives": 8
+        },
+        "stroke_end_loss": 1.0903304091134856,
+        "stroke_end_metrics": {
+          "f1_score": 0.0029283207372478096,
+          "false_negatives": 45568,
+          "false_positives": 739,
+          "precision": 0.08426270136307311,
+          "recall": 0.0014900517135594707,
+          "true_negatives": 635916,
+          "true_positives": 68
+        },
+        "termination_point_count": 682291,
+        "total_loss": 2.3078852225325144,
+        "trajectory_points_per_second": 39440.8727317113
+      },
+      "validation": {
+        "batch_count": 50,
+        "coordinate_loss": -0.14285538095632846,
+        "coordinate_point_count": 96698,
+        "elapsed_seconds": 0.5480635412968695,
+        "epoch": 1,
+        "gaussian_scale_metrics": {
+          "lower_bound_fraction": 0.0,
+          "maximum_standard_deviation": 3.1710000038146973,
+          "mean_standard_deviation": 0.4240139509130553,
+          "minimum_standard_deviation": 0.023562662303447723,
+          "parameter_count": 1933960,
+          "upper_bound_fraction": 0.0
+        },
+        "gradient_metrics": null,
+        "mode": "validation",
+        "sample_count": 400,
+        "samples_per_second": 729.8423811470649,
+        "sequence_end_loss": 0.7383088001817132,
+        "sequence_end_metrics": {
+          "f1_score": 0.0,
+          "false_negatives": 400,
+          "false_positives": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "true_negatives": 96698,
+          "true_positives": 0
+        },
+        "stroke_end_loss": 1.1540959275587228,
+        "stroke_end_metrics": {
+          "f1_score": 0.0,
+          "false_negatives": 7305,
+          "false_positives": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "true_negatives": 89793,
+          "true_positives": 0
+        },
+        "termination_point_count": 97098,
+        "total_loss": 1.7495493467841077,
+        "trajectory_points_per_second": 177165.58881154426
+      }
+    }
+  ]
+}

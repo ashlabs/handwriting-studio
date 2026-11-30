@@ -1,0 +1,363 @@
+{
+  "checkpoint_paths": {
+    "best": "checkpoints/baseline/best.pt",
+    "latest": "checkpoints/baseline/latest.pt"
+  },
+  "execution_mode": "full_training",
+  "experiment": "handwriting_model_training",
+  "loss_configuration": {
+    "coordinate_loss_weight": 1.0,
+    "sequence_end_loss_weight": 1.0,
+    "sequence_end_positive_weight": 100.0,
+    "stroke_end_loss_weight": 1.0,
+    "stroke_end_positive_weight": 10.0
+  },
+  "model_configuration": {
+    "attention_heads": 4,
+    "correlation_limit": 0.95,
+    "decoder_input_features": 5,
+    "decoder_layers": 3,
+    "dropout_probability": 0.1,
+    "encoder_layers": 2,
+    "feedforward_dimension": 512,
+    "maximum_log_standard_deviation": 3.0,
+    "maximum_text_length": 26,
+    "maximum_trajectory_length": 1024,
+    "minimum_log_standard_deviation": -5.0,
+    "mixture_components": 10,
+    "model_dimension": 128,
+    "padding_token_id": 0,
+    "trajectory_target_features": 4,
+    "vocabulary_size": 89
+  },
+  "provenance": {
+    "execution_mode": "full_training",
+    "fingerprints": {
+      "data_preparation_report": "21980ede05f44700927c64052fb0f8d893e7e798a047269626b591e2d3978435",
+      "loss_configuration": "db15a5f1e67f8637476aff52014b144c6b9db4f71febedf5e80014b0abfd0974",
+      "model_configuration": "cffe3feebfe9d67fd50e8fbde5c75a3c306e654c294fd8630357a498385cccdc",
+      "normalization_configuration": "325a288c25654668aad8d74d2a3361b470c1774deebb153616bfffdb2668ecb2",
+      "tokenizer_configuration": "44a987242520021e8f4383028a99faa1c4cb04c40e9609f71ed713ad5c5b8314",
+      "training_configuration": "c82a8d3538de7dd736c4470b4f41286161ce0ae6819dfbb17b72e02a8c5fc71d"
+    },
+    "maximum_training_batches": null,
+    "maximum_validation_batches": null,
+    "pytorch_version": "2.15.0"
+  },
+  "selection_state": {
+    "best_epoch": 3,
+    "best_validation_loss": -0.9018781503052438,
+    "completed_epochs": 3,
+    "epochs_without_improvement": 0,
+    "patience_reference_loss": -0.9018781503052438
+  },
+  "status": "session_completed",
+  "training_configuration": {
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "batch_size": 8,
+    "bucket_size_multiplier": 100,
+    "checkpoint_directory": "checkpoints/baseline",
+    "device": "mps",
+    "early_stopping_minimum_improvement": 0.001,
+    "early_stopping_patience": 3,
+    "learning_rate": 0.0003,
+    "logging_interval": 100,
+    "loss_configuration_path": "configs/loss_weighted.json",
+    "maximum_gradient_norm": 1.0,
+    "model_configuration_path": "configs/model_baseline.json",
+    "num_workers": 0,
+    "number_of_epochs": 10,
+    "random_seed": 42,
+    "report_directory": "reports/baseline_training",
+    "weight_decay": 0.01
+  },
+  "training_history": [
+    {
+      "early_stopping_counter": 0,
+      "epoch": 1,
+      "is_best_model": true,
+      "training": {
+        "batch_count": 2771,
+        "coordinate_loss": -0.7775874709893644,
+        "coordinate_point_count": 6150471,
+        "elapsed_seconds": 113.08218829100952,
+        "epoch": 1,
+        "gaussian_scale_metrics": {
+          "lower_bound_fraction": 4.755733341397756e-06,
+          "maximum_standard_deviation": 4.878425598144531,
+          "mean_standard_deviation": 0.40447072323620115,
+          "minimum_standard_deviation": 0.0067379469983279705,
+          "parameter_count": 123009420,
+          "upper_bound_fraction": 0.0
+        },
+        "gradient_metrics": {
+          "clipped_step_count": 2771,
+          "clipped_step_fraction": 1.0,
+          "maximum_gradient_norm": 800.6614990234375,
+          "mean_gradient_norm": 167.31456516267417,
+          "step_count": 2771
+        },
+        "mode": "training",
+        "sample_count": 22162,
+        "samples_per_second": 195.98135068776315,
+        "sequence_end_loss": 0.6112904745961112,
+        "sequence_end_metrics": {
+          "f1_score": 0.026323231815382295,
+          "false_negatives": 13785,
+          "false_positives": 605933,
+          "precision": 0.013636437629210008,
+          "recall": 0.3779893511415937,
+          "true_negatives": 5544538,
+          "true_positives": 8377
+        },
+        "stroke_end_loss": 1.094102768946554,
+        "stroke_end_metrics": {
+          "f1_score": 0.10748814389785115,
+          "false_negatives": 375676,
+          "false_positives": 452766,
+          "precision": 0.0992456013305428,
+          "recall": 0.11722381227647205,
+          "true_negatives": 5294305,
+          "true_positives": 49886
+        },
+        "termination_point_count": 6172633,
+        "total_loss": 0.9278057725533007,
+        "trajectory_points_per_second": 54585.3692193782
+      },
+      "validation": {
+        "batch_count": 344,
+        "coordinate_loss": -1.6410890459185967,
+        "coordinate_point_count": 717089,
+        "elapsed_seconds": 3.2553580421954393,
+        "epoch": 1,
+        "gaussian_scale_metrics": {
+          "lower_bound_fraction": 0.0022951126010857786,
+          "maximum_standard_deviation": 5.350391387939453,
+          "mean_standard_deviation": 0.3745048145133593,
+          "minimum_standard_deviation": 0.0067379469983279705,
+          "parameter_count": 14341780,
+          "upper_bound_fraction": 0.0
+        },
+        "gradient_metrics": null,
+        "mode": "validation",
+        "sample_count": 2747,
+        "samples_per_second": 843.8395913425859,
+        "sequence_end_loss": 0.5141900086524829,
+        "sequence_end_metrics": {
+          "f1_score": 0.04047271037991321,
+          "false_negatives": 961,
+          "false_positives": 83724,
+          "precision": 0.020886446029704128,
+          "recall": 0.6501638150709865,
+          "true_negatives": 633365,
+          "true_positives": 1786
+        },
+        "stroke_end_loss": 1.0632875689458638,
+        "stroke_end_metrics": {
+          "f1_score": 0.1732908253630889,
+          "false_negatives": 36139,
+          "false_positives": 115558,
+          "precision": 0.12094449135458743,
+          "recall": 0.30552673046619777,
+          "true_negatives": 552240,
+          "true_positives": 15899
+        },
+        "termination_point_count": 719836,
+        "total_loss": -0.06361146832025,
+        "trajectory_points_per_second": 221123.44960818408
+      }
+    },
+    {
+      "early_stopping_counter": 0,
+      "epoch": 2,
+      "is_best_model": true,
+      "training": {
+        "batch_count": 2771,
+        "coordinate_loss": -2.1212945362149846,
+        "coordinate_point_count": 6150471,
+        "elapsed_seconds": 118.13245433289558,
+        "epoch": 2,
+        "gaussian_scale_metrics": {
+          "lower_bound_fraction": 0.01150651714315863,
+          "maximum_standard_deviation": 8.334705352783203,
+          "mean_standard_deviation": 0.341029393183046,
+          "minimum_standard_deviation": 0.0067379469983279705,
+          "parameter_count": 123009420,
+          "upper_bound_fraction": 0.0
+        },
+        "gradient_metrics": {
+          "clipped_step_count": 2771,
+          "clipped_step_fraction": 1.0,
+          "maximum_gradient_norm": 885.1126708984375,
+          "mean_gradient_norm": 269.675556707365,
+          "step_count": 2771
+        },
+        "mode": "training",
+        "sample_count": 22162,
+        "samples_per_second": 187.6029760420265,
+        "sequence_end_loss": 0.4368715402982983,
+        "sequence_end_metrics": {
+          "f1_score": 0.04506913104989942,
+          "false_negatives": 5549,
+          "false_positives": 698448,
+          "precision": 0.023232982920338263,
+          "recall": 0.7496164606082484,
+          "true_negatives": 5452023,
+          "true_positives": 16613
+        },
+        "stroke_end_loss": 1.0170044351476093,
+        "stroke_end_metrics": {
+          "f1_score": 0.19321310856851145,
+          "false_negatives": 207934,
+          "false_positives": 1609535,
+          "precision": 0.11910705284640724,
+          "recall": 0.511389644752116,
+          "true_negatives": 4137536,
+          "true_positives": 217628
+        },
+        "termination_point_count": 6172633,
+        "total_loss": -0.667418560769077,
+        "trajectory_points_per_second": 52251.79680602934
+      },
+      "validation": {
+        "batch_count": 344,
+        "coordinate_loss": -2.3364440660823833,
+        "coordinate_point_count": 717089,
+        "elapsed_seconds": 3.249496459029615,
+        "epoch": 2,
+        "gaussian_scale_metrics": {
+          "lower_bound_fraction": 0.0183974374171128,
+          "maximum_standard_deviation": 5.957739353179932,
+          "mean_standard_deviation": 0.3278451116480682,
+          "minimum_standard_deviation": 0.0067379469983279705,
+          "parameter_count": 14341780,
+          "upper_bound_fraction": 0.0
+        },
+        "gradient_metrics": null,
+        "mode": "validation",
+        "sample_count": 2747,
+        "samples_per_second": 845.3617459304222,
+        "sequence_end_loss": 0.45100632138380825,
+        "sequence_end_metrics": {
+          "f1_score": 0.03875562512228526,
+          "false_negatives": 271,
+          "false_positives": 122552,
+          "precision": 0.019803564001663627,
+          "recall": 0.9013469239170003,
+          "true_negatives": 594537,
+          "true_positives": 2476
+        },
+        "stroke_end_loss": 1.0309498088629765,
+        "stroke_end_metrics": {
+          "f1_score": 0.19681390584912792,
+          "false_negatives": 17402,
+          "false_positives": 265293,
+          "precision": 0.11548066375708918,
+          "recall": 0.6655905299973096,
+          "true_negatives": 402505,
+          "true_positives": 34636
+        },
+        "termination_point_count": 719836,
+        "total_loss": -0.8544879358355986,
+        "trajectory_points_per_second": 221522.32171225752
+      }
+    },
+    {
+      "early_stopping_counter": 0,
+      "epoch": 3,
+      "is_best_model": true,
+      "training": {
+        "batch_count": 2771,
+        "coordinate_loss": -2.383687835262438,
+        "coordinate_point_count": 6150471,
+        "elapsed_seconds": 96.35493875015527,
+        "epoch": 3,
+        "gaussian_scale_metrics": {
+          "lower_bound_fraction": 0.0167549607176426,
+          "maximum_standard_deviation": 20.08553695678711,
+          "mean_standard_deviation": 0.2950555171484148,
+          "minimum_standard_deviation": 0.0067379469983279705,
+          "parameter_count": 123009420,
+          "upper_bound_fraction": 8.129458703244027e-09
+        },
+        "gradient_metrics": {
+          "clipped_step_count": 2771,
+          "clipped_step_fraction": 1.0,
+          "maximum_gradient_norm": 954.3701171875,
+          "mean_gradient_norm": 296.5998360046365,
+          "step_count": 2771
+        },
+        "mode": "training",
+        "sample_count": 22162,
+        "samples_per_second": 230.00377860718933,
+        "sequence_end_loss": 0.33139926218989135,
+        "sequence_end_metrics": {
+          "f1_score": 0.06427232380304657,
+          "false_negatives": 3734,
+          "false_positives": 532845,
+          "precision": 0.03342808372621188,
+          "recall": 0.8315134013175706,
+          "true_negatives": 5617626,
+          "true_positives": 18428
+        },
+        "stroke_end_loss": 0.9640130454789575,
+        "stroke_end_metrics": {
+          "f1_score": 0.22432456292480196,
+          "false_negatives": 175274,
+          "false_positives": 1555631,
+          "precision": 0.1385931484191705,
+          "recall": 0.5881352188400281,
+          "true_negatives": 4191440,
+          "true_positives": 250288
+        },
+        "termination_point_count": 6172633,
+        "total_loss": -1.0882755275935891,
+        "trajectory_points_per_second": 64061.40754243438
+      },
+      "validation": {
+        "batch_count": 344,
+        "coordinate_loss": -2.2120000159864013,
+        "coordinate_point_count": 717089,
+        "elapsed_seconds": 3.1371722919866443,
+        "epoch": 3,
+        "gaussian_scale_metrics": {
+          "lower_bound_fraction": 0.019346761699035965,
+          "maximum_standard_deviation": 14.87988567352295,
+          "mean_standard_deviation": 0.2950720328778924,
+          "minimum_standard_deviation": 0.0067379469983279705,
+          "parameter_count": 14341780,
+          "upper_bound_fraction": 0.0
+        },
+        "gradient_metrics": null,
+        "mode": "validation",
+        "sample_count": 2747,
+        "samples_per_second": 875.6293070089677,
+        "sequence_end_loss": 0.3342434332010576,
+        "sequence_end_metrics": {
+          "f1_score": 0.05873368177370468,
+          "false_negatives": 286,
+          "false_positives": 78594,
+          "precision": 0.03036209980877182,
+          "recall": 0.8958864215507827,
+          "true_negatives": 638495,
+          "true_positives": 2461
+        },
+        "stroke_end_loss": 0.9758784324801001,
+        "stroke_end_metrics": {
+          "f1_score": 0.22709353255606887,
+          "false_negatives": 14163,
+          "false_positives": 243650,
+          "precision": 0.13453512121481218,
+          "recall": 0.7278335062838694,
+          "true_negatives": 424148,
+          "true_positives": 37875
+        },
+        "termination_point_count": 719836,
+        "total_loss": -0.9018781503052438,
+        "trajectory_points_per_second": 229453.76696035938
+      }
+    }
+  ]
+}
