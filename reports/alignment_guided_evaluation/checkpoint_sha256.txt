@@ -1,0 +1,2 @@
+f8f142130a2aeef15f6a4bf5e5eb4cef9156c9feff3e9422f05a90547bd2589f  checkpoints/alignment_guided/best_through_epoch_100.pt
+9e8a9fc2dcd2fa3d42642938445bcc166f9a6b3529af3e8817da4199de2ab713  checkpoints/alignment_guided/epoch_100.pt

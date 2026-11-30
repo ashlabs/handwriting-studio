@@ -307,6 +307,7 @@ class HandwritingTransformer(nn.Module):
         encoder_memory: torch.Tensor,
         text_padding_mask: torch.Tensor,
         trajectory_padding_mask: torch.Tensor,
+        character_positions: torch.Tensor | None = None
     ) -> torch.Tensor:
         """Construct causal, text-conditioned trajectory representations.
 
@@ -317,6 +318,9 @@ class HandwritingTransformer(nn.Module):
             text_padding_mask: Boolean memory mask, shape (B, S).
             trajectory_padding_mask: Boolean decoder mask,
                 shape (B, T).
+            character_positions: Optional Int64 encoder token positions
+                associated with trajectory targets, shape (B, T).
+                When omitted, baseline text conditioning is used.
 
         Returns:
             Decoder hidden states with shape (B, T, D).
@@ -400,6 +404,45 @@ class HandwritingTransformer(nn.Module):
                 decoder_inputs
             )
         )
+
+        # Explicitly condition each trajectory position on the
+        # contextual representation of its associated character.
+        if character_positions is not None:
+            if (
+                character_positions.shape
+                != (batch_size, sequence_length)
+                or character_positions.dtype != torch.int64
+                or character_positions.device
+                != decoder_inputs.device
+            ):
+                raise ValueError(
+                    "Character positions must be Int64 tensors "
+                    "matching the decoder sequence dimensions"
+                )
+
+            character_representations = torch.gather(
+                encoder_memory,
+                dim=1,
+                index=character_positions.unsqueeze(-1).expand(
+                    -1,
+                    -1,
+                    self.configuration.model_dimension,
+                ),
+            )
+
+            # Padded trajectory positions do not correspond
+            # to drawable characters.
+            character_representations = (
+                character_representations.masked_fill(
+                    trajectory_padding_mask.unsqueeze(-1),
+                    0.0,
+                )
+            )
+
+            trajectory_representations = (
+                trajectory_representations
+                + character_representations
+            )
 
         trajectory_representations = (
             self.trajectory_positional_encoding(
