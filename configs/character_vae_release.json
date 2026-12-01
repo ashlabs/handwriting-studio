@@ -1,0 +1,29 @@
+{
+    "release_version": "1.0.0",
+    "model_architecture": "character_trajectory_cvae",
+    "checkpoint_epoch": 95,
+    "checkpoint_path": "checkpoints/character_vae/best.pt",
+    "latent_statistics_path": "outputs/character_vae_sampling/latent_statistics.pt",
+    "supported_characters": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+    "maximum_text_length": 120,
+    "multiline_supported": false,
+    "generation": {
+        "random_seed": 42,
+        "variation_scale": 0.5,
+        "stroke_end_threshold": 0.5,
+        "sampling_method": "character_specific"
+    },
+    "composition": {
+        "capital_height": 100.0,
+        "lowercase_height_ratio": 0.65,
+        "character_spacing_ratio": 0.12,
+        "word_spacing_ratio": 0.45,
+        "minimum_width_ratio": 0.10
+    },
+    "rendering": {
+        "canvas_width": 1600,
+        "canvas_height": 400,
+        "ink_color": "#172554",
+        "stroke_width": 2.5
+    }
+}

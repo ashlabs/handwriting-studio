@@ -1,0 +1,42 @@
+{
+  "release_version": "1.0.0",
+  "checkpoint_epoch": 95,
+  "release_configuration_sha256": "7a84f6b2dc1226479c0e5bdbe911d3e876df8783417f34a9fc38cac1ac89fa37",
+  "evaluation_prompts_sha256": "9ae364d5274a51f7a68f7936586701c4658376b5aa4a4818564bc437cdbda080",
+  "unseen_prompt_verification": {
+    "prompt_count": 20,
+    "distinct_source_texts": 2488,
+    "exact_text_matches": [],
+    "all_prompts_unseen": true
+  },
+  "character_evaluation": {
+    "generated_samples": 248,
+    "character_classes": 62,
+    "valid_trajectories": 248,
+    "mean_stroke_count": 1.278225806451613,
+    "exact_training_matches": 0,
+    "blind_readability_status": "pending"
+  },
+  "text_evaluation": {
+    "generated_samples": 60,
+    "generated_characters": 1488,
+    "valid_trajectories": 60,
+    "mean_generation_seconds": 0.0028641707651938003,
+    "maximum_generation_seconds": 0.004528916906565428,
+    "png_exports": 60,
+    "svg_exports": 60,
+    "exact_training_matches": 0,
+    "blind_transcription_status": "pending"
+  },
+  "training_reproduction": {
+    "character_trajectories_compared": 1736,
+    "exact_matches": 0,
+    "comparison": "exact_float32_local_coordinates_and_stroke_endings"
+  },
+  "reproducibility": {
+    "evaluated_prompts": 10,
+    "same_seed_matches": 10,
+    "different_seed_distinct": 10
+  },
+  "human_review_status": "pending"
+}

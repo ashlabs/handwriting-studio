@@ -1,0 +1,1238 @@
+{
+  "characters": [
+    {
+      "review_id": "C001",
+      "recognized_text": "o"
+    },
+    {
+      "review_id": "C002",
+      "recognized_text": "2"
+    },
+    {
+      "review_id": "C003",
+      "recognized_text": "O"
+    },
+    {
+      "review_id": "C004",
+      "recognized_text": "N"
+    },
+    {
+      "review_id": "C005",
+      "recognized_text": "Z"
+    },
+    {
+      "review_id": "C006",
+      "recognized_text": "b"
+    },
+    {
+      "review_id": "C007",
+      "recognized_text": "l"
+    },
+    {
+      "review_id": "C008",
+      "recognized_text": "t"
+    },
+    {
+      "review_id": "C009",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C010",
+      "recognized_text": "2"
+    },
+    {
+      "review_id": "C011",
+      "recognized_text": "w"
+    },
+    {
+      "review_id": "C012",
+      "recognized_text": "7"
+    },
+    {
+      "review_id": "C013",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C014",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C015",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C016",
+      "recognized_text": "T"
+    },
+    {
+      "review_id": "C017",
+      "recognized_text": "B"
+    },
+    {
+      "review_id": "C018",
+      "recognized_text": "3"
+    },
+    {
+      "review_id": "C019",
+      "recognized_text": "2"
+    },
+    {
+      "review_id": "C020",
+      "recognized_text": "f"
+    },
+    {
+      "review_id": "C021",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C022",
+      "recognized_text": "8"
+    },
+    {
+      "review_id": "C023",
+      "recognized_text": "h"
+    },
+    {
+      "review_id": "C024",
+      "recognized_text": "r"
+    },
+    {
+      "review_id": "C025",
+      "recognized_text": "U"
+    },
+    {
+      "review_id": "C026",
+      "recognized_text": "m"
+    },
+    {
+      "review_id": "C027",
+      "recognized_text": "G"
+    },
+    {
+      "review_id": "C028",
+      "recognized_text": "M"
+    },
+    {
+      "review_id": "C029",
+      "recognized_text": "J"
+    },
+    {
+      "review_id": "C030",
+      "recognized_text": "3"
+    },
+    {
+      "review_id": "C031",
+      "recognized_text": "U"
+    },
+    {
+      "review_id": "C032",
+      "recognized_text": "R"
+    },
+    {
+      "review_id": "C033",
+      "recognized_text": "O"
+    },
+    {
+      "review_id": "C034",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C035",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C036",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C037",
+      "recognized_text": "7"
+    },
+    {
+      "review_id": "C038",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C039",
+      "recognized_text": "h"
+    },
+    {
+      "review_id": "C040",
+      "recognized_text": "C"
+    },
+    {
+      "review_id": "C041",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C042",
+      "recognized_text": "G"
+    },
+    {
+      "review_id": "C043",
+      "recognized_text": "g"
+    },
+    {
+      "review_id": "C044",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C045",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C046",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C047",
+      "recognized_text": "q"
+    },
+    {
+      "review_id": "C048",
+      "recognized_text": "G"
+    },
+    {
+      "review_id": "C049",
+      "recognized_text": "m"
+    },
+    {
+      "review_id": "C050",
+      "recognized_text": "u"
+    },
+    {
+      "review_id": "C051",
+      "recognized_text": "W"
+    },
+    {
+      "review_id": "C052",
+      "recognized_text": "I"
+    },
+    {
+      "review_id": "C053",
+      "recognized_text": "6"
+    },
+    {
+      "review_id": "C054",
+      "recognized_text": "L"
+    },
+    {
+      "review_id": "C055",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C056",
+      "recognized_text": "W"
+    },
+    {
+      "review_id": "C057",
+      "recognized_text": "U"
+    },
+    {
+      "review_id": "C058",
+      "recognized_text": "r"
+    },
+    {
+      "review_id": "C059",
+      "recognized_text": "V"
+    },
+    {
+      "review_id": "C060",
+      "recognized_text": "W"
+    },
+    {
+      "review_id": "C061",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C062",
+      "recognized_text": "K"
+    },
+    {
+      "review_id": "C063",
+      "recognized_text": "V"
+    },
+    {
+      "review_id": "C064",
+      "recognized_text": "W"
+    },
+    {
+      "review_id": "C065",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C066",
+      "recognized_text": "4"
+    },
+    {
+      "review_id": "C067",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C068",
+      "recognized_text": "0"
+    },
+    {
+      "review_id": "C069",
+      "recognized_text": "d"
+    },
+    {
+      "review_id": "C070",
+      "recognized_text": "R"
+    },
+    {
+      "review_id": "C071",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C072",
+      "recognized_text": "a"
+    },
+    {
+      "review_id": "C073",
+      "recognized_text": "7"
+    },
+    {
+      "review_id": "C074",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C075",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C076",
+      "recognized_text": "z"
+    },
+    {
+      "review_id": "C077",
+      "recognized_text": "G"
+    },
+    {
+      "review_id": "C078",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C079",
+      "recognized_text": "U"
+    },
+    {
+      "review_id": "C080",
+      "recognized_text": "r"
+    },
+    {
+      "review_id": "C081",
+      "recognized_text": "e"
+    },
+    {
+      "review_id": "C082",
+      "recognized_text": "K"
+    },
+    {
+      "review_id": "C083",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C084",
+      "recognized_text": "8"
+    },
+    {
+      "review_id": "C085",
+      "recognized_text": "W"
+    },
+    {
+      "review_id": "C086",
+      "recognized_text": "R"
+    },
+    {
+      "review_id": "C087",
+      "recognized_text": "9"
+    },
+    {
+      "review_id": "C088",
+      "recognized_text": "C"
+    },
+    {
+      "review_id": "C089",
+      "recognized_text": "O"
+    },
+    {
+      "review_id": "C090",
+      "recognized_text": "m"
+    },
+    {
+      "review_id": "C091",
+      "recognized_text": "O"
+    },
+    {
+      "review_id": "C092",
+      "recognized_text": "U"
+    },
+    {
+      "review_id": "C093",
+      "recognized_text": "A"
+    },
+    {
+      "review_id": "C094",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C095",
+      "recognized_text": "W"
+    },
+    {
+      "review_id": "C096",
+      "recognized_text": "n"
+    },
+    {
+      "review_id": "C097",
+      "recognized_text": "G"
+    },
+    {
+      "review_id": "C098",
+      "recognized_text": "L"
+    },
+    {
+      "review_id": "C099",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C100",
+      "recognized_text": "r"
+    },
+    {
+      "review_id": "C101",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C102",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C103",
+      "recognized_text": "2"
+    },
+    {
+      "review_id": "C104",
+      "recognized_text": "j"
+    },
+    {
+      "review_id": "C105",
+      "recognized_text": "h"
+    },
+    {
+      "review_id": "C106",
+      "recognized_text": "A"
+    },
+    {
+      "review_id": "C107",
+      "recognized_text": "P"
+    },
+    {
+      "review_id": "C108",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C109",
+      "recognized_text": "O"
+    },
+    {
+      "review_id": "C110",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C111",
+      "recognized_text": "N"
+    },
+    {
+      "review_id": "C112",
+      "recognized_text": "B"
+    },
+    {
+      "review_id": "C113",
+      "recognized_text": "j"
+    },
+    {
+      "review_id": "C114",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C115",
+      "recognized_text": "6"
+    },
+    {
+      "review_id": "C116",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C117",
+      "recognized_text": "o"
+    },
+    {
+      "review_id": "C118",
+      "recognized_text": "J"
+    },
+    {
+      "review_id": "C119",
+      "recognized_text": "P"
+    },
+    {
+      "review_id": "C120",
+      "recognized_text": "a"
+    },
+    {
+      "review_id": "C121",
+      "recognized_text": "R"
+    },
+    {
+      "review_id": "C122",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C123",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C124",
+      "recognized_text": "b"
+    },
+    {
+      "review_id": "C125",
+      "recognized_text": "K"
+    },
+    {
+      "review_id": "C126",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C127",
+      "recognized_text": "g"
+    },
+    {
+      "review_id": "C128",
+      "recognized_text": "4"
+    },
+    {
+      "review_id": "C129",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C130",
+      "recognized_text": "e"
+    },
+    {
+      "review_id": "C131",
+      "recognized_text": "V"
+    },
+    {
+      "review_id": "C132",
+      "recognized_text": "X"
+    },
+    {
+      "review_id": "C133",
+      "recognized_text": "G"
+    },
+    {
+      "review_id": "C134",
+      "recognized_text": "d"
+    },
+    {
+      "review_id": "C135",
+      "recognized_text": "O"
+    },
+    {
+      "review_id": "C136",
+      "recognized_text": "H"
+    },
+    {
+      "review_id": "C137",
+      "recognized_text": "C"
+    },
+    {
+      "review_id": "C138",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C139",
+      "recognized_text": "z"
+    },
+    {
+      "review_id": "C140",
+      "recognized_text": "0"
+    },
+    {
+      "review_id": "C141",
+      "recognized_text": "9"
+    },
+    {
+      "review_id": "C142",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C143",
+      "recognized_text": "2"
+    },
+    {
+      "review_id": "C144",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C145",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C146",
+      "recognized_text": "z"
+    },
+    {
+      "review_id": "C147",
+      "recognized_text": "m"
+    },
+    {
+      "review_id": "C148",
+      "recognized_text": "M"
+    },
+    {
+      "review_id": "C149",
+      "recognized_text": "G"
+    },
+    {
+      "review_id": "C150",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C151",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C152",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C153",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C154",
+      "recognized_text": "2"
+    },
+    {
+      "review_id": "C155",
+      "recognized_text": "k"
+    },
+    {
+      "review_id": "C156",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C157",
+      "recognized_text": "V"
+    },
+    {
+      "review_id": "C158",
+      "recognized_text": "b"
+    },
+    {
+      "review_id": "C159",
+      "recognized_text": "B"
+    },
+    {
+      "review_id": "C160",
+      "recognized_text": "G"
+    },
+    {
+      "review_id": "C161",
+      "recognized_text": "8"
+    },
+    {
+      "review_id": "C162",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C163",
+      "recognized_text": "T"
+    },
+    {
+      "review_id": "C164",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C165",
+      "recognized_text": "n"
+    },
+    {
+      "review_id": "C166",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C167",
+      "recognized_text": "t"
+    },
+    {
+      "review_id": "C168",
+      "recognized_text": "w"
+    },
+    {
+      "review_id": "C169",
+      "recognized_text": "P"
+    },
+    {
+      "review_id": "C170",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C171",
+      "recognized_text": "0"
+    },
+    {
+      "review_id": "C172",
+      "recognized_text": "C"
+    },
+    {
+      "review_id": "C173",
+      "recognized_text": "9"
+    },
+    {
+      "review_id": "C174",
+      "recognized_text": "J"
+    },
+    {
+      "review_id": "C175",
+      "recognized_text": "V"
+    },
+    {
+      "review_id": "C176",
+      "recognized_text": "9"
+    },
+    {
+      "review_id": "C177",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C178",
+      "recognized_text": "z"
+    },
+    {
+      "review_id": "C179",
+      "recognized_text": "C"
+    },
+    {
+      "review_id": "C180",
+      "recognized_text": "A"
+    },
+    {
+      "review_id": "C181",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C182",
+      "recognized_text": "H"
+    },
+    {
+      "review_id": "C183",
+      "recognized_text": "z"
+    },
+    {
+      "review_id": "C184",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C185",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C186",
+      "recognized_text": "m"
+    },
+    {
+      "review_id": "C187",
+      "recognized_text": "J"
+    },
+    {
+      "review_id": "C188",
+      "recognized_text": "U"
+    },
+    {
+      "review_id": "C189",
+      "recognized_text": "F"
+    },
+    {
+      "review_id": "C190",
+      "recognized_text": "V"
+    },
+    {
+      "review_id": "C191",
+      "recognized_text": "g"
+    },
+    {
+      "review_id": "C192",
+      "recognized_text": "P"
+    },
+    {
+      "review_id": "C193",
+      "recognized_text": "D"
+    },
+    {
+      "review_id": "C194",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C195",
+      "recognized_text": "P"
+    },
+    {
+      "review_id": "C196",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C197",
+      "recognized_text": "V"
+    },
+    {
+      "review_id": "C198",
+      "recognized_text": "N"
+    },
+    {
+      "review_id": "C199",
+      "recognized_text": "0"
+    },
+    {
+      "review_id": "C200",
+      "recognized_text": "D"
+    },
+    {
+      "review_id": "C201",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C202",
+      "recognized_text": "V"
+    },
+    {
+      "review_id": "C203",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C204",
+      "recognized_text": "N"
+    },
+    {
+      "review_id": "C205",
+      "recognized_text": "S"
+    },
+    {
+      "review_id": "C206",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C207",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C208",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C209",
+      "recognized_text": "J"
+    },
+    {
+      "review_id": "C210",
+      "recognized_text": "C"
+    },
+    {
+      "review_id": "C211",
+      "recognized_text": "3"
+    },
+    {
+      "review_id": "C212",
+      "recognized_text": "L"
+    },
+    {
+      "review_id": "C213",
+      "recognized_text": "3"
+    },
+    {
+      "review_id": "C214",
+      "recognized_text": "I"
+    },
+    {
+      "review_id": "C215",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C216",
+      "recognized_text": "k"
+    },
+    {
+      "review_id": "C217",
+      "recognized_text": "h"
+    },
+    {
+      "review_id": "C218",
+      "recognized_text": "n"
+    },
+    {
+      "review_id": "C219",
+      "recognized_text": "1"
+    },
+    {
+      "review_id": "C220",
+      "recognized_text": "D"
+    },
+    {
+      "review_id": "C221",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C222",
+      "recognized_text": "h"
+    },
+    {
+      "review_id": "C223",
+      "recognized_text": "6"
+    },
+    {
+      "review_id": "C224",
+      "recognized_text": "L"
+    },
+    {
+      "review_id": "C225",
+      "recognized_text": "C"
+    },
+    {
+      "review_id": "C226",
+      "recognized_text": "f"
+    },
+    {
+      "review_id": "C227",
+      "recognized_text": "H"
+    },
+    {
+      "review_id": "C228",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C229",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C230",
+      "recognized_text": "P"
+    },
+    {
+      "review_id": "C231",
+      "recognized_text": "n"
+    },
+    {
+      "review_id": "C232",
+      "recognized_text": "6"
+    },
+    {
+      "review_id": "C233",
+      "recognized_text": "7"
+    },
+    {
+      "review_id": "C234",
+      "recognized_text": "m"
+    },
+    {
+      "review_id": "C235",
+      "recognized_text": "9"
+    },
+    {
+      "review_id": "C236",
+      "recognized_text": "f"
+    },
+    {
+      "review_id": "C237",
+      "recognized_text": "C"
+    },
+    {
+      "review_id": "C238",
+      "recognized_text": "p"
+    },
+    {
+      "review_id": "C239",
+      "recognized_text": "a"
+    },
+    {
+      "review_id": "C240",
+      "recognized_text": ""
+    },
+    {
+      "review_id": "C241",
+      "recognized_text": "x"
+    },
+    {
+      "review_id": "C242",
+      "recognized_text": "b"
+    },
+    {
+      "review_id": "C243",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C244",
+      "recognized_text": "D"
+    },
+    {
+      "review_id": "C245",
+      "recognized_text": "B"
+    },
+    {
+      "review_id": "C246",
+      "recognized_text": "y"
+    },
+    {
+      "review_id": "C247",
+      "recognized_text": "e"
+    },
+    {
+      "review_id": "C248",
+      "recognized_text": "y"
+    }
+  ],
+  "text": [
+    {
+      "review_id": "T001",
+      "recognized_text": "Bookkeeper and Mississipi"
+    },
+    {
+      "review_id": "T002",
+      "recognized_text": "Technology connects people"
+    },
+    {
+      "review_id": "T003",
+      "recognized_text": "Machine learning creates possibilities"
+    },
+    {
+      "review_id": "T004",
+      "recognized_text": "Knowledge grows through practice"
+    },
+    {
+      "review_id": "T005",
+      "recognized_text": "January 18 2028"
+    },
+    {
+      "review_id": "T006",
+      "recognized_text": "Every Journey begins with a step"
+    },
+    {
+      "review_id": "T007",
+      "recognized_text": "Bright stars shine above the ocean"
+    },
+    {
+      "review_id": "T008",
+      "recognized_text": "Machine learning creates possibilities"
+    },
+    {
+      "review_id": "T009",
+      "recognized_text": "0123456789"
+    },
+    {
+      "review_id": "T010",
+      "recognized_text": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "review_id": "T011",
+      "recognized_text": "Explore the world with curiosity"
+    },
+    {
+      "review_id": "T012",
+      "recognized_text": "abcdefghijklmnopqrstuvwiyz"
+    },
+    {
+      "review_id": "T013",
+      "recognized_text": "Quick brown foxes jump over lazy dogs"
+    },
+    {
+      "review_id": "T014",
+      "recognized_text": "Knowledge grows through practice"
+    },
+    {
+      "review_id": "T015",
+      "recognized_text": "Learning opens new doors"
+    },
+    {
+      "review_id": "T016",
+      "recognized_text": "Learning opens new doors"
+    },
+    {
+      "review_id": "T017",
+      "recognized_text": "Technology connects people"
+    },
+    {
+      "review_id": "T018",
+      "recognized_text": "Sphinx of black quartz judge my vow"
+    },
+    {
+      "review_id": "T019",
+      "recognized_text": "January 15 2028"
+    },
+    {
+      "review_id": "T020",
+      "recognized_text": "Bookkeeper and Mississippi"
+    },
+    {
+      "review_id": "T021",
+      "recognized_text": "Create something meaningful today"
+    },
+    {
+      "review_id": "T022",
+      "recognized_text": "Bright stars shine above the ocean"
+    },
+    {
+      "review_id": "T023",
+      "recognized_text": "Explore the world with curiosity"
+    },
+    {
+      "review_id": "T024",
+      "recognized_text": "Pack my boi with five dozen liquor Jugs"
+    },
+    {
+      "review_id": "T025",
+      "recognized_text": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "review_id": "T026",
+      "recognized_text": "Every journey begins with a step"
+    },
+    {
+      "review_id": "T027",
+      "recognized_text": "Room 204 floor 7"
+    },
+    {
+      "review_id": "T028",
+      "recognized_text": "ABCDEFGHIJKLMNOPhRSTUVWIYZ"
+    },
+    {
+      "review_id": "T029",
+      "recognized_text": "Quick brown foxes jump over lazy dogs"
+    },
+    {
+      "review_id": "T030",
+      "recognized_text": "ABCDGCGHIJKLMNOPQRSTUVWXYZ"
+    },
+    {
+      "review_id": "T031",
+      "recognized_text": "Room 204 floor 7"
+    },
+    {
+      "review_id": "T032",
+      "recognized_text": "Small ideas can male a difference"
+    },
+    {
+      "review_id": "T033",
+      "recognized_text": "Technology connects people"
+    },
+    {
+      "review_id": "T034",
+      "recognized_text": "ABCDttGHIJKLmNOPQRSTUVWXYZ"
+    },
+    {
+      "review_id": "T035",
+      "recognized_text": "Machine learning creates possibilities"
+    },
+    {
+      "review_id": "T036",
+      "recognized_text": "A quiet garden beside the lake"
+    },
+    {
+      "review_id": "T037",
+      "recognized_text": "Project Alpha 2027"
+    },
+    {
+      "review_id": "T038",
+      "recognized_text": "Pack my box with five dozen liquor jugs"
+    },
+    {
+      "review_id": "T039",
+      "recognized_text": "Create something meaningful today"
+    },
+    {
+      "review_id": "T040",
+      "recognized_text": "Every journey begins with a step"
+    },
+    {
+      "review_id": "T041",
+      "recognized_text": "Learning opens new doors"
+    },
+    {
+      "review_id": "T042",
+      "recognized_text": "0123456789"
+    },
+    {
+      "review_id": "T043",
+      "recognized_text": "Sphinx of black quartz judge my vow"
+    },
+    {
+      "review_id": "T044",
+      "recognized_text": "January 15 2028"
+    },
+    {
+      "review_id": "T045",
+      "recognized_text": "Project Alpha 2027"
+    },
+    {
+      "review_id": "T046",
+      "recognized_text": "A quiet garden beside the lake"
+    },
+    {
+      "review_id": "T047",
+      "recognized_text": "Explore the world with curiosity"
+    },
+    {
+      "review_id": "T048",
+      "recognized_text": "Small ideas can make a difference"
+    },
+    {
+      "review_id": "T049",
+      "recognized_text": "0123456789"
+    },
+    {
+      "review_id": "T050",
+      "recognized_text": "Sphinx of black quartz judge my vow"
+    },
+    {
+      "review_id": "T051",
+      "recognized_text": "Bookkeeper and Mississippi"
+    },
+    {
+      "review_id": "T052",
+      "recognized_text": "A quiet garden beside the lake"
+    },
+    {
+      "review_id": "T053",
+      "recognized_text": "knowledge grows through practice"
+    },
+    {
+      "review_id": "T054",
+      "recognized_text": "Project Alpha 2027"
+    },
+    {
+      "review_id": "T055",
+      "recognized_text": "Quick brown foxes jump over lazy dogs"
+    },
+    {
+      "review_id": "T056",
+      "recognized_text": "Create something meaningful today"
+    },
+    {
+      "review_id": "T057",
+      "recognized_text": "Pack my box with five dozen liquor Jugs"
+    },
+    {
+      "review_id": "T058",
+      "recognized_text": "Room 204 floor 7"
+    },
+    {
+      "review_id": "T059",
+      "recognized_text": "Small ideas can make a difference"
+    },
+    {
+      "review_id": "T060",
+      "recognized_text": "Bright stars shine above the ocean"
+    }
+  ]
+}

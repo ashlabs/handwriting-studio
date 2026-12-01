@@ -1,0 +1,1546 @@
+{
+  "characters": [
+    {
+      "review_id": "C001",
+      "expected_text": "o",
+      "seed": 155921
+    },
+    {
+      "review_id": "C002",
+      "expected_text": "2",
+      "seed": 104729
+    },
+    {
+      "review_id": "C003",
+      "expected_text": "0",
+      "seed": 196613
+    },
+    {
+      "review_id": "C004",
+      "expected_text": "N",
+      "seed": 104729
+    },
+    {
+      "review_id": "C005",
+      "expected_text": "Z",
+      "seed": 155921
+    },
+    {
+      "review_id": "C006",
+      "expected_text": "b",
+      "seed": 155921
+    },
+    {
+      "review_id": "C007",
+      "expected_text": "e",
+      "seed": 104729
+    },
+    {
+      "review_id": "C008",
+      "expected_text": "t",
+      "seed": 196613
+    },
+    {
+      "review_id": "C009",
+      "expected_text": "g",
+      "seed": 196613
+    },
+    {
+      "review_id": "C010",
+      "expected_text": "2",
+      "seed": 196613
+    },
+    {
+      "review_id": "C011",
+      "expected_text": "w",
+      "seed": 104729
+    },
+    {
+      "review_id": "C012",
+      "expected_text": "7",
+      "seed": 155921
+    },
+    {
+      "review_id": "C013",
+      "expected_text": "5",
+      "seed": 104729
+    },
+    {
+      "review_id": "C014",
+      "expected_text": "s",
+      "seed": 104729
+    },
+    {
+      "review_id": "C015",
+      "expected_text": "8",
+      "seed": 155921
+    },
+    {
+      "review_id": "C016",
+      "expected_text": "T",
+      "seed": 196613
+    },
+    {
+      "review_id": "C017",
+      "expected_text": "B",
+      "seed": 196613
+    },
+    {
+      "review_id": "C018",
+      "expected_text": "3",
+      "seed": 104729
+    },
+    {
+      "review_id": "C019",
+      "expected_text": "z",
+      "seed": 196613
+    },
+    {
+      "review_id": "C020",
+      "expected_text": "f",
+      "seed": 130363
+    },
+    {
+      "review_id": "C021",
+      "expected_text": "Y",
+      "seed": 104729
+    },
+    {
+      "review_id": "C022",
+      "expected_text": "8",
+      "seed": 104729
+    },
+    {
+      "review_id": "C023",
+      "expected_text": "h",
+      "seed": 130363
+    },
+    {
+      "review_id": "C024",
+      "expected_text": "r",
+      "seed": 155921
+    },
+    {
+      "review_id": "C025",
+      "expected_text": "u",
+      "seed": 104729
+    },
+    {
+      "review_id": "C026",
+      "expected_text": "M",
+      "seed": 196613
+    },
+    {
+      "review_id": "C027",
+      "expected_text": "a",
+      "seed": 155921
+    },
+    {
+      "review_id": "C028",
+      "expected_text": "M",
+      "seed": 104729
+    },
+    {
+      "review_id": "C029",
+      "expected_text": "J",
+      "seed": 130363
+    },
+    {
+      "review_id": "C030",
+      "expected_text": "3",
+      "seed": 155921
+    },
+    {
+      "review_id": "C031",
+      "expected_text": "U",
+      "seed": 196613
+    },
+    {
+      "review_id": "C032",
+      "expected_text": "R",
+      "seed": 155921
+    },
+    {
+      "review_id": "C033",
+      "expected_text": "O",
+      "seed": 196613
+    },
+    {
+      "review_id": "C034",
+      "expected_text": "i",
+      "seed": 130363
+    },
+    {
+      "review_id": "C035",
+      "expected_text": "Q",
+      "seed": 104729
+    },
+    {
+      "review_id": "C036",
+      "expected_text": "S",
+      "seed": 104729
+    },
+    {
+      "review_id": "C037",
+      "expected_text": "7",
+      "seed": 196613
+    },
+    {
+      "review_id": "C038",
+      "expected_text": "s",
+      "seed": 130363
+    },
+    {
+      "review_id": "C039",
+      "expected_text": "h",
+      "seed": 104729
+    },
+    {
+      "review_id": "C040",
+      "expected_text": "c",
+      "seed": 155921
+    },
+    {
+      "review_id": "C041",
+      "expected_text": "u",
+      "seed": 130363
+    },
+    {
+      "review_id": "C042",
+      "expected_text": "G",
+      "seed": 130363
+    },
+    {
+      "review_id": "C043",
+      "expected_text": "g",
+      "seed": 104729
+    },
+    {
+      "review_id": "C044",
+      "expected_text": "Q",
+      "seed": 155921
+    },
+    {
+      "review_id": "C045",
+      "expected_text": "E",
+      "seed": 104729
+    },
+    {
+      "review_id": "C046",
+      "expected_text": "t",
+      "seed": 155921
+    },
+    {
+      "review_id": "C047",
+      "expected_text": "q",
+      "seed": 155921
+    },
+    {
+      "review_id": "C048",
+      "expected_text": "q",
+      "seed": 196613
+    },
+    {
+      "review_id": "C049",
+      "expected_text": "m",
+      "seed": 155921
+    },
+    {
+      "review_id": "C050",
+      "expected_text": "u",
+      "seed": 196613
+    },
+    {
+      "review_id": "C051",
+      "expected_text": "W",
+      "seed": 104729
+    },
+    {
+      "review_id": "C052",
+      "expected_text": "I",
+      "seed": 196613
+    },
+    {
+      "review_id": "C053",
+      "expected_text": "6",
+      "seed": 104729
+    },
+    {
+      "review_id": "C054",
+      "expected_text": "L",
+      "seed": 196613
+    },
+    {
+      "review_id": "C055",
+      "expected_text": "S",
+      "seed": 155921
+    },
+    {
+      "review_id": "C056",
+      "expected_text": "W",
+      "seed": 130363
+    },
+    {
+      "review_id": "C057",
+      "expected_text": "U",
+      "seed": 155921
+    },
+    {
+      "review_id": "C058",
+      "expected_text": "r",
+      "seed": 130363
+    },
+    {
+      "review_id": "C059",
+      "expected_text": "V",
+      "seed": 104729
+    },
+    {
+      "review_id": "C060",
+      "expected_text": "w",
+      "seed": 130363
+    },
+    {
+      "review_id": "C061",
+      "expected_text": "1",
+      "seed": 155921
+    },
+    {
+      "review_id": "C062",
+      "expected_text": "K",
+      "seed": 104729
+    },
+    {
+      "review_id": "C063",
+      "expected_text": "v",
+      "seed": 155921
+    },
+    {
+      "review_id": "C064",
+      "expected_text": "W",
+      "seed": 155921
+    },
+    {
+      "review_id": "C065",
+      "expected_text": "y",
+      "seed": 130363
+    },
+    {
+      "review_id": "C066",
+      "expected_text": "4",
+      "seed": 104729
+    },
+    {
+      "review_id": "C067",
+      "expected_text": "P",
+      "seed": 130363
+    },
+    {
+      "review_id": "C068",
+      "expected_text": "0",
+      "seed": 104729
+    },
+    {
+      "review_id": "C069",
+      "expected_text": "d",
+      "seed": 104729
+    },
+    {
+      "review_id": "C070",
+      "expected_text": "R",
+      "seed": 104729
+    },
+    {
+      "review_id": "C071",
+      "expected_text": "1",
+      "seed": 196613
+    },
+    {
+      "review_id": "C072",
+      "expected_text": "a",
+      "seed": 196613
+    },
+    {
+      "review_id": "C073",
+      "expected_text": "7",
+      "seed": 130363
+    },
+    {
+      "review_id": "C074",
+      "expected_text": "A",
+      "seed": 155921
+    },
+    {
+      "review_id": "C075",
+      "expected_text": "f",
+      "seed": 196613
+    },
+    {
+      "review_id": "C076",
+      "expected_text": "z",
+      "seed": 130363
+    },
+    {
+      "review_id": "C077",
+      "expected_text": "G",
+      "seed": 104729
+    },
+    {
+      "review_id": "C078",
+      "expected_text": "l",
+      "seed": 155921
+    },
+    {
+      "review_id": "C079",
+      "expected_text": "U",
+      "seed": 104729
+    },
+    {
+      "review_id": "C080",
+      "expected_text": "r",
+      "seed": 196613
+    },
+    {
+      "review_id": "C081",
+      "expected_text": "e",
+      "seed": 130363
+    },
+    {
+      "review_id": "C082",
+      "expected_text": "K",
+      "seed": 196613
+    },
+    {
+      "review_id": "C083",
+      "expected_text": "5",
+      "seed": 130363
+    },
+    {
+      "review_id": "C084",
+      "expected_text": "8",
+      "seed": 130363
+    },
+    {
+      "review_id": "C085",
+      "expected_text": "w",
+      "seed": 196613
+    },
+    {
+      "review_id": "C086",
+      "expected_text": "R",
+      "seed": 196613
+    },
+    {
+      "review_id": "C087",
+      "expected_text": "9",
+      "seed": 155921
+    },
+    {
+      "review_id": "C088",
+      "expected_text": "C",
+      "seed": 130363
+    },
+    {
+      "review_id": "C089",
+      "expected_text": "o",
+      "seed": 196613
+    },
+    {
+      "review_id": "C090",
+      "expected_text": "m",
+      "seed": 196613
+    },
+    {
+      "review_id": "C091",
+      "expected_text": "O",
+      "seed": 130363
+    },
+    {
+      "review_id": "C092",
+      "expected_text": "u",
+      "seed": 155921
+    },
+    {
+      "review_id": "C093",
+      "expected_text": "A",
+      "seed": 196613
+    },
+    {
+      "review_id": "C094",
+      "expected_text": "i",
+      "seed": 155921
+    },
+    {
+      "review_id": "C095",
+      "expected_text": "W",
+      "seed": 196613
+    },
+    {
+      "review_id": "C096",
+      "expected_text": "n",
+      "seed": 155921
+    },
+    {
+      "review_id": "C097",
+      "expected_text": "G",
+      "seed": 196613
+    },
+    {
+      "review_id": "C098",
+      "expected_text": "L",
+      "seed": 155921
+    },
+    {
+      "review_id": "C099",
+      "expected_text": "5",
+      "seed": 196613
+    },
+    {
+      "review_id": "C100",
+      "expected_text": "r",
+      "seed": 104729
+    },
+    {
+      "review_id": "C101",
+      "expected_text": "s",
+      "seed": 196613
+    },
+    {
+      "review_id": "C102",
+      "expected_text": "4",
+      "seed": 196613
+    },
+    {
+      "review_id": "C103",
+      "expected_text": "2",
+      "seed": 130363
+    },
+    {
+      "review_id": "C104",
+      "expected_text": "j",
+      "seed": 196613
+    },
+    {
+      "review_id": "C105",
+      "expected_text": "h",
+      "seed": 155921
+    },
+    {
+      "review_id": "C106",
+      "expected_text": "A",
+      "seed": 104729
+    },
+    {
+      "review_id": "C107",
+      "expected_text": "p",
+      "seed": 196613
+    },
+    {
+      "review_id": "C108",
+      "expected_text": "i",
+      "seed": 104729
+    },
+    {
+      "review_id": "C109",
+      "expected_text": "0",
+      "seed": 155921
+    },
+    {
+      "review_id": "C110",
+      "expected_text": "I",
+      "seed": 155921
+    },
+    {
+      "review_id": "C111",
+      "expected_text": "N",
+      "seed": 196613
+    },
+    {
+      "review_id": "C112",
+      "expected_text": "B",
+      "seed": 155921
+    },
+    {
+      "review_id": "C113",
+      "expected_text": "j",
+      "seed": 155921
+    },
+    {
+      "review_id": "C114",
+      "expected_text": "Y",
+      "seed": 196613
+    },
+    {
+      "review_id": "C115",
+      "expected_text": "6",
+      "seed": 155921
+    },
+    {
+      "review_id": "C116",
+      "expected_text": "T",
+      "seed": 155921
+    },
+    {
+      "review_id": "C117",
+      "expected_text": "o",
+      "seed": 104729
+    },
+    {
+      "review_id": "C118",
+      "expected_text": "J",
+      "seed": 104729
+    },
+    {
+      "review_id": "C119",
+      "expected_text": "p",
+      "seed": 155921
+    },
+    {
+      "review_id": "C120",
+      "expected_text": "a",
+      "seed": 104729
+    },
+    {
+      "review_id": "C121",
+      "expected_text": "R",
+      "seed": 130363
+    },
+    {
+      "review_id": "C122",
+      "expected_text": "d",
+      "seed": 130363
+    },
+    {
+      "review_id": "C123",
+      "expected_text": "y",
+      "seed": 104729
+    },
+    {
+      "review_id": "C124",
+      "expected_text": "b",
+      "seed": 130363
+    },
+    {
+      "review_id": "C125",
+      "expected_text": "K",
+      "seed": 130363
+    },
+    {
+      "review_id": "C126",
+      "expected_text": "H",
+      "seed": 130363
+    },
+    {
+      "review_id": "C127",
+      "expected_text": "g",
+      "seed": 155921
+    },
+    {
+      "review_id": "C128",
+      "expected_text": "4",
+      "seed": 155921
+    },
+    {
+      "review_id": "C129",
+      "expected_text": "k",
+      "seed": 196613
+    },
+    {
+      "review_id": "C130",
+      "expected_text": "e",
+      "seed": 196613
+    },
+    {
+      "review_id": "C131",
+      "expected_text": "v",
+      "seed": 104729
+    },
+    {
+      "review_id": "C132",
+      "expected_text": "X",
+      "seed": 130363
+    },
+    {
+      "review_id": "C133",
+      "expected_text": "G",
+      "seed": 155921
+    },
+    {
+      "review_id": "C134",
+      "expected_text": "d",
+      "seed": 155921
+    },
+    {
+      "review_id": "C135",
+      "expected_text": "o",
+      "seed": 130363
+    },
+    {
+      "review_id": "C136",
+      "expected_text": "H",
+      "seed": 155921
+    },
+    {
+      "review_id": "C137",
+      "expected_text": "C",
+      "seed": 155921
+    },
+    {
+      "review_id": "C138",
+      "expected_text": "x",
+      "seed": 130363
+    },
+    {
+      "review_id": "C139",
+      "expected_text": "z",
+      "seed": 104729
+    },
+    {
+      "review_id": "C140",
+      "expected_text": "O",
+      "seed": 104729
+    },
+    {
+      "review_id": "C141",
+      "expected_text": "9",
+      "seed": 104729
+    },
+    {
+      "review_id": "C142",
+      "expected_text": "k",
+      "seed": 130363
+    },
+    {
+      "review_id": "C143",
+      "expected_text": "Z",
+      "seed": 130363
+    },
+    {
+      "review_id": "C144",
+      "expected_text": "1",
+      "seed": 104729
+    },
+    {
+      "review_id": "C145",
+      "expected_text": "I",
+      "seed": 130363
+    },
+    {
+      "review_id": "C146",
+      "expected_text": "Z",
+      "seed": 104729
+    },
+    {
+      "review_id": "C147",
+      "expected_text": "m",
+      "seed": 104729
+    },
+    {
+      "review_id": "C148",
+      "expected_text": "M",
+      "seed": 155921
+    },
+    {
+      "review_id": "C149",
+      "expected_text": "Q",
+      "seed": 196613
+    },
+    {
+      "review_id": "C150",
+      "expected_text": "s",
+      "seed": 155921
+    },
+    {
+      "review_id": "C151",
+      "expected_text": "F",
+      "seed": 130363
+    },
+    {
+      "review_id": "C152",
+      "expected_text": "x",
+      "seed": 196613
+    },
+    {
+      "review_id": "C153",
+      "expected_text": "t",
+      "seed": 130363
+    },
+    {
+      "review_id": "C154",
+      "expected_text": "2",
+      "seed": 155921
+    },
+    {
+      "review_id": "C155",
+      "expected_text": "k",
+      "seed": 104729
+    },
+    {
+      "review_id": "C156",
+      "expected_text": "E",
+      "seed": 155921
+    },
+    {
+      "review_id": "C157",
+      "expected_text": "v",
+      "seed": 196613
+    },
+    {
+      "review_id": "C158",
+      "expected_text": "b",
+      "seed": 104729
+    },
+    {
+      "review_id": "C159",
+      "expected_text": "B",
+      "seed": 130363
+    },
+    {
+      "review_id": "C160",
+      "expected_text": "Q",
+      "seed": 130363
+    },
+    {
+      "review_id": "C161",
+      "expected_text": "8",
+      "seed": 196613
+    },
+    {
+      "review_id": "C162",
+      "expected_text": "y",
+      "seed": 155921
+    },
+    {
+      "review_id": "C163",
+      "expected_text": "T",
+      "seed": 130363
+    },
+    {
+      "review_id": "C164",
+      "expected_text": "J",
+      "seed": 155921
+    },
+    {
+      "review_id": "C165",
+      "expected_text": "n",
+      "seed": 130363
+    },
+    {
+      "review_id": "C166",
+      "expected_text": "X",
+      "seed": 104729
+    },
+    {
+      "review_id": "C167",
+      "expected_text": "E",
+      "seed": 130363
+    },
+    {
+      "review_id": "C168",
+      "expected_text": "w",
+      "seed": 155921
+    },
+    {
+      "review_id": "C169",
+      "expected_text": "P",
+      "seed": 104729
+    },
+    {
+      "review_id": "C170",
+      "expected_text": "x",
+      "seed": 104729
+    },
+    {
+      "review_id": "C171",
+      "expected_text": "O",
+      "seed": 155921
+    },
+    {
+      "review_id": "C172",
+      "expected_text": "c",
+      "seed": 130363
+    },
+    {
+      "review_id": "C173",
+      "expected_text": "q",
+      "seed": 104729
+    },
+    {
+      "review_id": "C174",
+      "expected_text": "J",
+      "seed": 196613
+    },
+    {
+      "review_id": "C175",
+      "expected_text": "V",
+      "seed": 155921
+    },
+    {
+      "review_id": "C176",
+      "expected_text": "9",
+      "seed": 196613
+    },
+    {
+      "review_id": "C177",
+      "expected_text": "i",
+      "seed": 196613
+    },
+    {
+      "review_id": "C178",
+      "expected_text": "Z",
+      "seed": 196613
+    },
+    {
+      "review_id": "C179",
+      "expected_text": "c",
+      "seed": 196613
+    },
+    {
+      "review_id": "C180",
+      "expected_text": "A",
+      "seed": 130363
+    },
+    {
+      "review_id": "C181",
+      "expected_text": "Y",
+      "seed": 155921
+    },
+    {
+      "review_id": "C182",
+      "expected_text": "H",
+      "seed": 196613
+    },
+    {
+      "review_id": "C183",
+      "expected_text": "z",
+      "seed": 155921
+    },
+    {
+      "review_id": "C184",
+      "expected_text": "x",
+      "seed": 155921
+    },
+    {
+      "review_id": "C185",
+      "expected_text": "I",
+      "seed": 104729
+    },
+    {
+      "review_id": "C186",
+      "expected_text": "M",
+      "seed": 130363
+    },
+    {
+      "review_id": "C187",
+      "expected_text": "j",
+      "seed": 130363
+    },
+    {
+      "review_id": "C188",
+      "expected_text": "U",
+      "seed": 130363
+    },
+    {
+      "review_id": "C189",
+      "expected_text": "F",
+      "seed": 196613
+    },
+    {
+      "review_id": "C190",
+      "expected_text": "V",
+      "seed": 196613
+    },
+    {
+      "review_id": "C191",
+      "expected_text": "g",
+      "seed": 130363
+    },
+    {
+      "review_id": "C192",
+      "expected_text": "p",
+      "seed": 104729
+    },
+    {
+      "review_id": "C193",
+      "expected_text": "D",
+      "seed": 196613
+    },
+    {
+      "review_id": "C194",
+      "expected_text": "F",
+      "seed": 104729
+    },
+    {
+      "review_id": "C195",
+      "expected_text": "P",
+      "seed": 196613
+    },
+    {
+      "review_id": "C196",
+      "expected_text": "l",
+      "seed": 130363
+    },
+    {
+      "review_id": "C197",
+      "expected_text": "V",
+      "seed": 130363
+    },
+    {
+      "review_id": "C198",
+      "expected_text": "N",
+      "seed": 130363
+    },
+    {
+      "review_id": "C199",
+      "expected_text": "0",
+      "seed": 130363
+    },
+    {
+      "review_id": "C200",
+      "expected_text": "D",
+      "seed": 104729
+    },
+    {
+      "review_id": "C201",
+      "expected_text": "5",
+      "seed": 155921
+    },
+    {
+      "review_id": "C202",
+      "expected_text": "v",
+      "seed": 130363
+    },
+    {
+      "review_id": "C203",
+      "expected_text": "S",
+      "seed": 196613
+    },
+    {
+      "review_id": "C204",
+      "expected_text": "N",
+      "seed": 155921
+    },
+    {
+      "review_id": "C205",
+      "expected_text": "S",
+      "seed": 130363
+    },
+    {
+      "review_id": "C206",
+      "expected_text": "X",
+      "seed": 155921
+    },
+    {
+      "review_id": "C207",
+      "expected_text": "l",
+      "seed": 196613
+    },
+    {
+      "review_id": "C208",
+      "expected_text": "t",
+      "seed": 104729
+    },
+    {
+      "review_id": "C209",
+      "expected_text": "j",
+      "seed": 104729
+    },
+    {
+      "review_id": "C210",
+      "expected_text": "c",
+      "seed": 104729
+    },
+    {
+      "review_id": "C211",
+      "expected_text": "3",
+      "seed": 196613
+    },
+    {
+      "review_id": "C212",
+      "expected_text": "L",
+      "seed": 104729
+    },
+    {
+      "review_id": "C213",
+      "expected_text": "3",
+      "seed": 130363
+    },
+    {
+      "review_id": "C214",
+      "expected_text": "1",
+      "seed": 130363
+    },
+    {
+      "review_id": "C215",
+      "expected_text": "d",
+      "seed": 196613
+    },
+    {
+      "review_id": "C216",
+      "expected_text": "K",
+      "seed": 155921
+    },
+    {
+      "review_id": "C217",
+      "expected_text": "k",
+      "seed": 155921
+    },
+    {
+      "review_id": "C218",
+      "expected_text": "n",
+      "seed": 104729
+    },
+    {
+      "review_id": "C219",
+      "expected_text": "l",
+      "seed": 104729
+    },
+    {
+      "review_id": "C220",
+      "expected_text": "D",
+      "seed": 130363
+    },
+    {
+      "review_id": "C221",
+      "expected_text": "E",
+      "seed": 196613
+    },
+    {
+      "review_id": "C222",
+      "expected_text": "h",
+      "seed": 196613
+    },
+    {
+      "review_id": "C223",
+      "expected_text": "6",
+      "seed": 130363
+    },
+    {
+      "review_id": "C224",
+      "expected_text": "L",
+      "seed": 130363
+    },
+    {
+      "review_id": "C225",
+      "expected_text": "C",
+      "seed": 104729
+    },
+    {
+      "review_id": "C226",
+      "expected_text": "f",
+      "seed": 155921
+    },
+    {
+      "review_id": "C227",
+      "expected_text": "H",
+      "seed": 104729
+    },
+    {
+      "review_id": "C228",
+      "expected_text": "4",
+      "seed": 130363
+    },
+    {
+      "review_id": "C229",
+      "expected_text": "T",
+      "seed": 104729
+    },
+    {
+      "review_id": "C230",
+      "expected_text": "P",
+      "seed": 155921
+    },
+    {
+      "review_id": "C231",
+      "expected_text": "n",
+      "seed": 196613
+    },
+    {
+      "review_id": "C232",
+      "expected_text": "6",
+      "seed": 196613
+    },
+    {
+      "review_id": "C233",
+      "expected_text": "7",
+      "seed": 104729
+    },
+    {
+      "review_id": "C234",
+      "expected_text": "m",
+      "seed": 130363
+    },
+    {
+      "review_id": "C235",
+      "expected_text": "9",
+      "seed": 130363
+    },
+    {
+      "review_id": "C236",
+      "expected_text": "f",
+      "seed": 104729
+    },
+    {
+      "review_id": "C237",
+      "expected_text": "C",
+      "seed": 196613
+    },
+    {
+      "review_id": "C238",
+      "expected_text": "p",
+      "seed": 130363
+    },
+    {
+      "review_id": "C239",
+      "expected_text": "a",
+      "seed": 130363
+    },
+    {
+      "review_id": "C240",
+      "expected_text": "F",
+      "seed": 155921
+    },
+    {
+      "review_id": "C241",
+      "expected_text": "X",
+      "seed": 196613
+    },
+    {
+      "review_id": "C242",
+      "expected_text": "b",
+      "seed": 196613
+    },
+    {
+      "review_id": "C243",
+      "expected_text": "y",
+      "seed": 196613
+    },
+    {
+      "review_id": "C244",
+      "expected_text": "D",
+      "seed": 155921
+    },
+    {
+      "review_id": "C245",
+      "expected_text": "B",
+      "seed": 104729
+    },
+    {
+      "review_id": "C246",
+      "expected_text": "q",
+      "seed": 130363
+    },
+    {
+      "review_id": "C247",
+      "expected_text": "e",
+      "seed": 155921
+    },
+    {
+      "review_id": "C248",
+      "expected_text": "Y",
+      "seed": 130363
+    }
+  ],
+  "text": [
+    {
+      "review_id": "T001",
+      "expected_text": "Bookkeeper and Mississippi",
+      "seed": 275015
+    },
+    {
+      "review_id": "T002",
+      "expected_text": "Technology connects people",
+      "seed": 224737
+    },
+    {
+      "review_id": "T003",
+      "expected_text": "Machine learning creates possibilities",
+      "seed": 275015
+    },
+    {
+      "review_id": "T004",
+      "expected_text": "Knowledge grows through practice",
+      "seed": 275015
+    },
+    {
+      "review_id": "T005",
+      "expected_text": "January 15 2028",
+      "seed": 350377
+    },
+    {
+      "review_id": "T006",
+      "expected_text": "Every journey begins with a step",
+      "seed": 350377
+    },
+    {
+      "review_id": "T007",
+      "expected_text": "Bright stars shine above the ocean",
+      "seed": 350377
+    },
+    {
+      "review_id": "T008",
+      "expected_text": "Machine learning creates possibilities",
+      "seed": 350377
+    },
+    {
+      "review_id": "T009",
+      "expected_text": "0123456789",
+      "seed": 350377
+    },
+    {
+      "review_id": "T010",
+      "expected_text": "abcdefghijklmnopqrstuvwxyz",
+      "seed": 275015
+    },
+    {
+      "review_id": "T011",
+      "expected_text": "Explore the world with curiosity",
+      "seed": 275015
+    },
+    {
+      "review_id": "T012",
+      "expected_text": "abcdefghijklmnopqrstuvwxyz",
+      "seed": 350377
+    },
+    {
+      "review_id": "T013",
+      "expected_text": "Quick brown foxes jump over lazy dogs",
+      "seed": 275015
+    },
+    {
+      "review_id": "T014",
+      "expected_text": "Knowledge grows through practice",
+      "seed": 224737
+    },
+    {
+      "review_id": "T015",
+      "expected_text": "Learning opens new doors",
+      "seed": 275015
+    },
+    {
+      "review_id": "T016",
+      "expected_text": "Learning opens new doors",
+      "seed": 350377
+    },
+    {
+      "review_id": "T017",
+      "expected_text": "Technology connects people",
+      "seed": 275015
+    },
+    {
+      "review_id": "T018",
+      "expected_text": "Sphinx of black quartz judge my vow",
+      "seed": 224737
+    },
+    {
+      "review_id": "T019",
+      "expected_text": "January 15 2028",
+      "seed": 224737
+    },
+    {
+      "review_id": "T020",
+      "expected_text": "Bookkeeper and Mississippi",
+      "seed": 224737
+    },
+    {
+      "review_id": "T021",
+      "expected_text": "Create something meaningful today",
+      "seed": 224737
+    },
+    {
+      "review_id": "T022",
+      "expected_text": "Bright stars shine above the ocean",
+      "seed": 275015
+    },
+    {
+      "review_id": "T023",
+      "expected_text": "Explore the world with curiosity",
+      "seed": 350377
+    },
+    {
+      "review_id": "T024",
+      "expected_text": "Pack my box with five dozen liquor jugs",
+      "seed": 275015
+    },
+    {
+      "review_id": "T025",
+      "expected_text": "abcdefghijklmnopqrstuvwxyz",
+      "seed": 224737
+    },
+    {
+      "review_id": "T026",
+      "expected_text": "Every journey begins with a step",
+      "seed": 224737
+    },
+    {
+      "review_id": "T027",
+      "expected_text": "Room 204 Floor 7",
+      "seed": 275015
+    },
+    {
+      "review_id": "T028",
+      "expected_text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "seed": 350377
+    },
+    {
+      "review_id": "T029",
+      "expected_text": "Quick brown foxes jump over lazy dogs",
+      "seed": 224737
+    },
+    {
+      "review_id": "T030",
+      "expected_text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "seed": 224737
+    },
+    {
+      "review_id": "T031",
+      "expected_text": "Room 204 Floor 7",
+      "seed": 224737
+    },
+    {
+      "review_id": "T032",
+      "expected_text": "Small ideas can make a difference",
+      "seed": 224737
+    },
+    {
+      "review_id": "T033",
+      "expected_text": "Technology connects people",
+      "seed": 350377
+    },
+    {
+      "review_id": "T034",
+      "expected_text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "seed": 275015
+    },
+    {
+      "review_id": "T035",
+      "expected_text": "Machine learning creates possibilities",
+      "seed": 224737
+    },
+    {
+      "review_id": "T036",
+      "expected_text": "A quiet garden beside the lake",
+      "seed": 350377
+    },
+    {
+      "review_id": "T037",
+      "expected_text": "Project Alpha 2027",
+      "seed": 350377
+    },
+    {
+      "review_id": "T038",
+      "expected_text": "Pack my box with five dozen liquor jugs",
+      "seed": 350377
+    },
+    {
+      "review_id": "T039",
+      "expected_text": "Create something meaningful today",
+      "seed": 275015
+    },
+    {
+      "review_id": "T040",
+      "expected_text": "Every journey begins with a step",
+      "seed": 275015
+    },
+    {
+      "review_id": "T041",
+      "expected_text": "Learning opens new doors",
+      "seed": 224737
+    },
+    {
+      "review_id": "T042",
+      "expected_text": "0123456789",
+      "seed": 224737
+    },
+    {
+      "review_id": "T043",
+      "expected_text": "Sphinx of black quartz judge my vow",
+      "seed": 275015
+    },
+    {
+      "review_id": "T044",
+      "expected_text": "January 15 2028",
+      "seed": 275015
+    },
+    {
+      "review_id": "T045",
+      "expected_text": "Project Alpha 2027",
+      "seed": 275015
+    },
+    {
+      "review_id": "T046",
+      "expected_text": "A quiet garden beside the lake",
+      "seed": 275015
+    },
+    {
+      "review_id": "T047",
+      "expected_text": "Explore the world with curiosity",
+      "seed": 224737
+    },
+    {
+      "review_id": "T048",
+      "expected_text": "Small ideas can make a difference",
+      "seed": 350377
+    },
+    {
+      "review_id": "T049",
+      "expected_text": "0123456789",
+      "seed": 275015
+    },
+    {
+      "review_id": "T050",
+      "expected_text": "Sphinx of black quartz judge my vow",
+      "seed": 350377
+    },
+    {
+      "review_id": "T051",
+      "expected_text": "Bookkeeper and Mississippi",
+      "seed": 350377
+    },
+    {
+      "review_id": "T052",
+      "expected_text": "A quiet garden beside the lake",
+      "seed": 224737
+    },
+    {
+      "review_id": "T053",
+      "expected_text": "Knowledge grows through practice",
+      "seed": 350377
+    },
+    {
+      "review_id": "T054",
+      "expected_text": "Project Alpha 2027",
+      "seed": 224737
+    },
+    {
+      "review_id": "T055",
+      "expected_text": "Quick brown foxes jump over lazy dogs",
+      "seed": 350377
+    },
+    {
+      "review_id": "T056",
+      "expected_text": "Create something meaningful today",
+      "seed": 350377
+    },
+    {
+      "review_id": "T057",
+      "expected_text": "Pack my box with five dozen liquor jugs",
+      "seed": 224737
+    },
+    {
+      "review_id": "T058",
+      "expected_text": "Room 204 Floor 7",
+      "seed": 350377
+    },
+    {
+      "review_id": "T059",
+      "expected_text": "Small ideas can make a difference",
+      "seed": 275015
+    },
+    {
+      "review_id": "T060",
+      "expected_text": "Bright stars shine above the ocean",
+      "seed": 224737
+    }
+  ]
+}

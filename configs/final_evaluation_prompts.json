@@ -1,0 +1,36 @@
+{
+    "character_evaluation_seeds": [
+        104729,
+        130363,
+        155921,
+        196613
+    ],
+    "text_evaluation_seeds": [
+        224737,
+        275015,
+        350377
+    ],
+    "text_prompts": [
+        "Learning opens new doors",
+        "Explore the world with curiosity",
+        "Every journey begins with a step",
+        "Machine learning creates possibilities",
+        "Knowledge grows through practice",
+        "Bright stars shine above the ocean",
+        "A quiet garden beside the lake",
+        "Create something meaningful today",
+        "Technology connects people",
+        "Small ideas can make a difference",
+        "Pack my box with five dozen liquor jugs",
+        "Sphinx of black quartz judge my vow",
+        "Quick brown foxes jump over lazy dogs",
+        "Bookkeeper and Mississippi",
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "abcdefghijklmnopqrstuvwxyz",
+        "0123456789",
+        "Room 204 Floor 7",
+        "Project Alpha 2027",
+        "January 15 2028"
+    ],
+    "review_random_seed": 8675309
+}

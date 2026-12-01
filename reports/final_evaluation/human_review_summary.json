@@ -1,0 +1,829 @@
+{
+  "human_review_status": "complete",
+  "answer_key_sha256": "ce053cec16aa6581ff12e70e441a369ee82fcf197c1e0a365d1ceeb34e422b52",
+  "responses_sha256": "e718fe33df6888a482812487869029716f543a959385d154b67a5dd56d78c5d2",
+  "character_evaluation": {
+    "samples": 248,
+    "exact_matches": 151,
+    "case_insensitive_matches": 184,
+    "case_sensitive_accuracy": 0.6088709677419355,
+    "case_insensitive_accuracy": 0.7419354838709677,
+    "unreadable": 36,
+    "case_sensitive_target": 0.9,
+    "target_met": false,
+    "by_category": {
+      "uppercase": {
+        "samples": 104,
+        "exact_matches": 69,
+        "case_insensitive_matches": 79,
+        "case_sensitive_accuracy": 0.6634615384615384,
+        "case_insensitive_accuracy": 0.7596153846153846,
+        "unreadable": 18
+      },
+      "lowercase": {
+        "samples": 104,
+        "exact_matches": 52,
+        "case_insensitive_matches": 75,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 0.7211538461538461,
+        "unreadable": 16
+      },
+      "digits": {
+        "samples": 40,
+        "exact_matches": 30,
+        "case_insensitive_matches": 30,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 2
+      }
+    },
+    "by_class": {
+      "A": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 1
+      },
+      "B": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "C": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "D": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "E": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 0,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 0.0,
+        "unreadable": 3
+      },
+      "F": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 1,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 0.25,
+        "unreadable": 3
+      },
+      "G": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "H": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 1
+      },
+      "I": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 1,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 0.25,
+        "unreadable": 2
+      },
+      "J": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 1
+      },
+      "K": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "L": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "M": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "N": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "O": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 2,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 0.5,
+        "unreadable": 0
+      },
+      "P": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 1
+      },
+      "Q": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 0,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 0.0,
+        "unreadable": 2
+      },
+      "R": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "S": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "T": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 2,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 0.5,
+        "unreadable": 2
+      },
+      "U": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "V": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "W": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "X": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 2,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 0.5,
+        "unreadable": 2
+      },
+      "Y": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "Z": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 0
+      },
+      "a": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 0
+      },
+      "b": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "c": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "d": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 2,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 0.5,
+        "unreadable": 2
+      },
+      "e": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 0
+      },
+      "f": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 1
+      },
+      "g": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 1
+      },
+      "h": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "i": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 0,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 0.0,
+        "unreadable": 2
+      },
+      "j": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "k": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 1,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 0.25,
+        "unreadable": 2
+      },
+      "l": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 0,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 0.0,
+        "unreadable": 0
+      },
+      "m": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "n": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "o": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "p": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "q": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 1,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 0.25,
+        "unreadable": 0
+      },
+      "r": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "s": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "t": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 1,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 0.25,
+        "unreadable": 3
+      },
+      "u": {
+        "samples": 4,
+        "exact_matches": 1,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.25,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 1
+      },
+      "v": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "w": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "x": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 0,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 0.0,
+        "unreadable": 4
+      },
+      "y": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "z": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 0
+      },
+      "0": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 2,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 0.5,
+        "unreadable": 0
+      },
+      "1": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 0
+      },
+      "2": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "3": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "4": {
+        "samples": 4,
+        "exact_matches": 2,
+        "case_insensitive_matches": 2,
+        "case_sensitive_accuracy": 0.5,
+        "case_insensitive_accuracy": 0.5,
+        "unreadable": 1
+      },
+      "5": {
+        "samples": 4,
+        "exact_matches": 0,
+        "case_insensitive_matches": 0,
+        "case_sensitive_accuracy": 0.0,
+        "case_insensitive_accuracy": 0.0,
+        "unreadable": 0
+      },
+      "6": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "7": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      },
+      "8": {
+        "samples": 4,
+        "exact_matches": 3,
+        "case_insensitive_matches": 3,
+        "case_sensitive_accuracy": 0.75,
+        "case_insensitive_accuracy": 0.75,
+        "unreadable": 1
+      },
+      "9": {
+        "samples": 4,
+        "exact_matches": 4,
+        "case_insensitive_matches": 4,
+        "case_sensitive_accuracy": 1.0,
+        "case_insensitive_accuracy": 1.0,
+        "unreadable": 0
+      }
+    },
+    "confusions": [
+      {
+        "expected": "5",
+        "recognized": "S",
+        "count": 4
+      },
+      {
+        "expected": "s",
+        "recognized": "S",
+        "count": 4
+      },
+      {
+        "expected": "Y",
+        "recognized": "y",
+        "count": 4
+      },
+      {
+        "expected": "c",
+        "recognized": "C",
+        "count": 4
+      },
+      {
+        "expected": "v",
+        "recognized": "V",
+        "count": 4
+      },
+      {
+        "expected": "l",
+        "recognized": "1",
+        "count": 4
+      },
+      {
+        "expected": "x",
+        "recognized": "",
+        "count": 4
+      },
+      {
+        "expected": "E",
+        "recognized": "",
+        "count": 3
+      },
+      {
+        "expected": "t",
+        "recognized": "",
+        "count": 3
+      },
+      {
+        "expected": "p",
+        "recognized": "P",
+        "count": 3
+      },
+      {
+        "expected": "F",
+        "recognized": "",
+        "count": 3
+      },
+      {
+        "expected": "0",
+        "recognized": "O",
+        "count": 2
+      },
+      {
+        "expected": "u",
+        "recognized": "U",
+        "count": 2
+      },
+      {
+        "expected": "M",
+        "recognized": "m",
+        "count": 2
+      },
+      {
+        "expected": "i",
+        "recognized": "",
+        "count": 2
+      },
+      {
+        "expected": "Q",
+        "recognized": "",
+        "count": 2
+      },
+      {
+        "expected": "w",
+        "recognized": "W",
+        "count": 2
+      },
+      {
+        "expected": "o",
+        "recognized": "O",
+        "count": 2
+      },
+      {
+        "expected": "i",
+        "recognized": "1",
+        "count": 2
+      },
+      {
+        "expected": "I",
+        "recognized": "",
+        "count": 2
+      },
+      {
+        "expected": "T",
+        "recognized": "",
+        "count": 2
+      },
+      {
+        "expected": "d",
+        "recognized": "",
+        "count": 2
+      },
+      {
+        "expected": "k",
+        "recognized": "",
+        "count": 2
+      },
+      {
+        "expected": "O",
+        "recognized": "0",
+        "count": 2
+      },
+      {
+        "expected": "Z",
+        "recognized": "z",
+        "count": 2
+      },
+      {
+        "expected": "Q",
+        "recognized": "G",
+        "count": 2
+      },
+      {
+        "expected": "X",
+        "recognized": "",
+        "count": 2
+      },
+      {
+        "expected": "j",
+        "recognized": "J",
+        "count": 2
+      },
+      {
+        "expected": "e",
+        "recognized": "l",
+        "count": 1
+      },
+      {
+        "expected": "g",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "8",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "z",
+        "recognized": "2",
+        "count": 1
+      },
+      {
+        "expected": "a",
+        "recognized": "G",
+        "count": 1
+      },
+      {
+        "expected": "u",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "q",
+        "recognized": "G",
+        "count": 1
+      },
+      {
+        "expected": "P",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "A",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "f",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "4",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "H",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "Z",
+        "recognized": "2",
+        "count": 1
+      },
+      {
+        "expected": "I",
+        "recognized": "1",
+        "count": 1
+      },
+      {
+        "expected": "J",
+        "recognized": "",
+        "count": 1
+      },
+      {
+        "expected": "E",
+        "recognized": "t",
+        "count": 1
+      },
+      {
+        "expected": "q",
+        "recognized": "9",
+        "count": 1
+      },
+      {
+        "expected": "1",
+        "recognized": "I",
+        "count": 1
+      },
+      {
+        "expected": "K",
+        "recognized": "k",
+        "count": 1
+      },
+      {
+        "expected": "k",
+        "recognized": "h",
+        "count": 1
+      },
+      {
+        "expected": "4",
+        "recognized": "y",
+        "count": 1
+      },
+      {
+        "expected": "X",
+        "recognized": "x",
+        "count": 1
+      },
+      {
+        "expected": "q",
+        "recognized": "y",
+        "count": 1
+      }
+    ]
+  },
+  "text_evaluation": {
+    "case_sensitive": {
+      "samples": 60,
+      "reference_characters_including_spaces": 1686,
+      "reference_whitespace_tokens": 258,
+      "character_edits": 19,
+      "word_edits": 15,
+      "character_error_rate": 0.011269276393831554,
+      "word_error_rate": 0.05813953488372093,
+      "exact_matches": 46,
+      "exact_match_rate": 0.7666666666666667,
+      "unreadable": 0
+    },
+    "case_insensitive": {
+      "samples": 60,
+      "reference_characters_including_spaces": 1686,
+      "reference_whitespace_tokens": 258,
+      "character_edits": 11,
+      "word_edits": 8,
+      "character_error_rate": 0.006524317912218268,
+      "word_error_rate": 0.031007751937984496,
+      "exact_matches": 52,
+      "exact_match_rate": 0.8666666666666667,
+      "unreadable": 0
+    }
+  },
+  "limitations": [
+    "Single review response set; reviewer independence not verified.",
+    "Isolated normalized characters lack relative case and baseline context.",
+    "Contact-sheet cropping was not independently audited for every sample.",
+    "Repeated prompts and predictable alphabet sequences may aid transcription.",
+    "Whitespace-token error rate includes alphabet and digit sequences as tokens."
+  ]
+}
