@@ -1,0 +1,77 @@
+{
+  "experiment": "character_vae_latent_sampling",
+  "checkpoint_epoch": 95,
+  "checkpoint_sha256": "bad587aecbcb6fd0c815850eaae90946e1a8733e0ddad1eb0269fdeff4d90822",
+  "training_samples_encoded": 312351,
+  "latent_statistics_source": "training_only",
+  "covariance_regularization": 1e-05,
+  "evaluation_seeds": [
+    42,
+    123,
+    456,
+    789
+  ],
+  "stroke_end_threshold": 0.5,
+  "experiment_summaries": [
+    {
+      "experiment": "A",
+      "distribution": "standard_normal",
+      "variation_scale": 1.0,
+      "generated_characters": 248,
+      "mean_stroke_count": 1.3709677419354838,
+      "minimum_stroke_count": 1,
+      "maximum_stroke_count": 6,
+      "mean_coordinate_variation": 0.21148995730665424
+    },
+    {
+      "experiment": "B1",
+      "distribution": "standard_normal",
+      "variation_scale": 0.75,
+      "generated_characters": 248,
+      "mean_stroke_count": 1.3588709677419355,
+      "minimum_stroke_count": 1,
+      "maximum_stroke_count": 6,
+      "mean_coordinate_variation": 0.16202259550411854
+    },
+    {
+      "experiment": "B2",
+      "distribution": "standard_normal",
+      "variation_scale": 0.5,
+      "generated_characters": 248,
+      "mean_stroke_count": 1.3185483870967742,
+      "minimum_stroke_count": 1,
+      "maximum_stroke_count": 7,
+      "mean_coordinate_variation": 0.10956649929885903
+    },
+    {
+      "experiment": "B3",
+      "distribution": "standard_normal",
+      "variation_scale": 0.25,
+      "generated_characters": 248,
+      "mean_stroke_count": 1.2419354838709677,
+      "minimum_stroke_count": 1,
+      "maximum_stroke_count": 6,
+      "mean_coordinate_variation": 0.05543969175027263
+    },
+    {
+      "experiment": "C1",
+      "distribution": "character_specific",
+      "variation_scale": 1.0,
+      "generated_characters": 248,
+      "mean_stroke_count": 1.3991935483870968,
+      "minimum_stroke_count": 1,
+      "maximum_stroke_count": 6,
+      "mean_coordinate_variation": 0.22301926962550608
+    },
+    {
+      "experiment": "C2",
+      "distribution": "character_specific",
+      "variation_scale": 0.5,
+      "generated_characters": 248,
+      "mean_stroke_count": 1.3387096774193548,
+      "minimum_stroke_count": 1,
+      "maximum_stroke_count": 11,
+      "mean_coordinate_variation": 0.11950655786260482
+    }
+  ]
+}

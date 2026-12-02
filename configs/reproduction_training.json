@@ -1,0 +1,24 @@
+{
+    "random_seed": 42,
+    "device": "mps",
+    "number_of_epochs": 50,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "maximum_gradient_norm": 5.0,
+    "kl_weight": 0.001,
+    "kl_warmup_epochs": 10,
+    "stroke_loss_weight": 0.25,
+    "stroke_positive_weight": 5.0,
+    "stroke_end_threshold": 0.5,
+    "evaluation_interval": 5,
+    "evaluation_seeds": [
+        42,
+        123,
+        456,
+        789
+    ],
+    "checkpoint_directory": "outputs/reproduction/checkpoints",
+    "report_directory": "outputs/reproduction/reports",
+    "generation_directory": "outputs/reproduction/generation"
+}

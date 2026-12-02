@@ -1,143 +1,91 @@
-# Dataset Documentation
+# Dataset
 
-## 1. Dataset Overview
+## Source
 
-The BRown University Stylus Handwriting (BRUSH) dataset provides human-written handwriting trajectories with corresponding text and character-level alignment annotations.
+AI Handwriting Studio uses the BRown University Stylus Handwriting (BRUSH) dataset, introduced in _Generating Handwriting via Decoupled Style Descriptors_ (ECCV 2020).
 
-The dataset supports conditional handwriting generation by associating textual content with sequential pen movements.
+- [Project website](https://dsd.cs.brown.edu/)
+- [Official repository and dataset](https://github.com/brownvc/decoupled-style-descriptors)
+- Archive: `refined_BRUSH.zip`
 
-## 2. Dataset Source
+The dataset contains human-written pen trajectories, corresponding text, stroke-ending indicators, and character-level alignment annotations.
 
-- Dataset: BRown University Stylus Handwriting (BRUSH)
-- Publication: Generating Handwriting via Decoupled Style Descriptors
-- Project website: [https://dsd.cs.brown.edu/](https://dsd.cs.brown.edu/)
-- Official repository: [https://github.com/brownvc/decoupled-style-descriptors](https://github.com/brownvc/decoupled-style-descriptors)
-- Dataset archive: `refined_BRUSH.zip`
+## Download and Preparation
 
-## 3. Dataset Acquisition
+Download `refined_BRUSH.zip` using the dataset link in the official repository and place it in:
 
-1. Download `refined_BRUSH.zip` using the dataset download link provided in the official repository.
-2. Place the downloaded archive at: `data/raw/refined_BRUSH.zip`
+`data/raw/refined_BRUSH.zip`
 
-The archive is accessed directly during dataset preparation. Full archive extraction is not required.
+The preparation scripts read records directly from the archive. Manual extraction is not required.
 
-## 4. Dataset Structure
+Verify the archive from the project root:
 
-The archive contains handwriting samples organized by writer and sample identifiers.
+```
+shasum -a 256 -c reports/dataset_feasibility/dataset_sha256.txt
+```
 
-Each original handwriting record contains:
+With the project environment installed and activated, execute:
 
-| Component | Description                                                                 |
-| --------- | --------------------------------------------------------------------------- |
-| Text      | Target character sequence                                                   |
-| Drawing   | Numerical array containing spatial coordinates and stroke-ending indicators |
-| Alignment | Numerical matrix associating pen points with target characters              |
+```
+python scripts/audit_dataset.py
+python scripts/partition_dataset.py
+python scripts/prepare_character_trajectories.py
+```
 
-The drawing array has dimensions `(number_of_points, 3)`.
+These scripts validate handwriting records, create writer-disjoint partitions, and extract fixed-length character trajectories for model training.
 
-The alignment array has dimensions `(number_of_points, number_of_characters)`.
+Dataset records use Python pickle serialization. The dataset decoder parses the expected numerical representation without executing arbitrary pickle reconstruction instructions.
 
-Each original sample has corresponding Resample20 and Resample25 representations. These representations are derived from the same underlying handwriting sample and are not treated as independent observations.
+## Dataset Partitions
 
-Additional intermediate records are excluded from the initial implementation.
+The validated dataset contains 27,635 handwriting records from 170 writers.
 
-## 5. Feasibility Validation Results
+|Partition|Records|Writers|Character samples|
+|---|---|---|---|
+|Training|22,162|136|312,351|
+|Validation|2,747|17|38,431|
+|Testing|2,726|17|Not used|
+|Total|27,635|170|350,782|
 
-### Numerical Validation
+Partitions are writer-disjoint. The reserved testing partition was not used for CVAE training or checkpoint selection.
 
-| Metric                                           | Result |
-| ------------------------------------------------ | ------ |
-| Original handwriting samples                     | 27,649 |
-| Successfully decoded samples                     | 27,649 |
-| Valid samples                                    | 27,639 |
-| Excluded samples                                 | 10     |
-| Validation success rate                          | 99.96% |
-| Distinct writers                                 | 170    |
-| Distinct characters                              | 86     |
-| Distinct text prompts                            | 2,797  |
-| Distinct valid trajectories                      | 27,639 |
-| Exact duplicate trajectories among valid samples | 0      |
+## Character Representation
 
-The ten excluded samples contain non-space characters without corresponding aligned pen points.
+Character trajectories are extracted using the dataset's alignment annotations. Stroke-wise arc-length resampling produces 48 points per character, with centered and uniformly scaled coordinates.
 
-### Character Coverage
+Each trajectory has shape `(48, 3)`:
 
-|Character category|Distinct characters|
+|Feature|Description|
 |---|---|
-|Lowercase English letters|26|
-|Uppercase English letters|26|
-|Numerical digits|10|
-|Punctuation and whitespace|24|
-|Total|86|
+|x|Normalized horizontal coordinate|
+|y|Normalized vertical coordinate|
+|stroke_end|Binary stroke-ending indicator|
 
-All uppercase and lowercase English letters are represented across all 170 writers.
+The model supports 62 character classes: uppercase letters, lowercase letters, and digits. Spaces are handled during text composition.
 
-### Original Sequence Length Distribution
+Processed datasets are stored in:
 
-|Statistic|Pen points|
-|---|---|
-|Minimum|41|
-|Median|265|
-|Mean|276.75|
-|90th percentile|373|
-|95th percentile|426|
-|99th percentile|579|
-|Maximum|1,403|
+- `data/processed/character_local/training.npz`
+- `data/processed/character_local/validation.npz`
 
-### Visual Validation
+Each archive contains character trajectories, character labels, and writer identifiers.
 
-A reproducible sample of 30 original handwriting records from 30 distinct writers was reviewed for readability, text consistency, stroke continuity, geometry, and character alignment.
+## Validation Reports
 
-|Classification|Count|
-|---|---|
-|Acceptable|27|
-|Borderline|3|
-|Unsuitable|0|
+Dataset preparation statistics and fingerprints are retained in:
 
-The observed visual acceptance rate was 90%. The assessment was qualitative, used known target text, and does not establish corpus-wide transcription accuracy.
+- `reports/dataset_validation/`
+- `reports/dataset_partitioning/`
+- `reports/character_local_data/`
 
-## 6. Training Representation
+Additional dataset analysis and preprocessing examples are provided in `generative_model.ipynb`.
 
-Resample20 is the provisional primary training representation based on preliminary visual assessment. Final selection is subject to numerical validation and training performance. Original trajectories remain the reference representation. Resample25 is retained as a potential controlled experimental alternative.
+## Usage Restrictions
 
-## 7. Dataset Partitioning
+BRUSH is provided for noncommercial research under the [dataset authors' terms of use](https://github.com/brownvc/decoupled-style-descriptors#terms-of-use).
 
-Dataset partitions must satisfy the following requirements:
+Raw datasets, processed datasets, and trained model weights are excluded from version control. Redistribution and commercial use are subject to applicable permissions.
 
-- Training, validation, and test writers are mutually exclusive.
-- Original and derived representations of the same handwriting record remain within the same partition.
-- Dataset partition assignments are reproducible.
-- Data-dependent normalization parameters are calculated using training data only.
-- Character coverage is evaluated independently for each partition.
-- Additional evaluation prompts are reserved to assess unseen text generation.
+## Reference
 
-## 8. Serialization and Security
-
-The dataset contains Python pickle serialized records. Dataset preparation uses non-executing parsing of the expected numerical representation rather than unrestricted pickle deserialization. Unexpected serialization layouts and invalid numerical records are identified and excluded or investigated.
-
-## 9. Usage Restrictions
-
-The dataset is provided for noncommercial research under the usage terms published by the dataset authors. Applicable terms are available at: [https://github.com/brownvc/decoupled-style-descriptors#terms-of-use](https://github.com/brownvc/decoupled-style-descriptors#terms-of-use)
-
-The project is intended for noncommercial academic research.
-
-Raw data, processed data, and trained model checkpoints are excluded from public version control. Redistribution and public deployment remain subject to applicable permissions.
-
-## 10. Dataset Limitations
-
-- The dataset is limited to the English characters represented in the collected samples.
-- Character frequencies are uneven.
-- Many writers provide handwriting for identical text prompts.
-- Writing quality and character formation vary across writers.
-- Character alignment annotations may contain ambiguities.
-- Exact duplicate screening does not establish the absence of near-duplicate trajectories.
-- Dataset representation may not generalize to all handwriting styles.
-- Public distribution rights for trained model weights require clarification.
-
-## 11. References
-
-Generating Handwriting via Decoupled Style Descriptors. European Conference on Computer Vision (ECCV), 2020.
-
-Project website: [https://dsd.cs.brown.edu/](https://dsd.cs.brown.edu/)
-
-Official implementation and dataset repository: [https://github.com/brownvc/decoupled-style-descriptors](https://github.com/brownvc/decoupled-style-descriptors)
+Kotani, A., Tellex, S., & Tompkin, J. (2020). Generating handwriting via decoupled style descriptors. European Conference on Computer Vision (ECCV).

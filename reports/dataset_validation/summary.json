@@ -1,0 +1,67 @@
+{
+  "training_representation": "resample20",
+  "counts": {
+    "original_records": 27649,
+    "valid_original_records": 27639,
+    "invalid_original_records": 10,
+    "resample20_candidates": 27639,
+    "valid_resample20_records": 27635,
+    "invalid_resample20_records": 4
+  },
+  "original_valid_percentage": 99.96383232666642,
+  "resample20_valid_percentage": 99.98552769637107,
+  "original_validation_issues": {
+    "unaligned_nonspace_character": 10
+  },
+  "resample20_validation_issues": {
+    "unaligned_nonspace_character": 4
+  },
+  "eligible_writers": 170,
+  "distinct_characters": 86,
+  "distinct_texts": 2795,
+  "distinct_trajectories": 27635,
+  "duplicate_trajectories": 0,
+  "original_sequence_length_statistics": {
+    "min": 41,
+    "p50": 265.0,
+    "p90": 373.0,
+    "p95": 426.0,
+    "p99": 579.0,
+    "max": 1403,
+    "mean": 276.7495567857014
+  },
+  "resample20_sequence_length_statistics": {
+    "min": 41,
+    "p50": 265.0,
+    "p90": 392.0,
+    "p95": 434.0,
+    "p99": 527.0,
+    "max": 801,
+    "mean": 276.11926904288043
+  },
+  "text_length_statistics": {
+    "min": 3,
+    "p50": 18.0,
+    "p90": 19.0,
+    "p95": 19.0,
+    "p99": 22.0,
+    "max": 24,
+    "mean": 17.411543332730233
+  },
+  "stroke_count_statistics": {
+    "min": 2,
+    "p50": 20.0,
+    "p90": 25.0,
+    "p95": 26.0,
+    "p99": 30.0,
+    "max": 45,
+    "mean": 19.307653338158133
+  },
+  "acceptance_checks": {
+    "original_record_count_matches": true,
+    "original_valid_count_matches": true,
+    "resample20_validity_threshold_met": true,
+    "all_writers_retained": true,
+    "no_exact_duplicate_trajectories": true
+  }
+}
