@@ -29,7 +29,7 @@ from handwriting_studio.handwriting_renderer import (
 from handwriting_studio.rendering_configuration import (
     RenderingConfiguration,
 )
-from handwriting_studio.handwriting_dataset import (
+from handwriting_studio.file_integrity import (
     calculate_file_fingerprint,
 )
 

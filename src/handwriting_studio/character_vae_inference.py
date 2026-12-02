@@ -16,7 +16,7 @@ from handwriting_studio.character_trajectory_vae import (
     CharacterTrajectoryVAE,
     CharacterVAEConfiguration,
 )
-from handwriting_studio.handwriting_dataset import (
+from handwriting_studio.file_integrity import (
     calculate_file_fingerprint,
 )
 

@@ -17,7 +17,7 @@ from handwriting_studio.character_trajectory_preprocessing import (
 from handwriting_studio.dataset_decoder import (
     decode_handwriting_record,
 )
-from handwriting_studio.handwriting_dataset import (
+from handwriting_studio.file_integrity import (
     calculate_file_fingerprint,
 )
 

@@ -28,7 +28,7 @@ from handwriting_studio.character_trajectory_vae import (
 from handwriting_studio.character_vae_loss import (
     calculate_character_vae_loss,
 )
-from handwriting_studio.handwriting_dataset import (
+from handwriting_studio.file_integrity import (
     calculate_file_fingerprint,
 )
 from handwriting_studio.checkpoint_management import (
