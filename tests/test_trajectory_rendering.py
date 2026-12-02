@@ -22,10 +22,7 @@ from handwriting_studio.rendering_configuration import (
     RenderingConfiguration,
 )
 
-
-SVG_NAMESPACE = {
-    "svg": "http://www.w3.org/2000/svg"
-}
+SVG_NAMESPACE = {"svg": "http://www.w3.org/2000/svg"}
 
 
 @pytest.fixture
@@ -33,16 +30,16 @@ def handwriting() -> ReconstructedHandwriting:
     """Provide a two-stroke trajectory representing the letter A."""
     return ReconstructedHandwriting(
         text="A",
-        coordinates=np.array([
-            [0.0, 0.0],
-            [50.0, -100.0],
-            [100.0, 0.0],
-            [25.0, -45.0],
-            [75.0, -45.0],
-        ]),
-        stroke_endings=np.array([
-            False, False, True, False, True
-        ]),
+        coordinates=np.array(
+            [
+                [0.0, 0.0],
+                [50.0, -100.0],
+                [100.0, 0.0],
+                [25.0, -45.0],
+                [75.0, -45.0],
+            ]
+        ),
+        stroke_endings=np.array([False, False, True, False, True]),
         completed=True,
     )
 
@@ -75,9 +72,7 @@ def test_incomplete_stroke_preserved(
 ) -> None:
     incomplete = replace(
         handwriting,
-        stroke_endings=np.array([
-            False, False, True, False, False
-        ]),
+        stroke_endings=np.array([False, False, True, False, False]),
         completed=False,
     )
 
@@ -138,25 +133,16 @@ def test_canvas_bounds(
 
     tolerance = 1e-6
 
-    assert coordinates[:, 0].min() >= (
-        configuration.margin - tolerance
-    )
+    assert coordinates[:, 0].min() >= (configuration.margin - tolerance)
 
     assert coordinates[:, 0].max() <= (
-        configuration.canvas_width
-        - configuration.margin
-        + tolerance
+        configuration.canvas_width - configuration.margin + tolerance
     )
 
-    assert coordinates[:, 1].min() >= (
-        configuration.margin - tolerance
-    )
+    assert coordinates[:, 1].min() >= (configuration.margin - tolerance)
 
     assert coordinates[:, 1].max() <= (
-        configuration.canvas_height
-        - configuration.margin
-        - 24
-        + tolerance
+        configuration.canvas_height - configuration.margin - 24 + tolerance
     )
 
 
@@ -168,10 +154,7 @@ def test_svg_stroke_paths(
     paths = root.findall(".//svg:path", SVG_NAMESPACE)
 
     assert len(paths) == 2
-    assert all(
-        path.attrib["d"].startswith("M ")
-        for path in paths
-    )
+    assert all(path.attrib["d"].startswith("M ") for path in paths)
 
 
 def test_svg_custom_rendering_settings(
@@ -183,9 +166,7 @@ def test_svg_custom_rendering_settings(
         stroke_width=5.0,
     )
 
-    root = ElementTree.fromstring(
-        render_svg(handwriting, configuration)
-    )
+    root = ElementTree.fromstring(render_svg(handwriting, configuration))
 
     group = root.find("svg:g", SVG_NAMESPACE)
     background = root.find("svg:rect", SVG_NAMESPACE)
@@ -233,10 +214,12 @@ def test_single_point_stroke(
 ) -> None:
     isolated = replace(
         handwriting,
-        coordinates=np.array([
-            [0.0, 0.0],
-            [50.0, 50.0],
-        ]),
+        coordinates=np.array(
+            [
+                [0.0, 0.0],
+                [50.0, 50.0],
+            ]
+        ),
         stroke_endings=np.array([True, True]),
     )
 
@@ -267,9 +250,7 @@ def test_handwriting_export(
     tmp_path: Path,
     extension: str,
 ) -> None:
-    destination = (
-        tmp_path / "exports" / f"handwriting{extension}"
-    )
+    destination = tmp_path / "exports" / f"handwriting{extension}"
 
     export_handwriting(handwriting, destination)
 

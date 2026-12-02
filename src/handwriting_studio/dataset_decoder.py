@@ -1,4 +1,3 @@
-
 """Decode BRUSH handwriting records without executing pickle instructions.
 
 The decoder supports the observed protocol 4 serialization format used
@@ -9,20 +8,15 @@ Numerical and semantic validation of decoded handwriting records is
 performed by a separate component.
 """
 
-from dataclasses import dataclass
 import pickletools
+from dataclasses import dataclass
 
 import numpy as np
 from numpy.typing import NDArray
 
-
 FLOAT_DATA_TYPE = np.dtype("<f8")
 
-INTEGER_OPCODES = frozenset({
-    "BININT1",
-    "BININT2",
-    "BININT"
-})
+INTEGER_OPCODES = frozenset({"BININT1", "BININT2", "BININT"})
 
 EXPECTED_SERIALIZATION_STRINGS = (
     "numpy.core.multiarray",
@@ -32,35 +26,37 @@ EXPECTED_SERIALIZATION_STRINGS = (
     "dtype",
     "f8",
     "<",
-    "f8"
+    "f8",
 )
 
-ALLOWED_OPCODES = frozenset({
-    "PROTO",
-    "FRAME",
-    "EMPTY_LIST",
-    "MEMOIZE",
-    "MARK",
-    "SHORT_BINUNICODE",
-    "STACK_GLOBAL",
-    "BININT1",
-    "BININT2",
-    "BININT",
-    "TUPLE1",
-    "TUPLE2",
-    "TUPLE3",
-    "TUPLE",
-    "SHORT_BINBYTES",
-    "BINBYTES",
-    "REDUCE",
-    "BINGET",
-    "NEWFALSE",
-    "NEWTRUE",
-    "NONE",
-    "BUILD",
-    "APPENDS",
-    "STOP"
-})
+ALLOWED_OPCODES = frozenset(
+    {
+        "PROTO",
+        "FRAME",
+        "EMPTY_LIST",
+        "MEMOIZE",
+        "MARK",
+        "SHORT_BINUNICODE",
+        "STACK_GLOBAL",
+        "BININT1",
+        "BININT2",
+        "BININT",
+        "TUPLE1",
+        "TUPLE2",
+        "TUPLE3",
+        "TUPLE",
+        "SHORT_BINBYTES",
+        "BINBYTES",
+        "REDUCE",
+        "BINGET",
+        "NEWFALSE",
+        "NEWTRUE",
+        "NONE",
+        "BUILD",
+        "APPENDS",
+        "STOP",
+    }
+)
 
 
 class DatasetDecodingError(ValueError):
@@ -112,9 +108,7 @@ def parse_serialization(
     try:
         for opcode, argument, position in pickletools.genops(payload):
             if opcode.name not in ALLOWED_OPCODES:
-                raise DatasetDecodingError(
-                    f"Unsupported opcode: {opcode.name}"
-                )
+                raise DatasetDecodingError(f"Unsupported opcode: {opcode.name}")
 
             if opcode.name not in {"FRAME", "MEMOIZE"}:
                 instructions.append((opcode.name, argument))
@@ -126,34 +120,19 @@ def parse_serialization(
         raise
 
     except (ValueError, TypeError, OverflowError) as error:
-        raise DatasetDecodingError(
-            "Malformed serialized handwriting record"
-        ) from error
+        raise DatasetDecodingError("Malformed serialized handwriting record") from error
 
     if not instructions or instructions[0] != ("PROTO", 4):
-        raise DatasetDecodingError(
-            "Only pickle protocol 4 is supported"
-        )
+        raise DatasetDecodingError("Only pickle protocol 4 is supported")
 
     if stop_position != len(payload) - 1:
-        raise DatasetDecodingError(
-            "Missing termination or unexpected trailing bytes"
-        )
+        raise DatasetDecodingError("Missing termination or unexpected trailing bytes")
 
-    if len(instructions) < 3 or instructions[1] != (
-        "EMPTY_LIST", None
-    ):
-        raise DatasetDecodingError(
-            "Unexpected record container"
-        )
+    if len(instructions) < 3 or instructions[1] != ("EMPTY_LIST", None):
+        raise DatasetDecodingError("Unexpected record container")
 
-    if instructions[-2:] != [
-        ("APPENDS", None),
-        ("STOP", None)
-    ]:
-        raise DatasetDecodingError(
-            "Unexpected record termination"
-        )
+    if instructions[-2:] != [("APPENDS", None), ("STOP", None)]:
+        raise DatasetDecodingError("Unexpected record termination")
 
     return instructions
 
@@ -182,9 +161,7 @@ def extract_array_shapes(
             continue
 
         if index < 4:
-            raise DatasetDecodingError(
-                "Incomplete array shape metadata"
-            )
+            raise DatasetDecodingError("Incomplete array shape metadata")
 
         state_marker = instructions[index - 4]
         state_version = instructions[index - 3]
@@ -198,17 +175,13 @@ def extract_array_shapes(
             or row_instruction[0] not in INTEGER_OPCODES
             or column_instruction[0] not in INTEGER_OPCODES
         ):
-            raise DatasetDecodingError(
-                "Unexpected array shape metadata"
-            )
+            raise DatasetDecodingError("Unexpected array shape metadata")
 
         number_of_rows = int(row_instruction[1])
         number_of_columns = int(column_instruction[1])
 
         if number_of_rows <= 0 or number_of_columns <= 0:
-            raise DatasetDecodingError(
-                "Array dimensions must be positive"
-            )
+            raise DatasetDecodingError("Array dimensions must be positive")
 
         shapes.append((number_of_rows, number_of_columns))
 
@@ -216,8 +189,7 @@ def extract_array_shapes(
 
 
 def construct_array(
-    numerical_buffer: bytes,
-    shape: tuple[int, int]
+    numerical_buffer: bytes, shape: tuple[int, int]
 ) -> NDArray[np.float64]:
     """Construct a float64 array from a validated numerical buffer.
 
@@ -234,11 +206,7 @@ def construct_array(
     """
     number_of_rows, number_of_columns = shape
 
-    expected_buffer_size = (
-        number_of_rows
-        * number_of_columns
-        * FLOAT_DATA_TYPE.itemsize
-    )
+    expected_buffer_size = number_of_rows * number_of_columns * FLOAT_DATA_TYPE.itemsize
 
     if len(numerical_buffer) != expected_buffer_size:
         raise DatasetDecodingError(
@@ -271,20 +239,14 @@ def decode_handwriting_record(
     instructions = parse_serialization(payload)
 
     strings = [
-        argument
-        for opcode, argument in instructions
-        if opcode == "SHORT_BINUNICODE"
+        argument for opcode, argument in instructions if opcode == "SHORT_BINUNICODE"
     ]
 
     if len(strings) != 9:
-        raise DatasetDecodingError(
-            "Unexpected serialization string count"
-        )
+        raise DatasetDecodingError("Unexpected serialization string count")
 
     if tuple(strings[1:]) != EXPECTED_SERIALIZATION_STRINGS:
-        raise DatasetDecodingError(
-            "Unsupported serialization metadata"
-        )
+        raise DatasetDecodingError("Unsupported serialization metadata")
 
     text = strings[0]
 
@@ -295,23 +257,17 @@ def decode_handwriting_record(
         ("MARK", None),
         ("SHORT_BINUNICODE", text),
     ]:
-        raise DatasetDecodingError(
-            "Unexpected text field location"
-        )
+        raise DatasetDecodingError("Unexpected text field location")
 
     array_shapes = extract_array_shapes(instructions)
 
     if len(array_shapes) != 2:
-        raise DatasetDecodingError(
-            "Expected exactly two declared array shapes"
-        )
+        raise DatasetDecodingError("Expected exactly two declared array shapes")
 
     drawing_shape, alignment_shape = array_shapes
 
     if drawing_shape[1] != 3:
-        raise DatasetDecodingError(
-            "Drawing must contain exactly three columns"
-        )
+        raise DatasetDecodingError("Drawing must contain exactly three columns")
 
     number_of_points = drawing_shape[0]
     number_of_characters = len(text)
@@ -320,9 +276,7 @@ def decode_handwriting_record(
         number_of_points,
         number_of_characters,
     ):
-        raise DatasetDecodingError(
-            "Alignment dimensions do not match drawing and text"
-        )
+        raise DatasetDecodingError("Alignment dimensions do not match drawing and text")
 
     numerical_buffers = []
 
@@ -332,33 +286,19 @@ def decode_handwriting_record(
 
         # The array memory-order flag precedes the numerical buffer.
         # NEWFALSE indicates C order in the observed NumPy array state.
-        if index < 2 or instructions[index - 2:index] != [
+        if index < 2 or instructions[index - 2 : index] != [
             ("BUILD", None),
-            ("NEWFALSE", None)
+            ("NEWFALSE", None),
         ]:
-            raise DatasetDecodingError(
-                "Unsupported array memory order or layout"
-            )
+            raise DatasetDecodingError("Unsupported array memory order or layout")
 
         numerical_buffers.append(argument)
 
     if len(numerical_buffers) != 2:
-        raise DatasetDecodingError(
-            "Expected exactly two numerical buffers"
-        )
+        raise DatasetDecodingError("Expected exactly two numerical buffers")
 
-    drawing = construct_array(
-        numerical_buffers[0],
-        drawing_shape
-    )
+    drawing = construct_array(numerical_buffers[0], drawing_shape)
 
-    alignment = construct_array(
-        numerical_buffers[1],
-        alignment_shape
-    )
+    alignment = construct_array(numerical_buffers[1], alignment_shape)
 
-    return HandwritingRecord(
-        text=text,
-        drawing=drawing,
-        alignment=alignment
-    )
+    return HandwritingRecord(text=text, drawing=drawing, alignment=alignment)

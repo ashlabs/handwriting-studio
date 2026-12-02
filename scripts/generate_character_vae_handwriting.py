@@ -1,4 +1,3 @@
-
 """Generate handwritten text using the trained character trajectory CVAE."""
 
 import argparse
@@ -28,9 +27,7 @@ from handwriting_studio.rendering_configuration import (
 
 def main() -> None:
     """Generate and export handwritten text."""
-    parser = argparse.ArgumentParser(
-        description=__doc__
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
 
     parser.add_argument(
         "--text",
@@ -82,17 +79,13 @@ def main() -> None:
 
     arguments = parser.parse_args()
 
-    generation_configuration = (
-        CharacterGenerationConfiguration(
-            random_seed=arguments.seed,
-            variation_scale=arguments.variation,
-            sampling_method=arguments.sampling_method,
-        )
+    generation_configuration = CharacterGenerationConfiguration(
+        random_seed=arguments.seed,
+        variation_scale=arguments.variation,
+        sampling_method=arguments.sampling_method,
     )
 
-    composition_configuration = (
-        CompositionConfiguration()
-    )
+    composition_configuration = CompositionConfiguration()
 
     rendering_configuration = RenderingConfiguration(
         canvas_width=1600,
@@ -104,12 +97,8 @@ def main() -> None:
     CharacterVAEGenerator.validate_text(arguments.text)
 
     generator = CharacterVAEGenerator(
-        checkpoint_path=Path(
-            "checkpoints/character_vae/best.pt"
-        ),
-        statistics_path=Path(
-            "outputs/character_vae_sampling/latent_statistics.pt"
-        ),
+        checkpoint_path=Path("checkpoints/character_vae/best.pt"),
+        statistics_path=Path("outputs/character_vae_sampling/latent_statistics.pt"),
         device=arguments.device,
     )
 
@@ -126,9 +115,7 @@ def main() -> None:
         configuration=composition_configuration,
     )
 
-    generation_seconds = (
-        time.perf_counter() - start_time
-    )
+    generation_seconds = time.perf_counter() - start_time
 
     destination = arguments.output_directory
 
@@ -171,25 +158,18 @@ def main() -> None:
         "width": handwriting.width,
         "height": handwriting.height,
         "generation_seconds": generation_seconds,
-        "generation_configuration": asdict(
-            generation_configuration
-        ),
-        "composition_configuration": asdict(
-            composition_configuration
-        ),
-        "rendering_configuration": asdict(
-            rendering_configuration
-        ),
+        "generation_configuration": asdict(generation_configuration),
+        "composition_configuration": asdict(composition_configuration),
+        "rendering_configuration": asdict(rendering_configuration),
     }
 
-    (
-        destination / "summary.json"
-    ).write_text(
+    (destination / "summary.json").write_text(
         json.dumps(
             summary,
             indent=2,
             allow_nan=False,
-        ) + "\n",
+        )
+        + "\n",
         encoding="utf-8",
     )
 

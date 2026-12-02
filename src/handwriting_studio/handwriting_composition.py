@@ -1,4 +1,3 @@
-
 """Compose generated local character trajectories into handwriting."""
 
 import math
@@ -36,13 +35,8 @@ class CompositionConfiguration:
             self.minimum_width_ratio,
         )
 
-        if not all(
-            math.isfinite(value) and value > 0
-            for value in values
-        ):
-            raise ValueError(
-                "Composition dimensions must be finite and positive"
-            )
+        if not all(math.isfinite(value) and value > 0 for value in values):
+            raise ValueError("Composition dimensions must be finite and positive")
 
 
 def calculate_character_dimensions(
@@ -52,10 +46,7 @@ def calculate_character_dimensions(
     """Return target character height and descender depth."""
     capital_height = configuration.capital_height
 
-    lowercase_height = (
-        capital_height
-        * configuration.lowercase_height_ratio
-    )
+    lowercase_height = capital_height * configuration.lowercase_height_ratio
 
     if character.isupper() or character.isdigit():
         return capital_height, 0.0
@@ -132,50 +123,34 @@ def position_character(
     width, height = maximum - minimum
 
     if height <= 1e-6:
-        raise ValueError(
-            f"Degenerate character geometry: {generated.character!r}"
-        )
+        raise ValueError(f"Degenerate character geometry: {generated.character!r}")
 
-    target_height, descender_depth = (
-        calculate_character_dimensions(
-            generated.character,
-            configuration,
-        )
+    target_height, descender_depth = calculate_character_dimensions(
+        generated.character,
+        configuration,
     )
 
     # Uniform scaling preserves character proportions.
     maximum_width = calculate_maximum_character_width(
-        generated.character,
-        configuration
+        generated.character, configuration
     )
 
     height_scale = target_height / height
 
-    width_scale = (
-        maximum_width / width
-        if width > 1e-6
-        else height_scale
-    )
+    width_scale = maximum_width / width if width > 1e-6 else height_scale
 
     # Limit excessive character widths without distorting geometry.
     scale = min(height_scale, width_scale)
 
     coordinates *= scale
 
-    coordinates[:, 0] += (
-        horizontal_position
-        - coordinates[:, 0].min()
-    )
+    coordinates[:, 0] += horizontal_position - coordinates[:, 0].min()
 
-    coordinates[:, 1] += (
-        descender_depth
-        - coordinates[:, 1].max()
-    )
+    coordinates[:, 1] += descender_depth - coordinates[:, 1].max()
 
     positioned_width = max(
         width * scale,
-        configuration.minimum_width_ratio
-        * configuration.capital_height,
+        configuration.minimum_width_ratio * configuration.capital_height,
     )
 
     return coordinates, positioned_width
@@ -184,38 +159,25 @@ def position_character(
 def compose_handwriting(
     text: str,
     generated_characters: list[GeneratedCharacter],
-    configuration: CompositionConfiguration = (
-        CompositionConfiguration()
-    ),
+    configuration: CompositionConfiguration = (CompositionConfiguration()),
 ) -> ReconstructedHandwriting:
     """Compose generated characters into a single handwriting trajectory."""
     CharacterVAEGenerator.validate_text(text)
 
-    expected_characters = [
-        character
-        for character in text
-        if character != " "
-    ]
+    expected_characters = [character for character in text if character != " "]
 
     if expected_characters != [
-        generated.character
-        for generated in generated_characters
+        generated.character for generated in generated_characters
     ]:
-        raise ValueError(
-            "Generated character sequence does not match input text"
-        )
+        raise ValueError("Generated character sequence does not match input text")
 
     horizontal_position = 0.0
 
     character_spacing = (
-        configuration.capital_height
-        * configuration.character_spacing_ratio
+        configuration.capital_height * configuration.character_spacing_ratio
     )
 
-    word_spacing = (
-        configuration.capital_height
-        * configuration.word_spacing_ratio
-    )
+    word_spacing = configuration.capital_height * configuration.word_spacing_ratio
 
     all_coordinates = []
     all_stroke_endings = []

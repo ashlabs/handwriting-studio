@@ -1,4 +1,3 @@
-
 """Character-conditioned variational autoencoder for pen trajectories."""
 
 from dataclasses import dataclass
@@ -41,9 +40,7 @@ class CharacterTrajectoryVAE(nn.Module):
 
     def __init__(
         self,
-        configuration: CharacterVAEConfiguration = (
-            CharacterVAEConfiguration()
-        ),
+        configuration: CharacterVAEConfiguration = (CharacterVAEConfiguration()),
     ) -> None:
         """Initialize the conditional encoder and decoder."""
         super().__init__()
@@ -56,8 +53,7 @@ class CharacterTrajectoryVAE(nn.Module):
         )
 
         encoder_input_dimension = (
-            configuration.number_of_points * 3
-            + configuration.embedding_dimension
+            configuration.number_of_points * 3 + configuration.embedding_dimension
         )
 
         self.encoder = nn.Sequential(
@@ -86,8 +82,7 @@ class CharacterTrajectoryVAE(nn.Module):
         )
 
         decoder_input_dimension = (
-            configuration.latent_dimension
-            + configuration.embedding_dimension
+            configuration.latent_dimension + configuration.embedding_dimension
         )
 
         self.decoder = nn.Sequential(
@@ -129,9 +124,7 @@ class CharacterTrajectoryVAE(nn.Module):
         Returns:
             Latent mean and log variance, each of shape (B, Z).
         """
-        character_embeddings = self.character_embedding(
-            character_labels
-        )
+        character_embeddings = self.character_embedding(character_labels)
 
         encoder_inputs = torch.cat(
             (
@@ -145,9 +138,8 @@ class CharacterTrajectoryVAE(nn.Module):
 
         latent_mean = self.latent_mean_head(encoded)
 
-        latent_log_variance = (
-            self.latent_log_variance_head(encoded)
-            .clamp(min=-10.0, max=10.0)
+        latent_log_variance = self.latent_log_variance_head(encoded).clamp(
+            min=-10.0, max=10.0
         )
 
         return latent_mean, latent_log_variance
@@ -158,18 +150,11 @@ class CharacterTrajectoryVAE(nn.Module):
         latent_log_variance: torch.Tensor,
     ) -> torch.Tensor:
         """Sample latent vectors using differentiable reparameterization."""
-        standard_deviation = torch.exp(
-            0.5 * latent_log_variance
-        )
+        standard_deviation = torch.exp(0.5 * latent_log_variance)
 
-        noise = torch.randn_like(
-            standard_deviation
-        )
+        noise = torch.randn_like(standard_deviation)
 
-        return (
-            latent_mean
-            + standard_deviation * noise
-        )
+        return latent_mean + standard_deviation * noise
 
     def decode(
         self,
@@ -186,9 +171,7 @@ class CharacterTrajectoryVAE(nn.Module):
             Coordinates of shape (B, T, 2) and stroke logits
             of shape (B, T).
         """
-        character_embeddings = self.character_embedding(
-            character_labels
-        )
+        character_embeddings = self.character_embedding(character_labels)
 
         decoder_inputs = torch.cat(
             (
@@ -200,17 +183,13 @@ class CharacterTrajectoryVAE(nn.Module):
 
         decoded = self.decoder(decoder_inputs)
 
-        coordinates = torch.tanh(
-            self.coordinate_head(decoded)
-        ).reshape(
+        coordinates = torch.tanh(self.coordinate_head(decoded)).reshape(
             -1,
             self.configuration.number_of_points,
             2,
         )
 
-        stroke_end_logits = self.stroke_end_head(
-            decoded
-        )
+        stroke_end_logits = self.stroke_end_head(decoded)
 
         return CharacterVAEPrediction(
             coordinates=coordinates,

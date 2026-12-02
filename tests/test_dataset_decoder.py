@@ -1,4 +1,3 @@
-
 """Tests for non-executing BRUSH handwriting record decoding."""
 
 import pickletools
@@ -14,24 +13,19 @@ from handwriting_studio.dataset_decoder import (
     construct_array,
     decode_handwriting_record,
     extract_array_shapes,
-    parse_serialization
+    parse_serialization,
 )
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-DATASET_ARCHIVE = (
-    PROJECT_ROOT / "data" / "raw" / "refined_BRUSH.zip"
-)
+DATASET_ARCHIVE = PROJECT_ROOT / "data" / "raw" / "refined_BRUSH.zip"
 
 
 @pytest.fixture(scope="module")
 def dataset_archive():
     """Provide access to the locally validated BRUSH archive."""
     if not DATASET_ARCHIVE.is_file():
-        pytest.fail(
-            f"Required dataset archive not found: {DATASET_ARCHIVE}"
-        )
+        pytest.fail(f"Required dataset archive not found: {DATASET_ARCHIVE}")
 
     with zipfile.ZipFile(DATASET_ARCHIVE) as archive:
         yield archive
@@ -57,9 +51,7 @@ def test_decode_supported_representations(
     expected_number_of_points: int,
 ) -> None:
     """Verify decoding of original and resampled representations."""
-    record = decode_handwriting_record(
-        dataset_archive.read(sample_name)
-    )
+    record = decode_handwriting_record(dataset_archive.read(sample_name))
 
     assert isinstance(record, HandwritingRecord)
     assert record.text == "qualms politics ;[A"
@@ -159,9 +151,7 @@ def test_reject_trailing_bytes(
         DatasetDecodingError,
         match="trailing bytes",
     ):
-        decode_handwriting_record(
-            original_payload + b"unexpected"
-        )
+        decode_handwriting_record(original_payload + b"unexpected")
 
 
 def test_reject_unsupported_protocol(
@@ -192,15 +182,11 @@ def test_reject_invalid_drawing_dimensions(
     """Reject modified drawing dimensions."""
     modified_payload = bytearray(original_payload)
 
-    instructions = list(
-        pickletools.genops(original_payload)
-    )
+    instructions = list(pickletools.genops(original_payload))
 
     for index, (opcode, _, _) in enumerate(instructions):
         if opcode.name == "TUPLE2":
-            column_opcode, column_count, position = (
-                instructions[index - 1]
-            )
+            column_opcode, column_count, position = instructions[index - 1]
 
             assert column_opcode.name == "BININT1"
             assert column_count == 3
@@ -223,9 +209,7 @@ def test_reject_invalid_alignment_dimensions(
     """Reject alignment dimensions inconsistent with target text."""
     modified_payload = bytearray(original_payload)
 
-    instructions = list(
-        pickletools.genops(original_payload)
-    )
+    instructions = list(pickletools.genops(original_payload))
 
     shape_count = 0
 
@@ -236,9 +220,7 @@ def test_reject_invalid_alignment_dimensions(
         shape_count += 1
 
         if shape_count == 2:
-            column_opcode, column_count, position = (
-                instructions[index - 1]
-            )
+            column_opcode, column_count, position = instructions[index - 1]
 
             assert column_opcode.name == "BININT1"
             assert column_count == 19

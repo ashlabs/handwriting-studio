@@ -23,9 +23,7 @@ class ReconstructedHandwriting:
     @property
     def number_of_strokes(self) -> int:
         """Return the number of stroke segments."""
-        return int(self.stroke_endings.sum()) + int(
-            not self.stroke_endings[-1]
-        )
+        return int(self.stroke_endings.sum()) + int(not self.stroke_endings[-1])
 
     @property
     def width(self) -> float:
@@ -42,10 +40,6 @@ def split_handwriting_strokes(
     handwriting: ReconstructedHandwriting,
 ) -> tuple[NDArray[np.float64], ...]:
     """Split coordinates into strokes without connecting pen-up movements."""
-    boundaries = np.flatnonzero(
-        handwriting.stroke_endings[:-1]
-    ) + 1
+    boundaries = np.flatnonzero(handwriting.stroke_endings[:-1]) + 1
 
-    return tuple(
-        np.split(handwriting.coordinates, boundaries, axis=0)
-    )
+    return tuple(np.split(handwriting.coordinates, boundaries, axis=0))

@@ -48,6 +48,4 @@ def test_missing_file(
     tmp_path: Path,
 ) -> None:
     with pytest.raises(FileNotFoundError):
-        calculate_file_fingerprint(
-            tmp_path / "missing.bin"
-        )
+        calculate_file_fingerprint(tmp_path / "missing.bin")

@@ -1,30 +1,29 @@
-
 """Test character-local VAE generation and handwriting composition."""
 
 import numpy as np
 import pytest
 import torch
 
+from handwriting_studio.character_trajectory_preprocessing import (
+    prepare_character_trajectory,
+)
 from handwriting_studio.character_trajectory_vae import (
     CharacterTrajectoryVAE,
-)
-from handwriting_studio.character_vae_loss import (
-    calculate_character_vae_loss,
 )
 from handwriting_studio.character_vae_inference import (
     CharacterGenerationConfiguration,
     CharacterVAEGenerator,
     GeneratedCharacter,
 )
-from handwriting_studio.character_trajectory_preprocessing import (
-    prepare_character_trajectory,
+from handwriting_studio.character_vae_loss import (
+    calculate_character_vae_loss,
 )
 from handwriting_studio.handwriting_composition import (
     CompositionConfiguration,
     calculate_character_dimensions,
     calculate_maximum_character_width,
-    position_character,
     compose_handwriting,
+    position_character,
 )
 
 
@@ -53,11 +52,7 @@ def create_character(
 
 def test_character_preprocessing_shape() -> None:
     """Verify the fixed-length trajectory representation."""
-    strokes = [
-        np.array(
-            [[0.0, 0.0], [1.0, 2.0], [2.0, 0.0]]
-        )
-    ]
+    strokes = [np.array([[0.0, 0.0], [1.0, 2.0], [2.0, 0.0]])]
 
     trajectory = prepare_character_trajectory(strokes)
 
@@ -97,9 +92,7 @@ def test_single_point_stroke_preserved() -> None:
 def test_degenerate_character_rejected() -> None:
     """Reject characters without spatial extent."""
     with pytest.raises(ValueError):
-        prepare_character_trajectory(
-            [np.array([[1.0, 1.0], [1.0, 1.0]])]
-        )
+        prepare_character_trajectory([np.array([[1.0, 1.0], [1.0, 1.0]])])
 
 
 def test_vae_forward_dimensions() -> None:
@@ -138,9 +131,7 @@ def test_vae_loss_and_gradients() -> None:
     model = CharacterTrajectoryVAE()
 
     trajectories = torch.rand(8, 48, 3)
-    trajectories[:, :, :2] = (
-        trajectories[:, :, :2] * 2 - 1
-    )
+    trajectories[:, :, :2] = trajectories[:, :, :2] * 2 - 1
 
     trajectories[:, :, 2] = 0
     trajectories[:, -1, 2] = 1
@@ -159,8 +150,7 @@ def test_vae_loss_and_gradients() -> None:
     result.total_loss.backward()
 
     assert all(
-        parameter.grad is not None
-        and torch.isfinite(parameter.grad).all()
+        parameter.grad is not None and torch.isfinite(parameter.grad).all()
         for parameter in model.parameters()
     )
 
@@ -251,9 +241,7 @@ def test_position_character_preserves_aspect_ratio() -> None:
         axis=0,
     )
 
-    assert (
-        positioned_extent[0] / positioned_extent[1]
-    ) == pytest.approx(
+    assert (positioned_extent[0] / positioned_extent[1]) == pytest.approx(
         original_extent[0] / original_extent[1]
     )
 
@@ -279,9 +267,7 @@ def test_excessive_character_width_limited() -> None:
         configuration,
     )
 
-    assert np.ptp(
-        positioned[:, 0]
-    ) <= maximum_width + 1e-6
+    assert np.ptp(positioned[:, 0]) <= maximum_width + 1e-6
 
 
 def test_baseline_alignment() -> None:
@@ -324,9 +310,7 @@ def test_word_spacing() -> None:
         characters,
     )
 
-    assert (
-        with_space.width - without_space.width
-    ) == pytest.approx(45.0)
+    assert (with_space.width - without_space.width) == pytest.approx(45.0)
 
 
 def test_character_boundaries_preserved() -> None:

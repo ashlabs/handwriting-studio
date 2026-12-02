@@ -1,4 +1,3 @@
-
 """Evaluate latent sampling strategies for the trained character CVAE.
 
 Character-specific latent statistics are estimated exclusively
@@ -25,22 +24,13 @@ from handwriting_studio.file_integrity import (
     calculate_file_fingerprint,
 )
 
+CHECKPOINT_PATH = Path("checkpoints/character_vae/best.pt")
 
-CHECKPOINT_PATH = Path(
-    "checkpoints/character_vae/best.pt"
-)
+TRAINING_CACHE_PATH = Path("data/processed/character_local/training.npz")
 
-TRAINING_CACHE_PATH = Path(
-    "data/processed/character_local/training.npz"
-)
+DATA_REPORT_PATH = Path("reports/character_local_data/summary.json")
 
-DATA_REPORT_PATH = Path(
-    "reports/character_local_data/summary.json"
-)
-
-OUTPUT_DIRECTORY = Path(
-    "outputs/character_vae_sampling"
-)
+OUTPUT_DIRECTORY = Path("outputs/character_vae_sampling")
 
 EXPERIMENTS = {
     "A": ("standard_normal", 1.0),
@@ -72,30 +62,20 @@ def estimate_latent_statistics(
         Cholesky factors: Tensor of shape (C, Z, Z).
         Sample counts: Tensor of shape (C,).
     """
-    data_report = json.loads(
-        DATA_REPORT_PATH.read_text(encoding="utf-8")
-    )
+    data_report = json.loads(DATA_REPORT_PATH.read_text(encoding="utf-8"))
 
-    expected_fingerprint = data_report[
-        "partitions"
-    ]["training"]["cache_sha256"]
+    expected_fingerprint = data_report["partitions"]["training"]["cache_sha256"]
 
-    if calculate_file_fingerprint(
-        TRAINING_CACHE_PATH
-    ) != expected_fingerprint:
+    if calculate_file_fingerprint(TRAINING_CACHE_PATH) != expected_fingerprint:
         raise ValueError("Training cache fingerprint mismatch")
 
     with np.load(
         TRAINING_CACHE_PATH,
         allow_pickle=False,
     ) as cache:
-        trajectories = torch.from_numpy(
-            cache["trajectories"]
-        )
+        trajectories = torch.from_numpy(cache["trajectories"])
 
-        labels = torch.from_numpy(
-            cache["character_labels"]
-        )
+        labels = torch.from_numpy(cache["character_labels"])
 
     loader = DataLoader(
         TensorDataset(trajectories, labels),
@@ -106,9 +86,7 @@ def estimate_latent_statistics(
 
     number_of_classes = len(SUPPORTED_CHARACTERS)
 
-    latent_dimension = (
-        model.configuration.latent_dimension
-    )
+    latent_dimension = model.configuration.latent_dimension
 
     counts = torch.zeros(
         number_of_classes,
@@ -139,19 +117,10 @@ def estimate_latent_statistics(
 
         means = means.cpu().to(torch.float64)
 
-        variances = (
-            log_variances.exp()
-            .cpu()
-            .to(torch.float64)
-        )
+        variances = log_variances.exp().cpu().to(torch.float64)
 
-        if not (
-            torch.isfinite(means).all()
-            and torch.isfinite(variances).all()
-        ):
-            raise FloatingPointError(
-                "Nonfinite posterior statistics"
-            )
+        if not (torch.isfinite(means).all() and torch.isfinite(variances).all()):
+            raise FloatingPointError("Nonfinite posterior statistics")
 
         for class_index in labels.unique().tolist():
             selected = labels == class_index
@@ -160,19 +129,12 @@ def estimate_latent_statistics(
 
             class_variances = variances[selected]
 
-            counts[class_index] += int(
-                selected.sum()
-            )
+            counts[class_index] += int(selected.sum())
 
-            mean_sums[class_index] += (
-                class_means.sum(dim=0)
-            )
+            mean_sums[class_index] += class_means.sum(dim=0)
 
-            second_moment_sums[class_index] += (
-                class_means.T @ class_means
-                + torch.diag(
-                    class_variances.sum(dim=0)
-                )
+            second_moment_sums[class_index] += class_means.T @ class_means + torch.diag(
+                class_variances.sum(dim=0)
             )
 
         if batch_index % 50 == 0:
@@ -182,36 +144,23 @@ def estimate_latent_statistics(
             )
 
     if torch.any(counts == 0):
-        raise ValueError(
-            "Missing character class in training data"
-        )
+        raise ValueError("Missing character class in training data")
 
     means = mean_sums / counts[:, None]
 
-    second_moments = (
-        second_moment_sums
-        / counts[:, None, None]
-    )
+    second_moments = second_moment_sums / counts[:, None, None]
 
-    covariances = (
-        second_moments
-        - means[:, :, None] * means[:, None, :]
-    )
+    covariances = second_moments - means[:, :, None] * means[:, None, :]
 
     # Ensure numerical symmetry before decomposition.
-    covariances = (
-        covariances
-        + covariances.transpose(-1, -2)
-    ) / 2
+    covariances = (covariances + covariances.transpose(-1, -2)) / 2
 
     identity = torch.eye(
         latent_dimension,
         dtype=torch.float64,
     )
 
-    covariances += (
-        COVARIANCE_REGULARIZATION * identity
-    )
+    covariances += COVARIANCE_REGULARIZATION * identity
 
     factors = torch.linalg.cholesky(covariances)
 
@@ -231,7 +180,7 @@ def plot_character(
     start = 0
 
     for end in np.flatnonzero(stroke_endings):
-        stroke = coordinates[start:end + 1]
+        stroke = coordinates[start : end + 1]
 
         if len(stroke):
             axis.plot(
@@ -261,35 +210,21 @@ def main() -> None:
         weights_only=True,
     )
 
-    if checkpoint["architecture"] != (
-        "character_trajectory_cvae"
-    ):
+    if checkpoint["architecture"] != ("character_trajectory_cvae"):
         raise ValueError("Incompatible checkpoint")
 
     if checkpoint["completed_epochs"] != 95:
-        raise ValueError(
-            "Expected the epoch 95 checkpoint"
-        )
+        raise ValueError("Expected the epoch 95 checkpoint")
 
-    if checkpoint["supported_characters"] != (
-        SUPPORTED_CHARACTERS
-    ):
+    if checkpoint["supported_characters"] != (SUPPORTED_CHARACTERS):
         raise ValueError("Character vocabulary mismatch")
 
-    for path, fingerprint in (
-        checkpoint["provenance"].items()
-    ):
-        if calculate_file_fingerprint(
-            Path(path)
-        ) != fingerprint:
-            raise ValueError(
-                f"Provenance mismatch: {path}"
-            )
+    for path, fingerprint in checkpoint["provenance"].items():
+        if calculate_file_fingerprint(Path(path)) != fingerprint:
+            raise ValueError(f"Provenance mismatch: {path}")
 
     model = CharacterTrajectoryVAE(
-        CharacterVAEConfiguration(
-            **checkpoint["model_configuration"]
-        )
+        CharacterVAEConfiguration(**checkpoint["model_configuration"])
     ).to(device)
 
     model.load_state_dict(
@@ -310,11 +245,9 @@ def main() -> None:
 
     print("\nEstimating character-specific latent statistics")
 
-    means, factors, counts = (
-        estimate_latent_statistics(
-            model,
-            device,
-        )
+    means, factors, counts = estimate_latent_statistics(
+        model,
+        device,
     )
 
     assert torch.isfinite(means).all()
@@ -328,12 +261,8 @@ def main() -> None:
             "means": means,
             "cholesky_factors": factors,
             "sample_counts": counts,
-            "checkpoint_sha256": calculate_file_fingerprint(
-                CHECKPOINT_PATH
-            ),
-            "training_cache_sha256": calculate_file_fingerprint(
-                TRAINING_CACHE_PATH
-            ),
+            "checkpoint_sha256": calculate_file_fingerprint(CHECKPOINT_PATH),
+            "training_cache_sha256": calculate_file_fingerprint(TRAINING_CACHE_PATH),
         },
         OUTPUT_DIRECTORY / "latent_statistics.pt",
     )
@@ -346,12 +275,9 @@ def main() -> None:
 
     experiment_summaries = []
 
-    for experiment, (distribution, scale) in (
-        EXPERIMENTS.items()
-    ):
+    for experiment, (distribution, scale) in EXPERIMENTS.items():
         print(
-            f"\nExperiment {experiment}: "
-            f"{distribution}, scale={scale}",
+            f"\nExperiment {experiment}: {distribution}, scale={scale}",
             flush=True,
         )
 
@@ -368,14 +294,9 @@ def main() -> None:
 
         diversity_scores = []
 
-        for group_name, characters in (
-            character_groups.items()
-        ):
+        for group_name, characters in character_groups.items():
             class_indices = torch.tensor(
-                [
-                    SUPPORTED_CHARACTERS.index(character)
-                    for character in characters
-                ],
+                [SUPPORTED_CHARACTERS.index(character) for character in characters],
                 dtype=torch.int64,
             )
 
@@ -391,13 +312,8 @@ def main() -> None:
 
             generated_coordinates = []
 
-            for column, seed in enumerate(
-                EVALUATION_SEEDS
-            ):
-                random_generator = (
-                    torch.Generator(device="cpu")
-                    .manual_seed(seed)
-                )
+            for column, seed in enumerate(EVALUATION_SEEDS):
+                random_generator = torch.Generator(device="cpu").manual_seed(seed)
 
                 noise = torch.randn(
                     len(characters),
@@ -414,10 +330,7 @@ def main() -> None:
                         noise.unsqueeze(-1),
                     ).squeeze(-1)
 
-                    latent_vectors = (
-                        means[class_indices]
-                        + scale * transformed_noise
-                    )
+                    latent_vectors = means[class_indices] + scale * transformed_noise
 
                 prediction = model.decode(
                     latent_vectors.to(device),
@@ -425,38 +338,24 @@ def main() -> None:
                 )
 
                 if not (
-                    torch.isfinite(
-                        prediction.coordinates
-                    ).all()
-                    and torch.isfinite(
-                        prediction.stroke_end_logits
-                    ).all()
+                    torch.isfinite(prediction.coordinates).all()
+                    and torch.isfinite(prediction.stroke_end_logits).all()
                 ):
-                    raise FloatingPointError(
-                        "Nonfinite generated trajectory"
-                    )
+                    raise FloatingPointError("Nonfinite generated trajectory")
 
-                coordinates = (
-                    prediction.coordinates
+                coordinates = prediction.coordinates.cpu().numpy()
+
+                stroke_endings = (
+                    (prediction.stroke_end_logits.sigmoid() >= STROKE_END_THRESHOLD)
                     .cpu()
                     .numpy()
                 )
 
-                stroke_endings = (
-                    prediction.stroke_end_logits
-                    .sigmoid()
-                    >= STROKE_END_THRESHOLD
-                ).cpu().numpy()
-
                 stroke_endings[:, -1] = True
 
-                generated_coordinates.append(
-                    coordinates
-                )
+                generated_coordinates.append(coordinates)
 
-                for row, character in enumerate(
-                    characters
-                ):
+                for row, character in enumerate(characters):
                     axis = axes[row, column]
 
                     plot_character(
@@ -470,9 +369,7 @@ def main() -> None:
                         fontsize=8,
                     )
 
-                    stroke_counts.append(
-                        int(stroke_endings[row].sum())
-                    )
+                    stroke_counts.append(int(stroke_endings[row].sum()))
 
                     generated_count += 1
 
@@ -482,14 +379,9 @@ def main() -> None:
             )
 
             # Measure coordinate variation across seeds.
-            character_variation = (
-                coordinate_stack.std(axis=0)
-                .mean(axis=(1, 2))
-            )
+            character_variation = coordinate_stack.std(axis=0).mean(axis=(1, 2))
 
-            diversity_scores.extend(
-                character_variation.tolist()
-            )
+            diversity_scores.extend(character_variation.tolist())
 
             figure.tight_layout()
 
@@ -506,14 +398,10 @@ def main() -> None:
             "distribution": distribution,
             "variation_scale": scale,
             "generated_characters": generated_count,
-            "mean_stroke_count": float(
-                np.mean(stroke_counts)
-            ),
+            "mean_stroke_count": float(np.mean(stroke_counts)),
             "minimum_stroke_count": min(stroke_counts),
             "maximum_stroke_count": max(stroke_counts),
-            "mean_coordinate_variation": float(
-                np.mean(diversity_scores)
-            ),
+            "mean_coordinate_variation": float(np.mean(diversity_scores)),
         }
 
         experiment_summaries.append(summary)
@@ -523,14 +411,10 @@ def main() -> None:
     report = {
         "experiment": "character_vae_latent_sampling",
         "checkpoint_epoch": checkpoint["completed_epochs"],
-        "checkpoint_sha256": calculate_file_fingerprint(
-            CHECKPOINT_PATH
-        ),
+        "checkpoint_sha256": calculate_file_fingerprint(CHECKPOINT_PATH),
         "training_samples_encoded": int(counts.sum()),
         "latent_statistics_source": "training_only",
-        "covariance_regularization": (
-            COVARIANCE_REGULARIZATION
-        ),
+        "covariance_regularization": (COVARIANCE_REGULARIZATION),
         "evaluation_seeds": list(EVALUATION_SEEDS),
         "stroke_end_threshold": STROKE_END_THRESHOLD,
         "experiment_summaries": experiment_summaries,
@@ -543,7 +427,8 @@ def main() -> None:
             report,
             indent=2,
             allow_nan=False,
-        ) + "\n",
+        )
+        + "\n",
         encoding="utf-8",
     )
 

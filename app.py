@@ -1,4 +1,3 @@
-
 """Local interactive application for AI Handwriting Studio."""
 
 import argparse
@@ -17,23 +16,13 @@ from handwriting_studio.application_service import (
     HandwritingRequest,
 )
 
-
 PROJECT_ROOT = Path(__file__).resolve().parent
 
-CHECKPOINT_PATH = (
-    PROJECT_ROOT
-    / "checkpoints/character_vae/best.pt"
-)
+CHECKPOINT_PATH = PROJECT_ROOT / "checkpoints/character_vae/best.pt"
 
-STATISTICS_PATH = (
-    PROJECT_ROOT
-    / "outputs/character_vae_sampling/latent_statistics.pt"
-)
+STATISTICS_PATH = PROJECT_ROOT / "outputs/character_vae_sampling/latent_statistics.pt"
 
-OUTPUT_DIRECTORY = (
-    PROJECT_ROOT
-    / "outputs/application"
-)
+OUTPUT_DIRECTORY = PROJECT_ROOT / "outputs/application"
 
 LOGGER = logging.getLogger(__name__)
 
@@ -51,7 +40,7 @@ def build_application(
     def generate_handwriting(
         text: str,
         variation: float,
-        seed: int | float,
+        seed: float | None,
         ink_color: str,
         stroke_width: float,
     ) -> tuple[
@@ -63,15 +52,10 @@ def build_application(
         """Generate handwriting from explicit user input."""
         try:
             if seed is None or int(seed) != seed:
-                raise ValueError(
-                    "Random seed must be an integer."
-                )
+                raise ValueError("Random seed must be an integer.")
 
             if not 0 <= int(seed) <= 2**31 - 1:
-                raise ValueError(
-                    "Random seed must be between "
-                    "0 and 2147483647."
-                )
+                raise ValueError("Random seed must be between 0 and 2147483647.")
 
             request = HandwritingRequest(
                 text=text,
@@ -92,16 +76,13 @@ def build_application(
             )
 
         except Exception:
-            LOGGER.exception(
-                "Handwriting generation failed."
-            )
+            LOGGER.exception("Handwriting generation failed.")
 
             return (
                 None,
                 None,
                 None,
-                "**Generation failed.** "
-                "See the terminal for diagnostic details.",
+                "**Generation failed.** See the terminal for diagnostic details.",
             )
 
         status = (
@@ -217,9 +198,7 @@ export the result as a PNG image or SVG vector graphic.
                         interactive=False,
                     )
 
-                status = gr.Markdown(
-                    "Enter text and select Generate handwriting."
-                )
+                status = gr.Markdown("Enter text and select Generate handwriting.")
 
         gr.Markdown(
             """
@@ -302,8 +281,7 @@ def main() -> None:
     )
 
     print("=== AI HANDWRITING STUDIO ===")
-    print("Model checkpoint epoch:",
-          service.generator.checkpoint_epoch)
+    print("Model checkpoint epoch:", service.generator.checkpoint_epoch)
     print("Device:", arguments.device)
     print("Output directory:", OUTPUT_DIRECTORY)
 

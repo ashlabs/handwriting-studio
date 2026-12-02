@@ -1,4 +1,3 @@
-
 """Conduct blind character recognition and handwriting transcription.
 
 Review responses are persisted after each submission.
@@ -15,26 +14,15 @@ os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
 import gradio as gr
 from PIL import Image
 
+EVALUATION_DIRECTORY = Path("outputs/final_evaluation")
 
-EVALUATION_DIRECTORY = Path(
-    "outputs/final_evaluation"
-)
+RESPONSE_PATH = EVALUATION_DIRECTORY / "review_responses.json"
 
-RESPONSE_PATH = (
-    EVALUATION_DIRECTORY / "review_responses.json"
-)
+CHARACTER_DIRECTORY = EVALUATION_DIRECTORY / "blind_character_review"
 
-CHARACTER_DIRECTORY = (
-    EVALUATION_DIRECTORY / "blind_character_review"
-)
+TEXT_DIRECTORY = EVALUATION_DIRECTORY / "blind_text_review"
 
-TEXT_DIRECTORY = (
-    EVALUATION_DIRECTORY / "blind_text_review"
-)
-
-CROPPED_CHARACTER_DIRECTORY = (
-    EVALUATION_DIRECTORY / "character_review_samples"
-)
+CROPPED_CHARACTER_DIRECTORY = EVALUATION_DIRECTORY / "character_review_samples"
 
 CHARACTERS_PER_PAGE = 40
 
@@ -44,9 +32,7 @@ CHARACTER_GRID_COLUMNS = 5
 
 def load_responses() -> dict:
     """Load saved review responses."""
-    return json.loads(
-        RESPONSE_PATH.read_text(encoding="utf-8")
-    )
+    return json.loads(RESPONSE_PATH.read_text(encoding="utf-8"))
 
 
 def save_responses(responses: dict) -> None:
@@ -59,7 +45,8 @@ def save_responses(responses: dict) -> None:
             indent=2,
             ensure_ascii=False,
             allow_nan=False,
-        ) + "\n",
+        )
+        + "\n",
         encoding="utf-8",
     )
 
@@ -75,9 +62,7 @@ def prepare_character_images(
         exist_ok=True,
     )
 
-    for index, record in enumerate(
-        responses["characters"]
-    ):
+    for index, record in enumerate(responses["characters"]):
         page = index // CHARACTERS_PER_PAGE + 1
 
         cell_index = index % CHARACTERS_PER_PAGE
@@ -85,26 +70,16 @@ def prepare_character_images(
         row = cell_index // CHARACTER_GRID_COLUMNS
         column = cell_index % CHARACTER_GRID_COLUMNS
 
-        source_path = (
-            CHARACTER_DIRECTORY
-            / f"review_{page:02d}.png"
-        )
+        source_path = CHARACTER_DIRECTORY / f"review_{page:02d}.png"
 
-        destination = (
-            CROPPED_CHARACTER_DIRECTORY
-            / f"{record['review_id']}.png"
-        )
+        destination = CROPPED_CHARACTER_DIRECTORY / f"{record['review_id']}.png"
 
         with Image.open(source_path) as image:
             width, height = image.size
 
-            cell_width = (
-                width / CHARACTER_GRID_COLUMNS
-            )
+            cell_width = width / CHARACTER_GRID_COLUMNS
 
-            cell_height = (
-                height / CHARACTER_GRID_ROWS
-            )
+            cell_height = height / CHARACTER_GRID_ROWS
 
             bounds = (
                 round(column * cell_width),
@@ -120,15 +95,9 @@ def calculate_progress(
     responses: dict,
 ) -> tuple[int, int]:
     """Return completed and total review counts."""
-    records = (
-        responses["characters"]
-        + responses["text"]
-    )
+    records = responses["characters"] + responses["text"]
 
-    completed = sum(
-        record["recognized_text"] is not None
-        for record in records
-    )
+    completed = sum(record["recognized_text"] is not None for record in records)
 
     return completed, len(records)
 
@@ -143,14 +112,10 @@ def get_next_sample() -> tuple[
     """Return the next unanswered review sample."""
     responses = load_responses()
 
-    completed, total = calculate_progress(
-        responses
-    )
+    completed, total = calculate_progress(responses)
 
     progress = (
-        f"**Review progress: "
-        f"{completed}/{total} "
-        f"({100 * completed / total:.1f}%)**"
+        f"**Review progress: {completed}/{total} ({100 * completed / total:.1f}%)**"
     )
 
     for group in ("characters", "text"):
@@ -161,10 +126,7 @@ def get_next_sample() -> tuple[
             review_id = record["review_id"]
 
             if group == "characters":
-                image_path = (
-                    CROPPED_CHARACTER_DIRECTORY
-                    / f"{review_id}.png"
-                )
+                image_path = CROPPED_CHARACTER_DIRECTORY / f"{review_id}.png"
 
                 instruction = (
                     f"### Character review — {review_id}\n"
@@ -173,10 +135,7 @@ def get_next_sample() -> tuple[
                 )
 
             else:
-                image_path = (
-                    TEXT_DIRECTORY
-                    / f"{review_id}.png"
-                )
+                image_path = TEXT_DIRECTORY / f"{review_id}.png"
 
                 instruction = (
                     f"### Text review — {review_id}\n"
@@ -214,11 +173,7 @@ def submit_response(
 
     responses = load_responses()
 
-    group = (
-        "characters"
-        if review_id.startswith("C")
-        else "text"
-    )
+    group = "characters" if review_id.startswith("C") else "text"
 
     if unreadable:
         response = ""
@@ -226,31 +181,20 @@ def submit_response(
         response = recognized_text.strip()
 
         if not response:
-            raise gr.Error(
-                "Enter a response or select Unreadable."
-            )
+            raise gr.Error("Enter a response or select Unreadable.")
 
-        if (
-            group == "characters"
-            and len(response) != 1
-        ):
-            raise gr.Error(
-                "Enter exactly one character."
-            )
+        if group == "characters" and len(response) != 1:
+            raise gr.Error("Enter exactly one character.")
 
     for record in responses[group]:
         if record["review_id"] == review_id:
             if record["recognized_text"] is not None:
-                raise gr.Error(
-                    "This sample has already been reviewed."
-                )
+                raise gr.Error("This sample has already been reviewed.")
 
             record["recognized_text"] = response
             break
     else:
-        raise ValueError(
-            f"Unknown review ID: {review_id}"
-        )
+        raise ValueError(f"Unknown review ID: {review_id}")
 
     save_responses(responses)
 
@@ -304,9 +248,7 @@ be closed and reopened to resume the review.
                 variant="primary",
             )
 
-        refresh_button = gr.Button(
-            "Refresh saved progress"
-        )
+        refresh_button = gr.Button("Refresh saved progress")
 
         outputs = [
             image,
@@ -359,9 +301,7 @@ be closed and reopened to resume the review.
 
 def main() -> None:
     """Prepare review images and launch the local interface."""
-    parser = argparse.ArgumentParser(
-        description=__doc__
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
 
     parser.add_argument(
         "--port",
@@ -375,9 +315,7 @@ def main() -> None:
 
     prepare_character_images(responses)
 
-    completed, total = calculate_progress(
-        responses
-    )
+    completed, total = calculate_progress(responses)
 
     print("=== HANDWRITING QUALITY REVIEW ===")
     print("Completed samples:", completed)

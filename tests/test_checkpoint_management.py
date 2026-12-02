@@ -121,28 +121,20 @@ def test_checkpoint_round_trip(
     """Restore model, optimizer, selection, history, and random state."""
     torch.manual_seed(42)
 
-    model = torch.nn.Linear(4, 2).to(
-        execution_device
-    )
+    model = torch.nn.Linear(4, 2).to(execution_device)
 
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=0.0003,
     )
 
-    inputs = torch.randn(
-        8, 4, device=execution_device
-    )
+    inputs = torch.randn(8, 4, device=execution_device)
 
-    targets = torch.randn(
-        8, 2, device=execution_device
-    )
+    targets = torch.randn(8, 2, device=execution_device)
 
     optimizer.zero_grad(set_to_none=True)
 
-    loss = (
-        model(inputs) - targets
-    ).square().mean()
+    loss = (model(inputs) - targets).square().mean()
 
     loss.backward()
     optimizer.step()
@@ -183,50 +175,36 @@ def test_checkpoint_round_trip(
 
     expected_cpu_random = torch.rand(8)
 
-    expected_device_random = torch.rand(
-        8, device=execution_device
-    )
+    expected_device_random = torch.rand(8, device=execution_device)
 
-    restored_model = torch.nn.Linear(4, 2).to(
-        execution_device
-    )
+    restored_model = torch.nn.Linear(4, 2).to(execution_device)
 
     restored_optimizer = torch.optim.AdamW(
         restored_model.parameters(),
         lr=0.0003,
     )
 
-    restored_selection, restored_history = (
-        load_training_checkpoint(
-            checkpoint_path=destination,
-            model=restored_model,
-            optimizer=restored_optimizer,
-            expected_provenance=provenance,
-            device=execution_device,
-        )
+    restored_selection, restored_history = load_training_checkpoint(
+        checkpoint_path=destination,
+        model=restored_model,
+        optimizer=restored_optimizer,
+        expected_provenance=provenance,
+        device=execution_device,
     )
 
     for original, restored in zip(
-        model.parameters(),
-        restored_model.parameters(),
+        model.parameters(), restored_model.parameters(), strict=True
     ):
         assert torch.equal(original, restored)
 
     original_state = optimizer.state_dict()
     restored_state = restored_optimizer.state_dict()
 
-    assert (
-        original_state["param_groups"]
-        == restored_state["param_groups"]
-    )
+    assert original_state["param_groups"] == restored_state["param_groups"]
 
-    for parameter_index, state in (
-        original_state["state"].items()
-    ):
+    for parameter_index, state in original_state["state"].items():
         for name, value in state.items():
-            restored_value = restored_state["state"][
-                parameter_index
-            ][name]
+            restored_value = restored_state["state"][parameter_index][name]
 
             if isinstance(value, torch.Tensor):
                 assert torch.equal(value, restored_value)
@@ -259,9 +237,7 @@ def test_checkpoint_round_trip(
 
     restored_optimizer.zero_grad(set_to_none=True)
 
-    resumed_loss = (
-        restored_model(inputs) - targets
-    ).square().mean()
+    resumed_loss = (restored_model(inputs) - targets).square().mean()
 
     resumed_loss.backward()
     restored_optimizer.step()

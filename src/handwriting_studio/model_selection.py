@@ -1,4 +1,3 @@
-
 """Validation-based checkpoint selection and early stopping."""
 
 import math
@@ -36,31 +35,17 @@ class ModelSelectionState:
             A tuple containing whether the current model is the
             best observed model and whether training should stop.
         """
-        if type(epoch) is not int or (
-            epoch != self.completed_epochs + 1
-        ):
-            raise ValueError(
-                "Epochs must be completed sequentially"
-            )
+        if type(epoch) is not int or (epoch != self.completed_epochs + 1):
+            raise ValueError("Epochs must be completed sequentially")
 
         if not math.isfinite(validation_loss):
-            raise ValueError(
-                "Validation loss must be finite"
-            )
+            raise ValueError("Validation loss must be finite")
 
         if type(patience) is not int or patience <= 0:
-            raise ValueError(
-                "Patience must be a positive integer"
-            )
+            raise ValueError("Patience must be a positive integer")
 
-        if (
-            not math.isfinite(minimum_improvement)
-            or minimum_improvement < 0
-        ):
-            raise ValueError(
-                "Minimum improvement must be finite "
-                "and nonnegative"
-            )
+        if not math.isfinite(minimum_improvement) or minimum_improvement < 0:
+            raise ValueError("Minimum improvement must be finite and nonnegative")
 
         is_best_model = (
             self.best_validation_loss is None
@@ -71,15 +56,9 @@ class ModelSelectionState:
             self.best_validation_loss = validation_loss
             self.best_epoch = epoch
 
-        meaningful_improvement = (
-            self.patience_reference_loss is None
-            or (
-                validation_loss < self.patience_reference_loss
-                and (
-                    self.patience_reference_loss
-                    - validation_loss
-                ) >= minimum_improvement
-            )
+        meaningful_improvement = self.patience_reference_loss is None or (
+            validation_loss < self.patience_reference_loss
+            and (self.patience_reference_loss - validation_loss) >= minimum_improvement
         )
 
         if meaningful_improvement:
@@ -90,8 +69,6 @@ class ModelSelectionState:
 
         self.completed_epochs = epoch
 
-        should_stop = (
-            self.epochs_without_improvement >= patience
-        )
+        should_stop = self.epochs_without_improvement >= patience
 
         return is_best_model, should_stop

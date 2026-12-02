@@ -1,4 +1,3 @@
-
 """Audit original and Resample20 handwriting records.
 
 Original records are validated before their corresponding resampled
@@ -24,37 +23,24 @@ import numpy as np
 from handwriting_studio.dataset_decoder import (
     DatasetDecodingError,
     HandwritingRecord,
-    decode_handwriting_record
+    decode_handwriting_record,
 )
-from handwriting_studio.dataset_validator import (
-    validate_handwriting_record
-)
+from handwriting_studio.dataset_validator import validate_handwriting_record
 
-
-ORIGINAL_RECORD_PATTERN = re.compile(
-    r"BRUSH/(\d+)/(\d+)"
-)
+ORIGINAL_RECORD_PATTERN = re.compile(r"BRUSH/(\d+)/(\d+)")
 
 EXPECTED_ORIGINAL_RECORD_COUNT = 27649
 EXPECTED_VALID_ORIGINAL_COUNT = 27639
 MINIMUM_VALID_PERCENTAGE = 95.0
 
-DEFAULT_ARCHIVE_PATH = Path(
-    "data/raw/refined_BRUSH.zip"
-)
+DEFAULT_ARCHIVE_PATH = Path("data/raw/refined_BRUSH.zip")
 
-DEFAULT_MANIFEST_DIRECTORY = Path(
-    "data/processed/validation"
-)
+DEFAULT_MANIFEST_DIRECTORY = Path("data/processed/validation")
 
-DEFAULT_REPORT_DIRECTORY = Path(
-    "reports/dataset_validation"
-)
+DEFAULT_REPORT_DIRECTORY = Path("reports/dataset_validation")
 
 
-def calculate_statistics(
-    values: list[int]
-) -> dict[str, int | float]:
+def calculate_statistics(values: list[int]) -> dict[str, int | float]:
     """Calculate descriptive statistics for numerical observations."""
     if not values:
         return {}
@@ -68,36 +54,21 @@ def calculate_statistics(
         "p95": float(np.percentile(numerical_values, 95)),
         "p99": float(np.percentile(numerical_values, 99)),
         "max": int(numerical_values.max()),
-        "mean": float(numerical_values.mean())
+        "mean": float(numerical_values.mean()),
     }
 
 
-def save_json(
-    output_path: Path,
-    content: object
-) -> None:
+def save_json(output_path: Path, content: object) -> None:
     """Write JSON content using a consistent, readable format."""
-    output_path.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with output_path.open(
-        "w",
-        encoding="utf-8"
-    ) as output_file:
-        json.dump(
-            content,
-            output_file,
-            indent=2,
-            ensure_ascii=False
-        )
+    with output_path.open("w", encoding="utf-8") as output_file:
+        json.dump(content, output_file, indent=2, ensure_ascii=False)
         output_file.write("\n")
 
 
 def read_validated_record(
-    archive: zipfile.ZipFile,
-    record_name: str
+    archive: zipfile.ZipFile, record_name: str
 ) -> tuple[HandwritingRecord | None, tuple[str, ...]]:
     """Read, decode, and validate a handwriting record.
 
@@ -128,9 +99,7 @@ def read_validated_record(
 
 
 def audit_dataset(
-    archive_path: Path,
-    manifest_directory: Path,
-    report_directory: Path
+    archive_path: Path, manifest_directory: Path, report_directory: Path
 ) -> dict:
     """Audit original and Resample20 handwriting representations.
 
@@ -172,17 +141,12 @@ def audit_dataset(
                 if ORIGINAL_RECORD_PATTERN.fullmatch(name)
             ),
             key=lambda name: tuple(
-                int(value)
-                for value in ORIGINAL_RECORD_PATTERN
-                .fullmatch(name)
-                .groups()
+                int(value) for value in ORIGINAL_RECORD_PATTERN.fullmatch(name).groups()
             ),
         )
 
         if len(original_names) != len(set(original_names)):
-            raise ValueError(
-                "Duplicate original archive member names detected"
-            )
+            raise ValueError("Duplicate original archive member names detected")
 
         counts["original_records"] = len(original_names)
 
@@ -192,56 +156,44 @@ def audit_dataset(
             counts["original_records"],
         )
 
-        for record_index, original_name in enumerate(
-            original_names,
-            start=1
-        ):
-            record_match = ORIGINAL_RECORD_PATTERN.fullmatch(
-                original_name
-            )
+        for record_index, original_name in enumerate(original_names, start=1):
+            record_match = ORIGINAL_RECORD_PATTERN.fullmatch(original_name)
 
             writer_id = int(record_match.group(1))
             sample_id = int(record_match.group(2))
 
-            original_record, issues = read_validated_record(
-                archive,
-                original_name
-            )
+            original_record, issues = read_validated_record(archive, original_name)
 
             if original_record is None:
                 counts["invalid_original_records"] += 1
                 original_issues.update(issues)
 
-                excluded_records.append({
-                    "writer_id": writer_id,
-                    "sample_id": sample_id,
-                    "record_name": original_name,
-                    "representation": "original",
-                    "issues": list(issues)
-                })
+                excluded_records.append(
+                    {
+                        "writer_id": writer_id,
+                        "sample_id": sample_id,
+                        "record_name": original_name,
+                        "representation": "original",
+                        "issues": list(issues),
+                    }
+                )
 
             else:
                 counts["valid_original_records"] += 1
 
-                original_sequence_lengths.append(
-                    len(original_record.drawing)
-                )
+                original_sequence_lengths.append(len(original_record.drawing))
 
-                resampled_name = (
-                    f"{original_name}_resample20"
-                )
+                resampled_name = f"{original_name}_resample20"
 
                 counts["resample20_candidates"] += 1
 
                 resampled_record, issues = read_validated_record(
-                    archive,
-                    resampled_name
+                    archive, resampled_name
                 )
 
                 if (
                     resampled_record is not None
-                    and resampled_record.text
-                    != original_record.text
+                    and resampled_record.text != original_record.text
                 ):
                     resampled_record = None
                     issues = ("target_text_mismatch",)
@@ -250,13 +202,15 @@ def audit_dataset(
                     counts["invalid_resample20_records"] += 1
                     resampled_issues.update(issues)
 
-                    excluded_records.append({
-                        "writer_id": writer_id,
-                        "sample_id": sample_id,
-                        "record_name": resampled_name,
-                        "representation": "resample20",
-                        "issues": list(issues)
-                    })
+                    excluded_records.append(
+                        {
+                            "writer_id": writer_id,
+                            "sample_id": sample_id,
+                            "record_name": resampled_name,
+                            "representation": "resample20",
+                            "issues": list(issues),
+                        }
+                    )
 
                 else:
                     counts["valid_resample20_records"] += 1
@@ -266,13 +220,9 @@ def audit_dataset(
 
                     number_of_points = len(drawing)
 
-                    number_of_strokes = int(
-                        np.sum(drawing[:, 2] == 1)
-                    )
+                    number_of_strokes = int(np.sum(drawing[:, 2] == 1))
 
-                    trajectory_digest = hashlib.sha256(
-                        drawing.tobytes()
-                    ).hexdigest()
+                    trajectory_digest = hashlib.sha256(drawing.tobytes()).hexdigest()
 
                     trajectory_hashes[trajectory_digest] += 1
 
@@ -281,40 +231,34 @@ def audit_dataset(
                     text_counts[text] += 1
 
                     for character in set(text):
-                        character_writers[character].add(
-                            writer_id
-                        )
+                        character_writers[character].add(writer_id)
 
-                    resampled_sequence_lengths.append(
-                        number_of_points
-                    )
+                    resampled_sequence_lengths.append(number_of_points)
 
                     text_lengths.append(len(text))
                     stroke_counts.append(number_of_strokes)
 
-                    eligible_records.append({
-                        "writer_id": writer_id,
-                        "sample_id": sample_id,
-                        "original_record_name": original_name,
-                        "record_name": resampled_name,
-                        "text": text,
-                        "number_of_points": number_of_points,
-                        "number_of_characters": len(text),
-                        "number_of_strokes": number_of_strokes,
-                        "trajectory_sha256": trajectory_digest
-                    })
+                    eligible_records.append(
+                        {
+                            "writer_id": writer_id,
+                            "sample_id": sample_id,
+                            "original_record_name": original_name,
+                            "record_name": resampled_name,
+                            "text": text,
+                            "number_of_points": number_of_points,
+                            "number_of_characters": len(text),
+                            "number_of_strokes": number_of_strokes,
+                            "trajectory_sha256": trajectory_digest,
+                        }
+                    )
 
             if record_index % 2000 == 0:
                 print(
-                    f"Processed: {record_index:,} / "
-                    f"{len(original_names):,}",
-                    flush=True
+                    f"Processed: {record_index:,} / {len(original_names):,}", flush=True
                 )
 
     original_valid_percentage = (
-        100
-        * counts["valid_original_records"]
-        / max(counts["original_records"], 1)
+        100 * counts["valid_original_records"] / max(counts["original_records"], 1)
     )
 
     resampled_valid_percentage = (
@@ -342,56 +286,41 @@ def audit_dataset(
         "distinct_texts": len(text_counts),
         "distinct_trajectories": len(trajectory_hashes),
         "duplicate_trajectories": sum(
-            count - 1
-            for count in trajectory_hashes.values()
+            count - 1 for count in trajectory_hashes.values()
         ),
-        "original_sequence_length_statistics":
-            calculate_statistics(original_sequence_lengths),
-        "resample20_sequence_length_statistics":
-            calculate_statistics(resampled_sequence_lengths),
+        "original_sequence_length_statistics": calculate_statistics(
+            original_sequence_lengths
+        ),
+        "resample20_sequence_length_statistics": calculate_statistics(
+            resampled_sequence_lengths
+        ),
         "text_length_statistics": calculate_statistics(text_lengths),
         "stroke_count_statistics": calculate_statistics(stroke_counts),
         "acceptance_checks": {
-            "original_record_count_matches":
-                counts["original_records"]
-                == EXPECTED_ORIGINAL_RECORD_COUNT,
-            "original_valid_count_matches":
-                counts["valid_original_records"]
-                == EXPECTED_VALID_ORIGINAL_COUNT,
-            "resample20_validity_threshold_met":
-                resampled_valid_percentage
-                >= MINIMUM_VALID_PERCENTAGE,
-            "all_writers_retained":
-                len(writer_counts) == 170,
-            "no_exact_duplicate_trajectories":
-                all(
-                    count == 1
-                    for count in trajectory_hashes.values()
-                )
-        }
+            "original_record_count_matches": counts["original_records"]
+            == EXPECTED_ORIGINAL_RECORD_COUNT,
+            "original_valid_count_matches": counts["valid_original_records"]
+            == EXPECTED_VALID_ORIGINAL_COUNT,
+            "resample20_validity_threshold_met": resampled_valid_percentage
+            >= MINIMUM_VALID_PERCENTAGE,
+            "all_writers_retained": len(writer_counts) == 170,
+            "no_exact_duplicate_trajectories": all(
+                count == 1 for count in trajectory_hashes.values()
+            ),
+        },
     }
 
     # Record-level information remains in the ignored processed-data
     # directory and is excluded from version control.
-    save_json(
-        manifest_directory / "eligible_records.json",
-        eligible_records
-    )
+    save_json(manifest_directory / "eligible_records.json", eligible_records)
 
-    save_json(
-        manifest_directory / "excluded_records.json",
-        excluded_records
-    )
+    save_json(manifest_directory / "excluded_records.json", excluded_records)
 
     # Aggregate statistics are retained for reproducibility.
-    save_json(
-        report_directory / "summary.json",
-        summary
-    )
+    save_json(report_directory / "summary.json", summary)
 
     save_json(
-        report_directory / "writer_counts.json",
-        dict(sorted(writer_counts.items()))
+        report_directory / "writer_counts.json", dict(sorted(writer_counts.items()))
     )
 
     save_json(
@@ -400,10 +329,10 @@ def audit_dataset(
             {
                 "character": character,
                 "count": character_counts[character],
-                "writers": len(character_writers[character])
+                "writers": len(character_writers[character]),
             }
             for character in sorted(character_counts)
-        ]
+        ],
     )
 
     return summary
@@ -415,35 +344,25 @@ def main() -> None:
         description="Validate BRUSH handwriting records."
     )
 
+    argument_parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE_PATH)
+
     argument_parser.add_argument(
-        "--archive",
-        type=Path,
-        default=DEFAULT_ARCHIVE_PATH
+        "--manifest-directory", type=Path, default=DEFAULT_MANIFEST_DIRECTORY
     )
 
     argument_parser.add_argument(
-        "--manifest-directory",
-        type=Path,
-        default=DEFAULT_MANIFEST_DIRECTORY
-    )
-
-    argument_parser.add_argument(
-        "--report-directory",
-        type=Path,
-        default=DEFAULT_REPORT_DIRECTORY
+        "--report-directory", type=Path, default=DEFAULT_REPORT_DIRECTORY
     )
 
     arguments = argument_parser.parse_args()
 
     if not arguments.archive.is_file():
-        raise FileNotFoundError(
-            f"Dataset archive not found: {arguments.archive}"
-        )
+        raise FileNotFoundError(f"Dataset archive not found: {arguments.archive}")
 
     summary = audit_dataset(
         archive_path=arguments.archive,
         manifest_directory=arguments.manifest_directory,
-        report_directory=arguments.report_directory
+        report_directory=arguments.report_directory,
     )
 
     print("\n=== AUDIT SUMMARY ===")
@@ -451,9 +370,7 @@ def main() -> None:
 
     print("\n=== ACCEPTANCE CHECKS ===")
 
-    for check_name, passed in summary[
-        "acceptance_checks"
-    ].items():
+    for check_name, passed in summary["acceptance_checks"].items():
         status = "PASS" if passed else "FAIL"
         print(f"{status}: {check_name}")
 

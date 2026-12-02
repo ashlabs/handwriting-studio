@@ -1,4 +1,3 @@
-
 """Preview individual character trajectories extracted from BRUSH.
 
 Use training records only. Preserve stroke boundaries and avoid
@@ -17,16 +16,11 @@ from handwriting_studio.dataset_decoder import (
     decode_handwriting_record,
 )
 
-
 DATASET_PATH = Path("data/raw/refined_BRUSH.zip")
 
-MANIFEST_PATH = Path(
-    "data/processed/partitions/training.json"
-)
+MANIFEST_PATH = Path("data/processed/partitions/training.json")
 
-OUTPUT_DIRECTORY = Path(
-    "outputs/character_extraction_preview"
-)
+OUTPUT_DIRECTORY = Path("outputs/character_extraction_preview")
 
 CHARACTERS = "AaBbGgHhIiJjMmOoTtWw0123456789"
 
@@ -45,9 +39,7 @@ def extract_character_strokes(
     Each returned array contains absolute coordinates with
     shape (number_of_points, 2).
     """
-    selected_indices = np.flatnonzero(
-        alignment_indices == character_index
-    )
+    selected_indices = np.flatnonzero(alignment_indices == character_index)
 
     if len(selected_indices) == 0:
         return []
@@ -59,49 +51,33 @@ def extract_character_strokes(
 
     for point_index in selected_indices:
         if previous_index is not None:
-            discontinuous = (
-                point_index != previous_index + 1
-            )
+            discontinuous = point_index != previous_index + 1
 
-            previous_stroke_ended = (
-                drawing[previous_index, 2] == 1
-            )
+            previous_stroke_ended = drawing[previous_index, 2] == 1
 
             if discontinuous or previous_stroke_ended:
                 if current_stroke:
-                    strokes.append(
-                        np.asarray(current_stroke)
-                    )
+                    strokes.append(np.asarray(current_stroke))
 
                 current_stroke = []
 
-        current_stroke.append(
-            drawing[point_index, :2]
-        )
+        current_stroke.append(drawing[point_index, :2])
 
         previous_index = point_index
 
     if current_stroke:
-        strokes.append(
-            np.asarray(current_stroke)
-        )
+        strokes.append(np.asarray(current_stroke))
 
     return strokes
 
 
 def main() -> None:
     """Extract and visualize representative training characters."""
-    manifest = json.loads(
-        MANIFEST_PATH.read_text(encoding="utf-8")
-    )
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
-    random_generator = np.random.default_rng(
-        RANDOM_SEED
-    )
+    random_generator = np.random.default_rng(RANDOM_SEED)
 
-    record_order = random_generator.permutation(
-        len(manifest)
-    )
+    record_order = random_generator.permutation(len(manifest))
 
     samples = defaultdict(list)
 
@@ -109,24 +85,15 @@ def main() -> None:
         for sample_index in record_order:
             metadata = manifest[int(sample_index)]
 
-            record = decode_handwriting_record(
-                archive.read(metadata["record_name"])
-            )
+            record = decode_handwriting_record(archive.read(metadata["record_name"]))
 
-            alignment_indices = (
-                record.alignment.argmax(axis=1)
-            )
+            alignment_indices = record.alignment.argmax(axis=1)
 
-            for character_index, character in enumerate(
-                record.text
-            ):
+            for character_index, character in enumerate(record.text):
                 if character not in CHARACTERS:
                     continue
 
-                if (
-                    len(samples[character])
-                    >= SAMPLES_PER_CHARACTER
-                ):
+                if len(samples[character]) >= SAMPLES_PER_CHARACTER:
                     continue
 
                 # Use at most one sample per writer for
@@ -146,20 +113,18 @@ def main() -> None:
                 if not strokes:
                     continue
 
-                point_count = sum(
-                    len(stroke)
-                    for stroke in strokes
+                point_count = sum(len(stroke) for stroke in strokes)
+
+                samples[character].append(
+                    {
+                        "writer_id": metadata["writer_id"],
+                        "strokes": strokes,
+                        "point_count": point_count,
+                    }
                 )
 
-                samples[character].append({
-                    "writer_id": metadata["writer_id"],
-                    "strokes": strokes,
-                    "point_count": point_count,
-                })
-
             if all(
-                len(samples[character])
-                >= SAMPLES_PER_CHARACTER
+                len(samples[character]) >= SAMPLES_PER_CHARACTER
                 for character in CHARACTERS
             ):
                 break
@@ -181,9 +146,7 @@ def main() -> None:
         ),
         start=1,
     ):
-        selected_characters = CHARACTERS[
-            start:start + characters_per_sheet
-        ]
+        selected_characters = CHARACTERS[start : start + characters_per_sheet]
 
         figure, axes = plt.subplots(
             len(selected_characters),
@@ -195,9 +158,7 @@ def main() -> None:
             squeeze=False,
         )
 
-        for row, character in enumerate(
-            selected_characters
-        ):
+        for row, character in enumerate(selected_characters):
             for column in range(SAMPLES_PER_CHARACTER):
                 axis = axes[row, column]
                 axis.axis("off")
@@ -233,17 +194,13 @@ def main() -> None:
                 axis.invert_yaxis()
 
                 axis.set_title(
-                    f"{character!r} | "
-                    f"{sample['point_count']} points",
+                    f"{character!r} | {sample['point_count']} points",
                     fontsize=9,
                 )
 
         figure.tight_layout()
 
-        destination = (
-            OUTPUT_DIRECTORY
-            / f"comparison_{sheet_index:02d}.png"
-        )
+        destination = OUTPUT_DIRECTORY / f"comparison_{sheet_index:02d}.png"
 
         figure.savefig(
             destination,
@@ -258,17 +215,11 @@ def main() -> None:
     print("\n=== CHARACTER EXTRACTION PREVIEW ===")
 
     for character in CHARACTERS:
-        print(
-            f"{character!r}: "
-            f"{len(samples[character])} samples"
-        )
+        print(f"{character!r}: {len(samples[character])} samples")
 
     print(
         "\nTotal extracted characters:",
-        sum(
-            len(character_samples)
-            for character_samples in samples.values()
-        ),
+        sum(len(character_samples) for character_samples in samples.values()),
     )
 
 

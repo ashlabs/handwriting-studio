@@ -1,4 +1,3 @@
-
 """Prepare character-local training and validation datasets."""
 
 import json
@@ -21,26 +20,16 @@ from handwriting_studio.file_integrity import (
     calculate_file_fingerprint,
 )
 
-
 DATASET_PATH = Path("data/raw/refined_BRUSH.zip")
 
-PARTITION_DIRECTORY = Path(
-    "data/processed/partitions"
-)
+PARTITION_DIRECTORY = Path("data/processed/partitions")
 
-OUTPUT_DIRECTORY = Path(
-    "data/processed/character_local"
-)
+OUTPUT_DIRECTORY = Path("data/processed/character_local")
 
-REPORT_PATH = Path(
-    "reports/character_local_data/summary.json"
-)
+REPORT_PATH = Path("reports/character_local_data/summary.json")
 
 CHARACTER_TO_INDEX = {
-    character: index
-    for index, character in enumerate(
-        SUPPORTED_CHARACTERS
-    )
+    character: index for index, character in enumerate(SUPPORTED_CHARACTERS)
 }
 
 
@@ -49,13 +38,9 @@ def prepare_partition(
     partition: str,
 ) -> dict:
     """Extract and normalize individual character samples."""
-    manifest_path = (
-        PARTITION_DIRECTORY / f"{partition}.json"
-    )
+    manifest_path = PARTITION_DIRECTORY / f"{partition}.json"
 
-    manifest = json.loads(
-        manifest_path.read_text(encoding="utf-8")
-    )
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     trajectories = []
     character_labels = []
@@ -68,17 +53,11 @@ def prepare_partition(
         manifest,
         start=1,
     ):
-        record = decode_handwriting_record(
-            archive.read(metadata["record_name"])
-        )
+        record = decode_handwriting_record(archive.read(metadata["record_name"]))
 
-        alignment_indices = (
-            record.alignment.argmax(axis=1)
-        )
+        alignment_indices = record.alignment.argmax(axis=1)
 
-        for character_index, character in enumerate(
-            record.text
-        ):
+        for character_index, character in enumerate(record.text):
             if character not in CHARACTER_TO_INDEX:
                 excluded["unsupported_character"] += 1
                 continue
@@ -103,36 +82,27 @@ def prepare_partition(
             )
 
             if not np.isfinite(coordinates).all():
-                raise ValueError(
-                    "Nonfinite source coordinates"
-                )
+                raise ValueError("Nonfinite source coordinates")
 
             if np.ptp(coordinates, axis=0).max() <= 0:
                 excluded["zero_spatial_extent"] += 1
                 continue
 
             minimum_point_budget = sum(
-                1 if len(stroke) == 1 else 2
-                for stroke in strokes
+                1 if len(stroke) == 1 else 2 for stroke in strokes
             )
 
             if minimum_point_budget > CHARACTER_POINT_COUNT:
                 excluded["excessive_stroke_count"] += 1
                 continue
 
-            trajectory = prepare_character_trajectory(
-                strokes
-            )
+            trajectory = prepare_character_trajectory(strokes)
 
             trajectories.append(trajectory)
 
-            character_labels.append(
-                CHARACTER_TO_INDEX[character]
-            )
+            character_labels.append(CHARACTER_TO_INDEX[character])
 
-            writer_ids.append(
-                metadata["writer_id"]
-            )
+            writer_ids.append(metadata["writer_id"])
 
             character_counts[character] += 1
 
@@ -144,9 +114,7 @@ def prepare_partition(
                 flush=True,
             )
 
-    trajectory_array = np.stack(
-        trajectories
-    ).astype(np.float32)
+    trajectory_array = np.stack(trajectories).astype(np.float32)
 
     label_array = np.asarray(
         character_labels,
@@ -168,22 +136,16 @@ def prepare_partition(
 
     assert np.isfinite(trajectory_array).all()
 
-    assert np.abs(
-        trajectory_array[:, :, :2]
-    ).max() <= 1.000001
+    assert np.abs(trajectory_array[:, :, :2]).max() <= 1.000001
 
     assert np.isin(
         trajectory_array[:, :, 2],
         [0, 1],
     ).all()
 
-    assert np.all(
-        trajectory_array[:, -1, 2] == 1
-    )
+    assert np.all(trajectory_array[:, -1, 2] == 1)
 
-    destination = (
-        OUTPUT_DIRECTORY / f"{partition}.npz"
-    )
+    destination = OUTPUT_DIRECTORY / f"{partition}.npz"
 
     np.savez(
         destination,
@@ -197,12 +159,9 @@ def prepare_partition(
         "character_samples": len(label_array),
         "writer_count": len(np.unique(writer_array)),
         "writer_ids": np.unique(writer_array).tolist(),
-        "trajectory_shape": list(
-            trajectory_array.shape
-        ),
+        "trajectory_shape": list(trajectory_array.shape),
         "character_counts": {
-            character: character_counts[character]
-            for character in SUPPORTED_CHARACTERS
+            character: character_counts[character] for character in SUPPORTED_CHARACTERS
         },
         "missing_characters": [
             character
@@ -210,27 +169,14 @@ def prepare_partition(
             if character_counts[character] == 0
         ],
         "minimum_samples_per_character": min(
-            character_counts.get(character, 0)
-            for character in SUPPORTED_CHARACTERS
+            character_counts.get(character, 0) for character in SUPPORTED_CHARACTERS
         ),
-        "maximum_samples_per_character": max(
-            character_counts.values()
-        ),
-        "mean_stroke_count": float(
-            trajectory_array[:, :, 2]
-            .sum(axis=1)
-            .mean()
-        ),
-        "excluded_character_occurrences": dict(
-            excluded
-        ),
-        "manifest_sha256": calculate_file_fingerprint(
-            manifest_path
-        ),
+        "maximum_samples_per_character": max(character_counts.values()),
+        "mean_stroke_count": float(trajectory_array[:, :, 2].sum(axis=1).mean()),
+        "excluded_character_occurrences": dict(excluded),
+        "manifest_sha256": calculate_file_fingerprint(manifest_path),
         "cache_size_bytes": destination.stat().st_size,
-        "cache_sha256": calculate_file_fingerprint(
-            destination
-        ),
+        "cache_sha256": calculate_file_fingerprint(destination),
     }
 
 
@@ -250,29 +196,17 @@ def main() -> None:
                 partition,
             )
 
-    training_writers = set(
-        partitions["training"]["writer_ids"]
-    )
+    training_writers = set(partitions["training"]["writer_ids"])
 
-    validation_writers = set(
-        partitions["validation"]["writer_ids"]
-    )
+    validation_writers = set(partitions["validation"]["writer_ids"])
 
-    assert not (
-        training_writers & validation_writers
-    )
+    assert not (training_writers & validation_writers)
 
-    assert not partitions["training"][
-        "missing_characters"
-    ]
+    assert not partitions["training"]["missing_characters"]
 
     summary = {
-        "representation": (
-            "fixed_length_local_character_trajectory"
-        ),
-        "number_of_character_classes": len(
-            SUPPORTED_CHARACTERS
-        ),
+        "representation": ("fixed_length_local_character_trajectory"),
+        "number_of_character_classes": len(SUPPORTED_CHARACTERS),
         "supported_characters": SUPPORTED_CHARACTERS,
         "character_to_index": CHARACTER_TO_INDEX,
         "points_per_character": CHARACTER_POINT_COUNT,
@@ -281,12 +215,8 @@ def main() -> None:
             "y",
             "stroke_end",
         ],
-        "coordinate_normalization": (
-            "centered_uniform_extent_scaling"
-        ),
-        "resampling_method": (
-            "stroke_wise_arc_length_interpolation"
-        ),
+        "coordinate_normalization": ("centered_uniform_extent_scaling"),
+        "resampling_method": ("stroke_wise_arc_length_interpolation"),
         "writer_disjoint": True,
         "partitions": partitions,
     }
@@ -301,7 +231,8 @@ def main() -> None:
             summary,
             indent=2,
             allow_nan=False,
-        ) + "\n",
+        )
+        + "\n",
         encoding="utf-8",
     )
 

@@ -1,4 +1,3 @@
-
 """Local checkpoint persistence for handwriting model training.
 
 Checkpoints preserve model parameters, optimizer state, experiment
@@ -23,7 +22,6 @@ from handwriting_studio.model_selection import (
     ModelSelectionState,
 )
 
-
 CHECKPOINT_FORMAT_VERSION = 1
 
 
@@ -31,9 +29,7 @@ def calculate_configuration_fingerprint(
     path: Path,
 ) -> str:
     """Calculate a SHA-256 fingerprint for a configuration file."""
-    return hashlib.sha256(
-        path.read_bytes()
-    ).hexdigest()
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def capture_random_states(
@@ -112,15 +108,10 @@ def save_checkpoint(
 ) -> None:
     """Persist all state required for epoch-level training resumption."""
     if selection_state.completed_epochs <= 0:
-        raise ValueError(
-            "Cannot save a completed-epoch checkpoint "
-            "before training"
-        )
+        raise ValueError("Cannot save a completed-epoch checkpoint before training")
 
     if len(training_history) != selection_state.completed_epochs:
-        raise ValueError(
-            "Training history does not match completed epochs"
-        )
+        raise ValueError("Training history does not match completed epochs")
 
     payload = {
         "format_version": CHECKPOINT_FORMAT_VERSION,
@@ -161,43 +152,29 @@ def load_training_checkpoint(
     )
 
     if payload["format_version"] != CHECKPOINT_FORMAT_VERSION:
-        raise ValueError(
-            "Unsupported checkpoint format version"
-        )
+        raise ValueError("Unsupported checkpoint format version")
 
     if payload["provenance"] != expected_provenance:
         raise ValueError(
-            "Checkpoint provenance does not match "
-            "the current training configuration"
+            "Checkpoint provenance does not match the current training configuration"
         )
 
     if payload["training_device"] != str(device):
-        raise ValueError(
-            "Checkpoint training device does not match"
-        )
+        raise ValueError("Checkpoint training device does not match")
 
-    selection_state = ModelSelectionState(
-        **payload["selection_state"]
-    )
+    selection_state = ModelSelectionState(**payload["selection_state"])
 
     training_history = payload["training_history"]
 
-    if (
-        len(training_history)
-        != selection_state.completed_epochs
-    ):
-        raise ValueError(
-            "Checkpoint history does not match completed epochs"
-        )
+    if len(training_history) != selection_state.completed_epochs:
+        raise ValueError("Checkpoint history does not match completed epochs")
 
     model.load_state_dict(
         payload["model_state_dict"],
         strict=True,
     )
 
-    optimizer.load_state_dict(
-        payload["optimizer_state_dict"]
-    )
+    optimizer.load_state_dict(payload["optimizer_state_dict"])
 
     restore_random_states(
         states=payload["random_states"],

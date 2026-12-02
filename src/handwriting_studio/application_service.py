@@ -1,4 +1,3 @@
-
 """Application service for AI Handwriting Studio."""
 
 import math
@@ -80,32 +79,23 @@ class HandwritingApplicationService:
         self.generator.validate_text(request.text)
 
         if not (
-            math.isfinite(request.stroke_width)
-            and 1.0 <= request.stroke_width <= 5.0
+            math.isfinite(request.stroke_width) and 1.0 <= request.stroke_width <= 5.0
         ):
-            raise ValueError(
-                "Stroke width must be between 1 and 5 pixels."
-            )
+            raise ValueError("Stroke width must be between 1 and 5 pixels.")
 
-        generation_configuration = (
-            CharacterGenerationConfiguration(
-                random_seed=request.random_seed,
-                variation_scale=request.variation_scale,
-                sampling_method="character_specific",
-            )
+        generation_configuration = CharacterGenerationConfiguration(
+            random_seed=request.random_seed,
+            variation_scale=request.variation_scale,
+            sampling_method="character_specific",
         )
 
-        composition_configuration = (
-            CompositionConfiguration()
-        )
+        composition_configuration = CompositionConfiguration()
 
-        rendering_configuration = (
-            RenderingConfiguration(
-                canvas_width=1600,
-                canvas_height=400,
-                ink_color=request.ink_color,
-                stroke_width=request.stroke_width,
-            )
+        rendering_configuration = RenderingConfiguration(
+            canvas_width=1600,
+            canvas_height=400,
+            ink_color=request.ink_color,
+            stroke_width=request.stroke_width,
         )
 
         start_time = time.perf_counter()
@@ -121,9 +111,7 @@ class HandwritingApplicationService:
             configuration=composition_configuration,
         )
 
-        generation_seconds = (
-            time.perf_counter() - start_time
-        )
+        generation_seconds = time.perf_counter() - start_time
 
         png_content = render_png(
             handwriting,
@@ -136,9 +124,7 @@ class HandwritingApplicationService:
         )
 
         # Use a separate directory for each generation request.
-        destination = (
-            self.output_directory / uuid4().hex
-        )
+        destination = self.output_directory / uuid4().hex
 
         destination.mkdir(
             parents=True,
@@ -160,9 +146,7 @@ class HandwritingApplicationService:
             svg_path=svg_path,
             random_seed=request.random_seed,
             character_count=len(characters),
-            trajectory_point_count=(
-                handwriting.number_of_points
-            ),
+            trajectory_point_count=(handwriting.number_of_points),
             stroke_count=handwriting.number_of_strokes,
             generation_seconds=generation_seconds,
         )

@@ -1,4 +1,3 @@
-
 """Loss functions for the character trajectory variational autoencoder."""
 
 from dataclasses import dataclass
@@ -34,24 +33,25 @@ def calculate_character_vae_loss(
         targets[:, :, :2],
     )
 
-    positive_weight = targets.new_tensor(
-        stroke_positive_weight
+    positive_weight = targets.new_tensor(stroke_positive_weight)
+
+    stroke_end_loss = functional.binary_cross_entropy_with_logits(
+        output.prediction.stroke_end_logits,
+        targets[:, :, 2],
+        pos_weight=positive_weight,
     )
 
-    stroke_end_loss = (
-        functional.binary_cross_entropy_with_logits(
-            output.prediction.stroke_end_logits,
-            targets[:, :, 2],
-            pos_weight=positive_weight,
+    kl_divergence = (
+        -0.5
+        * (
+            1
+            + output.latent_log_variance
+            - output.latent_mean.square()
+            - output.latent_log_variance.exp()
         )
+        .sum(dim=1)
+        .mean()
     )
-
-    kl_divergence = -0.5 * (
-        1
-        + output.latent_log_variance
-        - output.latent_mean.square()
-        - output.latent_log_variance.exp()
-    ).sum(dim=1).mean()
 
     total_loss = (
         coordinate_loss

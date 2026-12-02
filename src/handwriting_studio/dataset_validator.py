@@ -1,4 +1,3 @@
-
 """Validate numerical and semantic properties of handwriting records.
 
 Validation identifies records unsuitable for downstream preprocessing
@@ -53,19 +52,12 @@ def validate_handwriting_record(
     if not text:
         issues.add("empty_text")
 
-    if (
-        drawing.ndim != 2
-        or drawing.shape[1] != 3
-        or drawing.shape[0] == 0
-    ):
+    if drawing.ndim != 2 or drawing.shape[1] != 3 or drawing.shape[0] == 0:
         issues.add("invalid_drawing_shape")
 
-    if (
-        alignment.ndim != 2
-        or alignment.shape != (
-            drawing.shape[0] if drawing.ndim > 0 else 0,
-            len(text)
-        )
+    if alignment.ndim != 2 or alignment.shape != (
+        drawing.shape[0] if drawing.ndim > 0 else 0,
+        len(text),
     ):
         issues.add("invalid_alignment_shape")
 
@@ -104,10 +96,7 @@ def validate_handwriting_record(
         # Whitespace characters may legitimately have no pen points.
         character_point_counts = alignment.sum(axis=0)
 
-        for character, point_count in zip(
-            text,
-            character_point_counts,
-        ):
+        for character, point_count in zip(text, character_point_counts, strict=True):
             if not character.isspace() and point_count == 0:
                 issues.add("unaligned_nonspace_character")
 

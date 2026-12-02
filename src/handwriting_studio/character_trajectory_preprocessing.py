@@ -1,17 +1,11 @@
-
 """Prepare fixed-length character-local pen trajectories."""
 
 import numpy as np
 from numpy.typing import NDArray
 
-
 CHARACTER_POINT_COUNT = 48
 
-SUPPORTED_CHARACTERS = (
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    "abcdefghijklmnopqrstuvwxyz"
-    "0123456789"
-)
+SUPPORTED_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 
 
 def extract_character_strokes(
@@ -20,9 +14,7 @@ def extract_character_strokes(
     character_index: int,
 ) -> list[NDArray[np.float64]]:
     """Extract character strokes without joining discontinuities."""
-    selected_indices = np.flatnonzero(
-        alignment_indices == character_index
-    )
+    selected_indices = np.flatnonzero(alignment_indices == character_index)
 
     if selected_indices.size == 0:
         return []
@@ -33,13 +25,9 @@ def extract_character_strokes(
 
     for point_index in selected_indices:
         if previous_index is not None:
-            discontinuous = (
-                point_index != previous_index + 1
-            )
+            discontinuous = point_index != previous_index + 1
 
-            stroke_ended = (
-                drawing[previous_index, 2] == 1
-            )
+            stroke_ended = drawing[previous_index, 2] == 1
 
             if discontinuous or stroke_ended:
                 strokes.append(
@@ -51,9 +39,7 @@ def extract_character_strokes(
 
                 current_stroke = []
 
-        current_stroke.append(
-            drawing[point_index, :2]
-        )
+        current_stroke.append(drawing[point_index, :2])
 
         previous_index = point_index
 
@@ -86,9 +72,7 @@ def resample_stroke(
 ) -> NDArray[np.float64]:
     """Resample a stroke using arc-length interpolation."""
     if number_of_points <= 0:
-        raise ValueError(
-            "Point count must be positive"
-        )
+        raise ValueError("Point count must be positive")
 
     if len(stroke) == 1:
         return np.repeat(
@@ -102,18 +86,12 @@ def resample_stroke(
         axis=1,
     )
 
-    cumulative_lengths = np.concatenate(
-        ([0.0], np.cumsum(segment_lengths))
-    )
+    cumulative_lengths = np.concatenate(([0.0], np.cumsum(segment_lengths)))
 
     # Remove consecutive duplicate coordinate positions.
-    unique_mask = np.concatenate(
-        ([True], np.diff(cumulative_lengths) > 0)
-    )
+    unique_mask = np.concatenate(([True], np.diff(cumulative_lengths) > 0))
 
-    cumulative_lengths = cumulative_lengths[
-        unique_mask
-    ]
+    cumulative_lengths = cumulative_lengths[unique_mask]
 
     unique_coordinates = stroke[unique_mask]
 
@@ -130,18 +108,20 @@ def resample_stroke(
         number_of_points,
     )
 
-    return np.column_stack((
-        np.interp(
-            target_lengths,
-            cumulative_lengths,
-            unique_coordinates[:, 0],
-        ),
-        np.interp(
-            target_lengths,
-            cumulative_lengths,
-            unique_coordinates[:, 1],
-        ),
-    ))
+    return np.column_stack(
+        (
+            np.interp(
+                target_lengths,
+                cumulative_lengths,
+                unique_coordinates[:, 0],
+            ),
+            np.interp(
+                target_lengths,
+                cumulative_lengths,
+                unique_coordinates[:, 1],
+            ),
+        )
+    )
 
 
 def allocate_stroke_points(
@@ -153,27 +133,17 @@ def allocate_stroke_points(
         raise ValueError("No strokes supplied")
 
     minimum_counts = np.asarray(
-        [
-            1 if len(stroke) == 1 else 2
-            for stroke in strokes
-        ],
+        [1 if len(stroke) == 1 else 2 for stroke in strokes],
         dtype=np.int64,
     )
 
-    remaining_points = (
-        total_points - int(minimum_counts.sum())
-    )
+    remaining_points = total_points - int(minimum_counts.sum())
 
     if remaining_points < 0:
-        raise ValueError(
-            "Point budget cannot preserve all strokes"
-        )
+        raise ValueError("Point budget cannot preserve all strokes")
 
     lengths = np.asarray(
-        [
-            calculate_stroke_length(stroke)
-            for stroke in strokes
-        ],
+        [calculate_stroke_length(stroke) for stroke in strokes],
         dtype=np.float64,
     )
 
@@ -182,35 +152,22 @@ def allocate_stroke_points(
         allocation[-1] += remaining_points
         return allocation
 
-    fractional_allocation = (
-        remaining_points * lengths / lengths.sum()
-    )
+    fractional_allocation = remaining_points * lengths / lengths.sum()
 
-    additional_counts = np.floor(
-        fractional_allocation
-    ).astype(np.int64)
+    additional_counts = np.floor(fractional_allocation).astype(np.int64)
 
-    unallocated_points = (
-        remaining_points
-        - int(additional_counts.sum())
-    )
+    unallocated_points = remaining_points - int(additional_counts.sum())
 
-    fractional_remainders = (
-        fractional_allocation - additional_counts
-    )
+    fractional_remainders = fractional_allocation - additional_counts
 
     allocation_order = np.argsort(
         -fractional_remainders,
         kind="stable",
     )
 
-    additional_counts[
-        allocation_order[:unallocated_points]
-    ] += 1
+    additional_counts[allocation_order[:unallocated_points]] += 1
 
-    allocation = (
-        minimum_counts + additional_counts
-    )
+    allocation = minimum_counts + additional_counts
 
     assert int(allocation.sum()) == total_points
 
@@ -239,9 +196,7 @@ def prepare_character_trajectory(
     )
 
     if not np.isfinite(coordinates).all():
-        raise ValueError(
-            "Nonfinite character coordinates"
-        )
+        raise ValueError("Nonfinite character coordinates")
 
     minimum = coordinates.min(axis=0)
     maximum = coordinates.max(axis=0)
@@ -251,9 +206,7 @@ def prepare_character_trajectory(
     scale = float(extent.max())
 
     if scale <= 0:
-        raise ValueError(
-            "Character has no spatial extent"
-        )
+        raise ValueError("Character has no spatial extent")
 
     center = (minimum + maximum) / 2
 
@@ -264,13 +217,8 @@ def prepare_character_trajectory(
 
     features = []
 
-    for stroke, point_count in zip(
-        strokes,
-        allocations,
-    ):
-        normalized_stroke = (
-            2.0 * (stroke - center) / scale
-        )
+    for stroke, point_count in zip(strokes, allocations, strict=True):
+        normalized_stroke = 2.0 * (stroke - center) / scale
 
         resampled = resample_stroke(
             normalized_stroke,

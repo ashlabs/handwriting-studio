@@ -22,6 +22,7 @@ from handwriting_studio.rendering_configuration import (
     RenderingConfiguration,
 )
 
+DEFAULT_RENDERING_CONFIGURATION = RenderingConfiguration()
 
 LABEL_HEIGHT = 24.0
 
@@ -42,43 +43,30 @@ def calculate_canvas_strokes(
 
     extent = maximum - minimum
 
-    available_width = (
-        configuration.canvas_width
-        - 2 * configuration.margin
-    )
+    available_width = configuration.canvas_width - 2 * configuration.margin
 
     available_height = (
-        configuration.canvas_height
-        - 2 * configuration.margin
-        - LABEL_HEIGHT
+        configuration.canvas_height - 2 * configuration.margin - LABEL_HEIGHT
     )
 
     scale_candidates = []
 
     if extent[0] > 0:
-        scale_candidates.append(
-            available_width / extent[0]
-        )
+        scale_candidates.append(available_width / extent[0])
 
     if extent[1] > 0:
-        scale_candidates.append(
-            available_height / extent[1]
-        )
+        scale_candidates.append(available_height / extent[1])
 
-    scale = (
-        min(scale_candidates)
-        if scale_candidates
-        else 1.0
-    )
+    scale = min(scale_candidates) if scale_candidates else 1.0
 
     scaled_extent = extent * scale
 
-    offset = np.array([
-        configuration.margin
-        + (available_width - scaled_extent[0]) / 2,
-        configuration.margin
-        + (available_height - scaled_extent[1]) / 2,
-    ])
+    offset = np.array(
+        [
+            configuration.margin + (available_width - scaled_extent[0]) / 2,
+            configuration.margin + (available_height - scaled_extent[1]) / 2,
+        ]
+    )
 
     return tuple(
         (stroke - minimum) * scale + offset
@@ -98,9 +86,7 @@ def generation_label(
 
 def render_svg(
     handwriting: ReconstructedHandwriting,
-    configuration: RenderingConfiguration = (
-        RenderingConfiguration()
-    ),
+    configuration: RenderingConfiguration = DEFAULT_RENDERING_CONFIGURATION,
 ) -> str:
     """Render generated handwriting as a standalone SVG document."""
     width = configuration.canvas_width
@@ -125,9 +111,7 @@ def render_svg(
     ElementTree.SubElement(
         root,
         "desc",
-    ).text = (
-        f"Requested text: {handwriting.text}"
-    )
+    ).text = f"Requested text: {handwriting.text}"
 
     ElementTree.SubElement(
         root,
@@ -155,10 +139,7 @@ def render_svg(
         handwriting,
         configuration,
     ):
-        if (
-            len(stroke) == 1
-            or np.all(stroke == stroke[0])
-        ):
+        if len(stroke) == 1 or np.all(stroke == stroke[0]):
             ElementTree.SubElement(
                 group,
                 "circle",
@@ -173,14 +154,9 @@ def render_svg(
 
             continue
 
-        path_commands = [
-            f"M {stroke[0, 0]:.6f} {stroke[0, 1]:.6f}"
-        ]
+        path_commands = [f"M {stroke[0, 0]:.6f} {stroke[0, 1]:.6f}"]
 
-        path_commands.extend(
-            f"L {point[0]:.6f} {point[1]:.6f}"
-            for point in stroke[1:]
-        )
+        path_commands.extend(f"L {point[0]:.6f} {point[1]:.6f}" for point in stroke[1:])
 
         ElementTree.SubElement(
             group,
@@ -212,9 +188,7 @@ def render_svg(
 
 def render_png(
     handwriting: ReconstructedHandwriting,
-    configuration: RenderingConfiguration = (
-        RenderingConfiguration()
-    ),
+    configuration: RenderingConfiguration = DEFAULT_RENDERING_CONFIGURATION,
 ) -> bytes:
     """Render generated handwriting as PNG image bytes."""
     width = configuration.canvas_width
@@ -238,18 +212,13 @@ def render_png(
     axes.set_aspect("equal")
     axes.set_axis_off()
 
-    stroke_width_points = (
-        configuration.stroke_width * 72 / dpi
-    )
+    stroke_width_points = configuration.stroke_width * 72 / dpi
 
     for stroke in calculate_canvas_strokes(
         handwriting,
         configuration,
     ):
-        if (
-            len(stroke) == 1
-            or np.all(stroke == stroke[0])
-        ):
+        if len(stroke) == 1 or np.all(stroke == stroke[0]):
             axes.plot(
                 stroke[0, 0],
                 stroke[0, 1],
@@ -293,17 +262,13 @@ def render_png(
 def export_handwriting(
     handwriting: ReconstructedHandwriting,
     destination: Path,
-    configuration: RenderingConfiguration = (
-        RenderingConfiguration()
-    ),
+    configuration: RenderingConfiguration = DEFAULT_RENDERING_CONFIGURATION,
 ) -> None:
     """Export generated handwriting in the requested file format."""
     suffix = destination.suffix.lower()
 
     if suffix not in (".svg", ".png"):
-        raise ValueError(
-            "Handwriting export must use SVG or PNG format"
-        )
+        raise ValueError("Handwriting export must use SVG or PNG format")
 
     destination.parent.mkdir(
         parents=True,
@@ -317,6 +282,4 @@ def export_handwriting(
         )
 
     else:
-        destination.write_bytes(
-            render_png(handwriting, configuration)
-        )
+        destination.write_bytes(render_png(handwriting, configuration))

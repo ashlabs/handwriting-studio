@@ -1,4 +1,3 @@
-
 """Inference utilities for the trained character trajectory CVAE."""
 
 import math
@@ -39,9 +38,7 @@ class CharacterGenerationConfiguration:
             raise ValueError("Variation scale must be finite")
 
         if not 0.0 <= self.variation_scale <= 2.0:
-            raise ValueError(
-                "Variation scale must be between 0 and 2"
-            )
+            raise ValueError("Variation scale must be between 0 and 2")
 
         if not 0.0 < self.stroke_end_threshold < 1.0:
             raise ValueError("Invalid stroke threshold")
@@ -90,9 +87,7 @@ class CharacterVAEGenerator:
             weights_only=True,
         )
 
-        if checkpoint["architecture"] != (
-            "character_trajectory_cvae"
-        ):
+        if checkpoint["architecture"] != ("character_trajectory_cvae"):
             raise ValueError("Incompatible model architecture")
 
         if statistics["checkpoint_sha256"] != (
@@ -101,19 +96,15 @@ class CharacterVAEGenerator:
             raise ValueError("Checkpoint fingerprint mismatch")
 
         if (
-            checkpoint["supported_characters"]
-            != SUPPORTED_CHARACTERS
-            or statistics["supported_characters"]
-            != SUPPORTED_CHARACTERS
+            checkpoint["supported_characters"] != SUPPORTED_CHARACTERS
+            or statistics["supported_characters"] != SUPPORTED_CHARACTERS
         ):
             raise ValueError("Character vocabulary mismatch")
 
         self.checkpoint_epoch = checkpoint["completed_epochs"]
 
         self.model = CharacterTrajectoryVAE(
-            CharacterVAEConfiguration(
-                **checkpoint["model_configuration"]
-            )
+            CharacterVAEConfiguration(**checkpoint["model_configuration"])
         ).to(self.device)
 
         self.model.load_state_dict(
@@ -124,15 +115,11 @@ class CharacterVAEGenerator:
         self.model.eval()
 
         self.means = statistics["means"].float()
-        self.cholesky_factors = (
-            statistics["cholesky_factors"].float()
-        )
+        self.cholesky_factors = statistics["cholesky_factors"].float()
 
         number_of_classes = len(SUPPORTED_CHARACTERS)
 
-        latent_dimension = (
-            self.model.configuration.latent_dimension
-        )
+        latent_dimension = self.model.configuration.latent_dimension
 
         if self.means.shape != (
             number_of_classes,
@@ -154,8 +141,7 @@ class CharacterVAEGenerator:
             raise ValueError("Nonfinite latent statistics")
 
         if not all(
-            torch.isfinite(parameter).all()
-            for parameter in self.model.parameters()
+            torch.isfinite(parameter).all() for parameter in self.model.parameters()
         ):
             raise ValueError("Nonfinite model parameters")
 
@@ -169,18 +155,12 @@ class CharacterVAEGenerator:
             raise ValueError("Input text must not be empty")
 
         if len(text) > 120:
-            raise ValueError(
-                "Input text must not exceed 120 characters"
-            )
+            raise ValueError("Input text must not exceed 120 characters")
 
-        unsupported = sorted(
-            set(text) - set(SUPPORTED_CHARACTERS + " ")
-        )
+        unsupported = sorted(set(text) - set(SUPPORTED_CHARACTERS + " "))
 
         if unsupported:
-            raise ValueError(
-                f"Unsupported characters: {unsupported!r}"
-            )
+            raise ValueError(f"Unsupported characters: {unsupported!r}")
 
     @torch.no_grad()
     def generate(
@@ -193,23 +173,15 @@ class CharacterVAEGenerator:
         """Generate an independent trajectory for each nonspace character."""
         self.validate_text(text)
 
-        characters = [
-            character
-            for character in text
-            if character != " "
-        ]
+        characters = [character for character in text if character != " "]
 
         labels = torch.tensor(
-            [
-                SUPPORTED_CHARACTERS.index(character)
-                for character in characters
-            ],
+            [SUPPORTED_CHARACTERS.index(character) for character in characters],
             dtype=torch.int64,
         )
 
-        random_generator = (
-            torch.Generator(device="cpu")
-            .manual_seed(configuration.random_seed)
+        random_generator = torch.Generator(device="cpu").manual_seed(
+            configuration.random_seed
         )
 
         noise = torch.randn(
@@ -225,14 +197,10 @@ class CharacterVAEGenerator:
             ).squeeze(-1)
 
             latent_vectors = (
-                self.means[labels]
-                + configuration.variation_scale
-                * transformed_noise
+                self.means[labels] + configuration.variation_scale * transformed_noise
             )
         else:
-            latent_vectors = (
-                configuration.variation_scale * noise
-            )
+            latent_vectors = configuration.variation_scale * noise
 
         prediction = self.model.decode(
             latent_vectors.to(self.device),
@@ -243,21 +211,18 @@ class CharacterVAEGenerator:
             torch.isfinite(prediction.coordinates).all()
             and torch.isfinite(prediction.stroke_end_logits).all()
         ):
-            raise FloatingPointError(
-                "Nonfinite generated trajectory"
-            )
+            raise FloatingPointError("Nonfinite generated trajectory")
 
-        coordinates = (
-            prediction.coordinates
-            .cpu()
-            .numpy()
-            .astype(np.float64)
-        )
+        coordinates = prediction.coordinates.cpu().numpy().astype(np.float64)
 
         stroke_endings = (
-            prediction.stroke_end_logits.sigmoid()
-            >= configuration.stroke_end_threshold
-        ).cpu().numpy()
+            (
+                prediction.stroke_end_logits.sigmoid()
+                >= configuration.stroke_end_threshold
+            )
+            .cpu()
+            .numpy()
+        )
 
         # Terminate every character independently.
         stroke_endings[:, -1] = True

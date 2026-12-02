@@ -1,4 +1,3 @@
-
 """Evaluate the frozen AI Handwriting Studio release.
 
 Generate automated quality metrics and randomized human-review
@@ -8,7 +7,6 @@ artifacts without modifying trained model parameters.
 import hashlib
 import json
 import time
-from collections import Counter
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -17,6 +15,9 @@ import numpy as np
 from handwriting_studio.character_vae_inference import (
     CharacterGenerationConfiguration,
     CharacterVAEGenerator,
+)
+from handwriting_studio.file_integrity import (
+    calculate_file_fingerprint,
 )
 from handwriting_studio.handwriting_composition import (
     CompositionConfiguration,
@@ -29,45 +30,25 @@ from handwriting_studio.handwriting_renderer import (
 from handwriting_studio.rendering_configuration import (
     RenderingConfiguration,
 )
-from handwriting_studio.file_integrity import (
-    calculate_file_fingerprint,
-)
 
+RELEASE_PATH = Path("configs/character_vae_release.json")
 
-RELEASE_PATH = Path(
-    "configs/character_vae_release.json"
-)
+PROMPTS_PATH = Path("configs/final_evaluation_prompts.json")
 
-PROMPTS_PATH = Path(
-    "configs/final_evaluation_prompts.json"
-)
+FINGERPRINT_PATH = Path("reports/final_evaluation/artifact_sha256.txt")
 
-FINGERPRINT_PATH = Path(
-    "reports/final_evaluation/artifact_sha256.txt"
-)
+REPORT_DIRECTORY = Path("reports/final_evaluation")
 
-REPORT_DIRECTORY = Path(
-    "reports/final_evaluation"
-)
+OUTPUT_DIRECTORY = Path("outputs/final_evaluation")
 
-OUTPUT_DIRECTORY = Path(
-    "outputs/final_evaluation"
-)
+TRAINING_CACHE = Path("data/processed/character_local/training.npz")
 
-TRAINING_CACHE = Path(
-    "data/processed/character_local/training.npz"
-)
-
-DATA_REPORT_PATH = Path(
-    "reports/character_local_data/summary.json"
-)
+DATA_REPORT_PATH = Path("reports/character_local_data/summary.json")
 
 
 def load_json(path: Path) -> dict:
     """Load a structured JSON document."""
-    return json.loads(
-        path.read_text(encoding="utf-8")
-    )
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def write_json(path: Path, content) -> None:
@@ -82,7 +63,8 @@ def write_json(path: Path, content) -> None:
             content,
             indent=2,
             allow_nan=False,
-        ) + "\n",
+        )
+        + "\n",
         encoding="utf-8",
     )
 
@@ -91,17 +73,13 @@ def verify_release_artifacts() -> None:
     """Verify fingerprints of the frozen release artifacts."""
     verified = set()
 
-    for line in FINGERPRINT_PATH.read_text(
-        encoding="utf-8"
-    ).splitlines():
+    for line in FINGERPRINT_PATH.read_text(encoding="utf-8").splitlines():
         fingerprint, filename = line.split(maxsplit=1)
 
         path = Path(filename.strip())
 
         if calculate_file_fingerprint(path) != fingerprint:
-            raise ValueError(
-                f"Release artifact changed: {path}"
-            )
+            raise ValueError(f"Release artifact changed: {path}")
 
         verified.add(path)
 
@@ -116,9 +94,7 @@ def verify_release_artifacts() -> None:
     }
 
     if verified != expected:
-        raise ValueError(
-            "Unexpected release fingerprint manifest"
-        )
+        raise ValueError("Unexpected release fingerprint manifest")
 
 
 def verify_unseen_prompts(
@@ -129,27 +105,23 @@ def verify_unseen_prompts(
 
     for partition in ("training", "validation"):
         manifest = json.loads(
-            Path(
-                f"data/processed/partitions/{partition}.json"
-            ).read_text(encoding="utf-8")
+            Path(f"data/processed/partitions/{partition}.json").read_text(
+                encoding="utf-8"
+            )
         )
 
         source_texts.update(
-            " ".join(record["text"].casefold().split())
-            for record in manifest
+            " ".join(record["text"].casefold().split()) for record in manifest
         )
 
     matches = [
         prompt
         for prompt in prompts
-        if " ".join(prompt.casefold().split())
-        in source_texts
+        if " ".join(prompt.casefold().split()) in source_texts
     ]
 
     if matches:
-        raise ValueError(
-            f"Evaluation prompts overlap source text: {matches}"
-        )
+        raise ValueError(f"Evaluation prompts overlap source text: {matches}")
 
     return {
         "prompt_count": len(prompts),
@@ -171,25 +143,17 @@ def trajectory_fingerprint(
         )
     ).astype(np.float32)
 
-    return hashlib.sha256(
-        trajectory.tobytes(order="C")
-    ).hexdigest()
+    return hashlib.sha256(trajectory.tobytes(order="C")).hexdigest()
 
 
 def load_training_fingerprints() -> list[set[str]]:
     """Fingerprint normalized training trajectories by character."""
     report = load_json(DATA_REPORT_PATH)
 
-    expected_fingerprint = report[
-        "partitions"
-    ]["training"]["cache_sha256"]
+    expected_fingerprint = report["partitions"]["training"]["cache_sha256"]
 
-    if calculate_file_fingerprint(
-        TRAINING_CACHE
-    ) != expected_fingerprint:
-        raise ValueError(
-            "Training cache fingerprint mismatch"
-        )
+    if calculate_file_fingerprint(TRAINING_CACHE) != expected_fingerprint:
+        raise ValueError("Training cache fingerprint mismatch")
 
     with np.load(
         TRAINING_CACHE,
@@ -198,14 +162,9 @@ def load_training_fingerprints() -> list[set[str]]:
         trajectories = cache["trajectories"]
         labels = cache["character_labels"]
 
-    fingerprints = [
-        set() for _ in range(62)
-    ]
+    fingerprints = [set() for _ in range(62)]
 
-    for trajectory, label in zip(
-        trajectories,
-        labels,
-    ):
+    for trajectory, label in zip(trajectories, labels, strict=True):
         fingerprint = trajectory_fingerprint(
             trajectory[:, :2],
             trajectory[:, 2],
@@ -229,21 +188,19 @@ def validate_character(character) -> None:
 
     assert character.stroke_endings.dtype == np.bool_
 
-    assert np.isfinite(
-        character.coordinates
-    ).all()
+    assert np.isfinite(character.coordinates).all()
 
-    assert (
-        np.abs(character.coordinates).max()
-        <= 1.000001
-    )
+    assert np.abs(character.coordinates).max() <= 1.000001
 
     assert character.stroke_endings[-1]
 
-    assert np.ptp(
-        character.coordinates,
-        axis=0,
-    ).max() > 0
+    assert (
+        np.ptp(
+            character.coordinates,
+            axis=0,
+        ).max()
+        > 0
+    )
 
 
 def compare_training_trajectory(
@@ -252,9 +209,7 @@ def compare_training_trajectory(
     fingerprints: list[set[str]],
 ) -> bool:
     """Check for exact reproduction of a training trajectory."""
-    label = supported_characters.index(
-        character.character
-    )
+    label = supported_characters.index(character.character)
 
     fingerprint = trajectory_fingerprint(
         character.coordinates,
@@ -272,9 +227,7 @@ def create_generation_configuration(
     settings = dict(release["generation"])
     settings["random_seed"] = seed
 
-    return CharacterGenerationConfiguration(
-        **settings
-    )
+    return CharacterGenerationConfiguration(**settings)
 
 
 def evaluate_characters(
@@ -289,14 +242,10 @@ def evaluate_characters(
     records = []
     review_samples = []
 
-    for seed in evaluation[
-        "character_evaluation_seeds"
-    ]:
-        configuration = (
-            create_generation_configuration(
-                release,
-                seed,
-            )
+    for seed in evaluation["character_evaluation_seeds"]:
+        configuration = create_generation_configuration(
+            release,
+            seed,
         )
 
         characters = generator.generate(
@@ -313,24 +262,24 @@ def evaluate_characters(
                 fingerprints,
             )
 
-            records.append({
-                "character": character.character,
-                "seed": seed,
-                "point_count": len(
-                    character.coordinates
-                ),
-                "stroke_count": int(
-                    character.stroke_endings.sum()
-                ),
-                "exact_training_match": exact_match,
-            })
+            records.append(
+                {
+                    "character": character.character,
+                    "seed": seed,
+                    "point_count": len(character.coordinates),
+                    "stroke_count": int(character.stroke_endings.sum()),
+                    "exact_training_match": exact_match,
+                }
+            )
 
-            review_samples.append({
-                "expected_text": character.character,
-                "coordinates": character.coordinates,
-                "stroke_endings": character.stroke_endings,
-                "seed": seed,
-            })
+            review_samples.append(
+                {
+                    "expected_text": character.character,
+                    "coordinates": character.coordinates,
+                    "stroke_endings": character.stroke_endings,
+                    "seed": seed,
+                }
+            )
 
     return records, review_samples
 
@@ -344,26 +293,18 @@ def evaluate_text(
     """Generate unseen phrases and validate exported artifacts."""
     supported = release["supported_characters"]
 
-    composition = CompositionConfiguration(
-        **release["composition"]
-    )
+    composition = CompositionConfiguration(**release["composition"])
 
-    rendering = RenderingConfiguration(
-        **release["rendering"]
-    )
+    rendering = RenderingConfiguration(**release["rendering"])
 
     records = []
     review_samples = []
 
     for prompt in evaluation["text_prompts"]:
-        for seed in evaluation[
-            "text_evaluation_seeds"
-        ]:
-            configuration = (
-                create_generation_configuration(
-                    release,
-                    seed,
-                )
+        for seed in evaluation["text_evaluation_seeds"]:
+            configuration = create_generation_configuration(
+                release,
+                seed,
             )
 
             start_time = time.perf_counter()
@@ -379,28 +320,19 @@ def evaluate_text(
                 composition,
             )
 
-            generation_seconds = (
-                time.perf_counter() - start_time
-            )
+            generation_seconds = time.perf_counter() - start_time
 
             expected_characters = [
-                character
-                for character in prompt
-                if character != " "
+                character for character in prompt if character != " "
             ]
 
             assert [
-                character.character
-                for character in characters
+                character.character for character in characters
             ] == expected_characters
 
-            assert handwriting.number_of_points == (
-                len(expected_characters) * 48
-            )
+            assert handwriting.number_of_points == (len(expected_characters) * 48)
 
-            assert np.isfinite(
-                handwriting.coordinates
-            ).all()
+            assert np.isfinite(handwriting.coordinates).all()
 
             assert handwriting.completed
 
@@ -417,28 +349,18 @@ def evaluate_text(
                     )
                 )
 
-            sample_id = (
-                f"text_{len(records) + 1:03d}"
-            )
+            sample_id = f"text_{len(records) + 1:03d}"
 
-            destination = (
-                OUTPUT_DIRECTORY
-                / "generated_text"
-                / sample_id
-            )
+            destination = OUTPUT_DIRECTORY / "generated_text" / sample_id
 
             destination.mkdir(
                 parents=True,
                 exist_ok=True,
             )
 
-            png_path = (
-                destination / "handwriting.png"
-            )
+            png_path = destination / "handwriting.png"
 
-            svg_path = (
-                destination / "handwriting.svg"
-            )
+            svg_path = destination / "handwriting.svg"
 
             png_content = render_png(
                 handwriting,
@@ -450,14 +372,9 @@ def evaluate_text(
                 rendering,
             )
 
-            assert png_content.startswith(
-                b"\x89PNG\r\n\x1a\n"
-            )
+            assert png_content.startswith(b"\x89PNG\r\n\x1a\n")
 
-            assert (
-                "AI-generated handwriting"
-                in svg_content
-            )
+            assert "AI-generated handwriting" in svg_content
 
             png_path.write_bytes(png_content)
 
@@ -466,24 +383,28 @@ def evaluate_text(
                 encoding="utf-8",
             )
 
-            records.append({
-                "sample_id": sample_id,
-                "text": prompt,
-                "seed": seed,
-                "character_count": len(characters),
-                "point_count": handwriting.number_of_points,
-                "stroke_count": handwriting.number_of_strokes,
-                "generation_seconds": generation_seconds,
-                "exact_training_matches": exact_matches,
-                "png_export": True,
-                "svg_export": True,
-            })
+            records.append(
+                {
+                    "sample_id": sample_id,
+                    "text": prompt,
+                    "seed": seed,
+                    "character_count": len(characters),
+                    "point_count": handwriting.number_of_points,
+                    "stroke_count": handwriting.number_of_strokes,
+                    "generation_seconds": generation_seconds,
+                    "exact_training_matches": exact_matches,
+                    "png_export": True,
+                    "svg_export": True,
+                }
+            )
 
-            review_samples.append({
-                "expected_text": prompt,
-                "seed": seed,
-                "image_path": png_path,
-            })
+            review_samples.append(
+                {
+                    "expected_text": prompt,
+                    "seed": seed,
+                    "image_path": png_path,
+                }
+            )
 
     return records, review_samples
 
@@ -496,23 +417,17 @@ def evaluate_reproducibility(
     """Measure repeated generation and different-seed variation."""
     records = []
 
-    composition = CompositionConfiguration(
-        **release["composition"]
-    )
+    composition = CompositionConfiguration(**release["composition"])
 
     for prompt in prompts[:10]:
-        first_configuration = (
-            create_generation_configuration(
-                release,
-                104729,
-            )
+        first_configuration = create_generation_configuration(
+            release,
+            104729,
         )
 
-        second_configuration = (
-            create_generation_configuration(
-                release,
-                130363,
-            )
+        second_configuration = create_generation_configuration(
+            release,
+            130363,
         )
 
         first = compose_handwriting(
@@ -542,15 +457,12 @@ def evaluate_reproducibility(
             composition,
         )
 
-        same_seed_equal = (
-            np.array_equal(
-                first.coordinates,
-                repeated.coordinates,
-            )
-            and np.array_equal(
-                first.stroke_endings,
-                repeated.stroke_endings,
-            )
+        same_seed_equal = np.array_equal(
+            first.coordinates,
+            repeated.coordinates,
+        ) and np.array_equal(
+            first.stroke_endings,
+            repeated.stroke_endings,
         )
 
         different_seed_distinct = not (
@@ -564,11 +476,13 @@ def evaluate_reproducibility(
             )
         )
 
-        records.append({
-            "text": prompt,
-            "same_seed_exact_match": same_seed_equal,
-            "different_seed_distinct": different_seed_distinct,
-        })
+        records.append(
+            {
+                "text": prompt,
+                "same_seed_exact_match": same_seed_equal,
+                "different_seed_distinct": different_seed_distinct,
+            }
+        )
 
     return records
 
@@ -578,22 +492,16 @@ def create_character_review(
     random_seed: int,
 ) -> list[dict]:
     """Create randomized character sheets without expected labels."""
-    destination = (
-        OUTPUT_DIRECTORY / "blind_character_review"
-    )
+    destination = OUTPUT_DIRECTORY / "blind_character_review"
 
     destination.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    random_generator = np.random.default_rng(
-        random_seed
-    )
+    random_generator = np.random.default_rng(random_seed)
 
-    order = random_generator.permutation(
-        len(samples)
-    )
+    order = random_generator.permutation(len(samples))
 
     answer_key = []
 
@@ -612,16 +520,12 @@ def create_character_review(
         for axis in axes.flat:
             axis.axis("off")
 
-        selected = order[
-            start:start + samples_per_page
-        ]
+        selected = order[start : start + samples_per_page]
 
         for index, sample_index in enumerate(selected):
             sample = samples[int(sample_index)]
 
-            review_id = (
-                f"C{start + index + 1:03d}"
-            )
+            review_id = f"C{start + index + 1:03d}"
 
             axis = axes.flat[index]
 
@@ -630,21 +534,15 @@ def create_character_review(
 
             stroke_start = 0
 
-            for end in np.flatnonzero(
-                stroke_endings
-            ):
-                stroke = coordinates[
-                    stroke_start:end + 1
-                ]
+            for end in np.flatnonzero(stroke_endings):
+                stroke = coordinates[stroke_start : end + 1]
 
                 axis.plot(
                     stroke[:, 0],
                     stroke[:, 1],
                     color="navy",
                     linewidth=1.7,
-                    marker="."
-                    if len(stroke) == 1
-                    else None,
+                    marker="." if len(stroke) == 1 else None,
                 )
 
                 stroke_start = end + 1
@@ -658,17 +556,18 @@ def create_character_review(
                 fontsize=10,
             )
 
-            answer_key.append({
-                "review_id": review_id,
-                "expected_text": sample["expected_text"],
-                "seed": sample["seed"],
-            })
+            answer_key.append(
+                {
+                    "review_id": review_id,
+                    "expected_text": sample["expected_text"],
+                    "seed": sample["seed"],
+                }
+            )
 
         figure.tight_layout()
 
         figure.savefig(
-            destination
-            / f"review_{page:02d}.png",
+            destination / f"review_{page:02d}.png",
             dpi=150,
             bbox_inches="tight",
         )
@@ -683,22 +582,16 @@ def create_text_review(
     random_seed: int,
 ) -> list[dict]:
     """Create randomized text samples without reference labels."""
-    destination = (
-        OUTPUT_DIRECTORY / "blind_text_review"
-    )
+    destination = OUTPUT_DIRECTORY / "blind_text_review"
 
     destination.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    random_generator = np.random.default_rng(
-        random_seed
-    )
+    random_generator = np.random.default_rng(random_seed)
 
-    order = random_generator.permutation(
-        len(samples)
-    )
+    order = random_generator.permutation(len(samples))
 
     answer_key = []
 
@@ -710,17 +603,17 @@ def create_text_review(
 
         review_id = f"T{index:03d}"
 
-        (
-            destination / f"{review_id}.png"
-        ).write_bytes(
+        (destination / f"{review_id}.png").write_bytes(
             sample["image_path"].read_bytes()
         )
 
-        answer_key.append({
-            "review_id": review_id,
-            "expected_text": sample["expected_text"],
-            "seed": sample["seed"],
-        })
+        answer_key.append(
+            {
+                "review_id": review_id,
+                "expected_text": sample["expected_text"],
+                "seed": sample["seed"],
+            }
+        )
 
     return answer_key
 
@@ -734,33 +627,23 @@ def main() -> None:
 
     verify_release_artifacts()
 
-    unseen = verify_unseen_prompts(
-        evaluation["text_prompts"]
-    )
+    unseen = verify_unseen_prompts(evaluation["text_prompts"])
 
     generator = CharacterVAEGenerator(
-        checkpoint_path=Path(
-            release["checkpoint_path"]
-        ),
-        statistics_path=Path(
-            release["latent_statistics_path"]
-        ),
+        checkpoint_path=Path(release["checkpoint_path"]),
+        statistics_path=Path(release["latent_statistics_path"]),
         device="mps",
     )
 
-    assert generator.checkpoint_epoch == (
-        release["checkpoint_epoch"]
-    )
+    assert generator.checkpoint_epoch == (release["checkpoint_epoch"])
 
     fingerprints = load_training_fingerprints()
 
-    character_records, character_samples = (
-        evaluate_characters(
-            generator,
-            release,
-            evaluation,
-            fingerprints,
-        )
+    character_records, character_samples = evaluate_characters(
+        generator,
+        release,
+        evaluation,
+        fingerprints,
     )
 
     text_records, text_samples = evaluate_text(
@@ -817,44 +700,29 @@ def main() -> None:
     )
 
     character_matches = sum(
-        record["exact_training_match"]
-        for record in character_records
+        record["exact_training_match"] for record in character_records
     )
 
-    text_matches = sum(
-        record["exact_training_matches"]
-        for record in text_records
-    )
+    text_matches = sum(record["exact_training_matches"] for record in text_records)
 
     generated_text_characters = sum(
-        record["character_count"]
-        for record in text_records
+        record["character_count"] for record in text_records
     )
 
     summary = {
         "release_version": release["release_version"],
         "checkpoint_epoch": generator.checkpoint_epoch,
-        "release_configuration_sha256": (
-            calculate_file_fingerprint(RELEASE_PATH)
-        ),
-        "evaluation_prompts_sha256": (
-            calculate_file_fingerprint(PROMPTS_PATH)
-        ),
+        "release_configuration_sha256": (calculate_file_fingerprint(RELEASE_PATH)),
+        "evaluation_prompts_sha256": (calculate_file_fingerprint(PROMPTS_PATH)),
         "unseen_prompt_verification": unseen,
         "character_evaluation": {
             "generated_samples": len(character_records),
             "character_classes": len(
-                set(
-                    record["character"]
-                    for record in character_records
-                )
+                {record["character"] for record in character_records}
             ),
             "valid_trajectories": len(character_records),
             "mean_stroke_count": float(
-                np.mean([
-                    record["stroke_count"]
-                    for record in character_records
-                ])
+                np.mean([record["stroke_count"] for record in character_records])
             ),
             "exact_training_matches": character_matches,
             "blind_readability_status": "pending",
@@ -864,14 +732,10 @@ def main() -> None:
             "generated_characters": generated_text_characters,
             "valid_trajectories": len(text_records),
             "mean_generation_seconds": float(
-                np.mean([
-                    record["generation_seconds"]
-                    for record in text_records
-                ])
+                np.mean([record["generation_seconds"] for record in text_records])
             ),
             "maximum_generation_seconds": max(
-                record["generation_seconds"]
-                for record in text_records
+                record["generation_seconds"] for record in text_records
             ),
             "png_exports": len(text_records),
             "svg_exports": len(text_records),
@@ -880,26 +744,18 @@ def main() -> None:
         },
         "training_reproduction": {
             "character_trajectories_compared": (
-                len(character_records)
-                + generated_text_characters
+                len(character_records) + generated_text_characters
             ),
-            "exact_matches": (
-                character_matches + text_matches
-            ),
-            "comparison": (
-                "exact_float32_local_coordinates"
-                "_and_stroke_endings"
-            ),
+            "exact_matches": (character_matches + text_matches),
+            "comparison": ("exact_float32_local_coordinates_and_stroke_endings"),
         },
         "reproducibility": {
             "evaluated_prompts": len(reproducibility),
             "same_seed_matches": sum(
-                record["same_seed_exact_match"]
-                for record in reproducibility
+                record["same_seed_exact_match"] for record in reproducibility
             ),
             "different_seed_distinct": sum(
-                record["different_seed_distinct"]
-                for record in reproducibility
+                record["different_seed_distinct"] for record in reproducibility
             ),
         },
         "human_review_status": "pending",

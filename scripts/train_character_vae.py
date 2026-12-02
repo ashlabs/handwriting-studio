@@ -1,4 +1,3 @@
-
 """Train and evaluate the character-conditioned trajectory VAE."""
 
 import argparse
@@ -28,34 +27,25 @@ from handwriting_studio.character_trajectory_vae import (
 from handwriting_studio.character_vae_loss import (
     calculate_character_vae_loss,
 )
-from handwriting_studio.file_integrity import (
-    calculate_file_fingerprint,
-)
 from handwriting_studio.checkpoint_management import (
     atomic_save,
     capture_random_states,
     restore_random_states,
 )
-
-
-CONFIGURATION_PATH = Path(
-    "configs/training_character_vae.json"
+from handwriting_studio.file_integrity import (
+    calculate_file_fingerprint,
 )
 
-DATA_DIRECTORY = Path(
-    "data/processed/character_local"
-)
+CONFIGURATION_PATH = Path("configs/training_character_vae.json")
 
-DATA_REPORT_PATH = Path(
-    "reports/character_local_data/summary.json"
-)
+DATA_DIRECTORY = Path("data/processed/character_local")
+
+DATA_REPORT_PATH = Path("reports/character_local_data/summary.json")
 
 
 def load_json(path: Path) -> dict:
     """Load a local JSON configuration or report."""
-    return json.loads(
-        path.read_text(encoding="utf-8")
-    )
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def write_json(
@@ -75,7 +65,8 @@ def write_json(
             content,
             indent=2,
             allow_nan=False,
-        ) + "\n",
+        )
+        + "\n",
         encoding="utf-8",
     )
 
@@ -99,12 +90,8 @@ def load_character_dataset(
     """Load a verified character trajectory dataset."""
     cache_path = DATA_DIRECTORY / f"{partition}.npz"
 
-    if calculate_file_fingerprint(cache_path) != (
-        metadata["cache_sha256"]
-    ):
-        raise ValueError(
-            f"Cache fingerprint mismatch: {partition}"
-        )
+    if calculate_file_fingerprint(cache_path) != (metadata["cache_sha256"]):
+        raise ValueError(f"Cache fingerprint mismatch: {partition}")
 
     with np.load(
         cache_path,
@@ -120,37 +107,22 @@ def load_character_dataset(
     )
 
     if trajectories.shape != expected_shape:
-        raise ValueError(
-            "Unexpected trajectory shape"
-        )
+        raise ValueError("Unexpected trajectory shape")
 
     if trajectories.dtype != np.float32:
-        raise ValueError(
-            "Unexpected trajectory data type"
-        )
+        raise ValueError("Unexpected trajectory data type")
 
     if labels.dtype != np.int64:
-        raise ValueError(
-            "Unexpected label data type"
-        )
+        raise ValueError("Unexpected label data type")
 
     if labels.shape != (len(trajectories),):
-        raise ValueError(
-            "Unexpected label shape"
-        )
+        raise ValueError("Unexpected label shape")
 
     if not np.isfinite(trajectories).all():
-        raise ValueError(
-            "Nonfinite trajectory features"
-        )
+        raise ValueError("Nonfinite trajectory features")
 
-    if (
-        labels.min() < 0
-        or labels.max() >= len(SUPPORTED_CHARACTERS)
-    ):
-        raise ValueError(
-            "Invalid character labels"
-        )
+    if labels.min() < 0 or labels.max() >= len(SUPPORTED_CHARACTERS):
+        raise ValueError("Invalid character labels")
 
     return TensorDataset(
         torch.from_numpy(trajectories),
@@ -173,13 +145,9 @@ def create_training_loader(
     )
 
     if torch.any(class_counts == 0):
-        raise ValueError(
-            "Training dataset has missing classes"
-        )
+        raise ValueError("Training dataset has missing classes")
 
-    class_weights = (
-        1.0 / class_counts.to(torch.float64)
-    )
+    class_weights = 1.0 / class_counts.to(torch.float64)
 
     sample_weights = class_weights[labels]
 
@@ -187,9 +155,7 @@ def create_training_loader(
         weights=sample_weights,
         num_samples=len(dataset),
         replacement=True,
-        generator=torch.Generator().manual_seed(
-            random_seed + epoch
-        ),
+        generator=torch.Generator().manual_seed(random_seed + epoch),
     )
 
     return DataLoader(
@@ -197,9 +163,7 @@ def create_training_loader(
         batch_size=batch_size,
         sampler=sampler,
         num_workers=0,
-        generator=torch.Generator().manual_seed(
-            random_seed + epoch
-        ),
+        generator=torch.Generator().manual_seed(random_seed + epoch),
     )
 
 
@@ -248,22 +212,17 @@ def execute_epoch(
         dtype=torch.float64,
     )
 
-    class_coordinate_error = torch.zeros_like(
-        class_count
-    )
+    class_coordinate_error = torch.zeros_like(class_count)
 
-    class_stroke_error = torch.zeros_like(
-        class_count
-    )
+    class_stroke_error = torch.zeros_like(class_count)
 
     true_positives = 0
     false_positives = 0
     false_negatives = 0
 
     # Use the same validation noise at each epoch.
-    validation_generator = (
-        torch.Generator(device="cpu")
-        .manual_seed(configuration["random_seed"] + 10000)
+    validation_generator = torch.Generator(device="cpu").manual_seed(
+        configuration["random_seed"] + 10000
     )
 
     synchronize_device(device)
@@ -284,11 +243,9 @@ def execute_epoch(
                     labels,
                 )
             else:
-                latent_mean, latent_log_variance = (
-                    model.encode(
-                        trajectories,
-                        labels,
-                    )
+                latent_mean, latent_log_variance = model.encode(
+                    trajectories,
+                    labels,
                 )
 
                 noise = torch.randn(
@@ -297,10 +254,7 @@ def execute_epoch(
                 ).to(device)
 
                 latent_vectors = (
-                    latent_mean
-                    + torch.exp(
-                        0.5 * latent_log_variance
-                    ) * noise
+                    latent_mean + torch.exp(0.5 * latent_log_variance) * noise
                 )
 
                 output = CharacterVAEOutput(
@@ -309,36 +263,26 @@ def execute_epoch(
                         labels,
                     ),
                     latent_mean=latent_mean,
-                    latent_log_variance=(
-                        latent_log_variance
-                    ),
+                    latent_log_variance=(latent_log_variance),
                 )
 
             result = calculate_character_vae_loss(
                 output=output,
                 targets=trajectories,
                 kl_weight=kl_weight,
-                stroke_loss_weight=configuration[
-                    "stroke_loss_weight"
-                ],
-                stroke_positive_weight=configuration[
-                    "stroke_positive_weight"
-                ],
+                stroke_loss_weight=configuration["stroke_loss_weight"],
+                stroke_positive_weight=configuration["stroke_positive_weight"],
             )
 
             if not torch.isfinite(result.total_loss):
-                raise FloatingPointError(
-                    "Nonfinite character VAE loss"
-                )
+                raise FloatingPointError("Nonfinite character VAE loss")
 
             if training:
                 result.total_loss.backward()
 
                 torch.nn.utils.clip_grad_norm_(
                     model.parameters(),
-                    max_norm=configuration[
-                        "maximum_gradient_norm"
-                    ],
+                    max_norm=configuration["maximum_gradient_norm"],
                     error_if_nonfinite=True,
                 )
 
@@ -347,10 +291,7 @@ def execute_epoch(
         batch_size = len(labels)
 
         for name in loss_sums:
-            loss_sums[name] += (
-                getattr(result, name).item()
-                * batch_size
-            )
+            loss_sums[name] += getattr(result, name).item() * batch_size
 
         sample_count += batch_size
         batch_count += 1
@@ -358,57 +299,39 @@ def execute_epoch(
         if not training:
             with torch.no_grad():
                 coordinate_errors = (
-                    output.prediction.coordinates
-                    - trajectories[:, :, :2]
-                ).square().mean(dim=(1, 2))
+                    (output.prediction.coordinates - trajectories[:, :, :2])
+                    .square()
+                    .mean(dim=(1, 2))
+                )
 
                 stroke_predictions = (
-                    output.prediction.stroke_end_logits
-                    .sigmoid()
-                    >= configuration[
-                        "stroke_end_threshold"
-                    ]
+                    output.prediction.stroke_end_logits.sigmoid()
+                    >= configuration["stroke_end_threshold"]
                 )
 
-                stroke_targets = (
-                    trajectories[:, :, 2] == 1
-                )
+                stroke_targets = trajectories[:, :, 2] == 1
 
                 # Exclude the mandatory final stroke
                 # ending from classification metrics.
-                predicted_internal = (
-                    stroke_predictions[:, :-1]
-                )
+                predicted_internal = stroke_predictions[:, :-1]
 
-                target_internal = (
-                    stroke_targets[:, :-1]
-                )
+                target_internal = stroke_targets[:, :-1]
 
                 true_positives += int(
-                    (
-                        predicted_internal
-                        & target_internal
-                    ).sum().item()
+                    (predicted_internal & target_internal).sum().item()
                 )
 
                 false_positives += int(
-                    (
-                        predicted_internal
-                        & ~target_internal
-                    ).sum().item()
+                    (predicted_internal & ~target_internal).sum().item()
                 )
 
                 false_negatives += int(
-                    (
-                        ~predicted_internal
-                        & target_internal
-                    ).sum().item()
+                    (~predicted_internal & target_internal).sum().item()
                 )
 
                 stroke_errors = (
-                    predicted_internal
-                    != target_internal
-                ).float().mean(dim=1)
+                    (predicted_internal != target_internal).float().mean(dim=1)
+                )
 
                 labels_cpu = labels.cpu()
 
@@ -419,19 +342,13 @@ def execute_epoch(
 
                 class_coordinate_error += torch.bincount(
                     labels_cpu,
-                    weights=(
-                        coordinate_errors.cpu()
-                        .to(torch.float64)
-                    ),
+                    weights=(coordinate_errors.cpu().to(torch.float64)),
                     minlength=len(SUPPORTED_CHARACTERS),
                 )
 
                 class_stroke_error += torch.bincount(
                     labels_cpu,
-                    weights=(
-                        stroke_errors.cpu()
-                        .to(torch.float64)
-                    ),
+                    weights=(stroke_errors.cpu().to(torch.float64)),
                     minlength=len(SUPPORTED_CHARACTERS),
                 )
 
@@ -441,16 +358,11 @@ def execute_epoch(
 
     summary = {
         "epoch": epoch,
-        "mode": (
-            "training" if training else "validation"
-        ),
+        "mode": ("training" if training else "validation"),
         "sample_count": sample_count,
         "batch_count": batch_count,
         "kl_weight": kl_weight,
-        **{
-            name: value / sample_count
-            for name, value in loss_sums.items()
-        },
+        **{name: value / sample_count for name, value in loss_sums.items()},
         "elapsed_seconds": elapsed_seconds,
     }
 
@@ -458,27 +370,16 @@ def execute_epoch(
     # including epochs during the KL warmup period.
     summary["fixed_weight_loss"] = (
         summary["coordinate_loss"]
-        + configuration["stroke_loss_weight"]
-        * summary["stroke_end_loss"]
-        + configuration["kl_weight"]
-        * summary["kl_divergence"]
+        + configuration["stroke_loss_weight"] * summary["stroke_end_loss"]
+        + configuration["kl_weight"] * summary["kl_divergence"]
     )
 
     if not training:
-        precision = (
-            true_positives
-            / max(true_positives + false_positives, 1)
-        )
+        precision = true_positives / max(true_positives + false_positives, 1)
 
-        recall = (
-            true_positives
-            / max(true_positives + false_negatives, 1)
-        )
+        recall = true_positives / max(true_positives + false_negatives, 1)
 
-        f1_score = (
-            2 * precision * recall
-            / max(precision + recall, 1e-12)
-        )
+        f1_score = 2 * precision * recall / max(precision + recall, 1e-12)
 
         summary["stroke_end_metrics"] = {
             "precision": precision,
@@ -491,9 +392,7 @@ def execute_epoch(
 
         per_class = {}
 
-        for index, character in enumerate(
-            SUPPORTED_CHARACTERS
-        ):
+        for index, character in enumerate(SUPPORTED_CHARACTERS):
             count = int(class_count[index].item())
 
             if count == 0:
@@ -501,25 +400,17 @@ def execute_epoch(
 
             per_class[character] = {
                 "sample_count": count,
-                "coordinate_mse": (
-                    class_coordinate_error[index].item()
-                    / count
-                ),
+                "coordinate_mse": (class_coordinate_error[index].item() / count),
                 "internal_stroke_error_rate": (
-                    class_stroke_error[index].item()
-                    / count
+                    class_stroke_error[index].item() / count
                 ),
             }
 
         summary["per_class_metrics"] = per_class
 
-        summary["macro_coordinate_mse"] = (
-            sum(
-                record["coordinate_mse"]
-                for record in per_class.values()
-            )
-            / len(per_class)
-        )
+        summary["macro_coordinate_mse"] = sum(
+            record["coordinate_mse"] for record in per_class.values()
+        ) / len(per_class)
 
     assert sample_count == len(loader.dataset)
 
@@ -535,7 +426,7 @@ def plot_character(
     start = 0
 
     for end in np.flatnonzero(stroke_endings):
-        stroke = coordinates[start:end + 1]
+        stroke = coordinates[start : end + 1]
 
         if len(stroke) > 0:
             axis.plot(
@@ -564,10 +455,7 @@ def evaluate_generation(
     """Generate every supported character from prior latent samples."""
     model.eval()
 
-    destination = (
-        Path(configuration["generation_directory"])
-        / f"epoch_{epoch:03d}"
-    )
+    destination = Path(configuration["generation_directory"]) / f"epoch_{epoch:03d}"
 
     destination.mkdir(
         parents=True,
@@ -586,14 +474,9 @@ def evaluate_generation(
 
     generated_stroke_counts = []
 
-    for group_name, characters in (
-        character_groups.items()
-    ):
+    for group_name, characters in character_groups.items():
         labels = torch.tensor(
-            [
-                SUPPORTED_CHARACTERS.index(character)
-                for character in characters
-            ],
+            [SUPPORTED_CHARACTERS.index(character) for character in characters],
             dtype=torch.int64,
             device=device,
         )
@@ -609,10 +492,7 @@ def evaluate_generation(
         )
 
         for column, seed in enumerate(seeds):
-            random_generator = (
-                torch.Generator(device="cpu")
-                .manual_seed(seed)
-            )
+            random_generator = torch.Generator(device="cpu").manual_seed(seed)
 
             latent_vectors = torch.randn(
                 len(characters),
@@ -626,25 +506,21 @@ def evaluate_generation(
             )
 
             if not (
-                torch.isfinite(
-                    prediction.coordinates
-                ).all()
-                and torch.isfinite(
-                    prediction.stroke_end_logits
-                ).all()
+                torch.isfinite(prediction.coordinates).all()
+                and torch.isfinite(prediction.stroke_end_logits).all()
             ):
-                raise FloatingPointError(
-                    "Nonfinite generated character"
-                )
+                raise FloatingPointError("Nonfinite generated character")
 
-            coordinates = (
-                prediction.coordinates.cpu().numpy()
-            )
+            coordinates = prediction.coordinates.cpu().numpy()
 
             stroke_endings = (
-                prediction.stroke_end_logits.sigmoid()
-                >= configuration["stroke_end_threshold"]
-            ).cpu().numpy()
+                (
+                    prediction.stroke_end_logits.sigmoid()
+                    >= configuration["stroke_end_threshold"]
+                )
+                .cpu()
+                .numpy()
+            )
 
             # Every generated character has a fixed
             # length and must end with a pen lift.
@@ -666,9 +542,7 @@ def evaluate_generation(
 
                 generated_count += 1
 
-                generated_stroke_counts.append(
-                    int(stroke_endings[row].sum())
-                )
+                generated_stroke_counts.append(int(stroke_endings[row].sum()))
 
         figure.tight_layout()
 
@@ -685,21 +559,11 @@ def evaluate_generation(
         "sampling_method": "standard_normal_prior",
         "evaluation_seeds": seeds,
         "generated_characters": generated_count,
-        "expected_characters": (
-            len(SUPPORTED_CHARACTERS) * len(seeds)
-        ),
-        "points_per_character": (
-            model.configuration.number_of_points
-        ),
-        "mean_generated_stroke_count": float(
-            np.mean(generated_stroke_counts)
-        ),
-        "minimum_generated_stroke_count": min(
-            generated_stroke_counts
-        ),
-        "maximum_generated_stroke_count": max(
-            generated_stroke_counts
-        ),
+        "expected_characters": (len(SUPPORTED_CHARACTERS) * len(seeds)),
+        "points_per_character": (model.configuration.number_of_points),
+        "mean_generated_stroke_count": float(np.mean(generated_stroke_counts)),
+        "minimum_generated_stroke_count": min(generated_stroke_counts),
+        "maximum_generated_stroke_count": max(generated_stroke_counts),
     }
 
     write_json(
@@ -708,8 +572,7 @@ def evaluate_generation(
     )
 
     print(
-        f"Generated character evaluation: "
-        f"{generated_count} characters | {destination}",
+        f"Generated character evaluation: {generated_count} characters | {destination}",
         flush=True,
     )
 
@@ -718,9 +581,7 @@ def evaluate_generation(
 
 def main() -> None:
     """Train the character VAE and save periodic evaluations."""
-    parser = argparse.ArgumentParser(
-        description=__doc__
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
 
     parser.add_argument(
         "--epochs",
@@ -735,9 +596,7 @@ def main() -> None:
 
     arguments = parser.parse_args()
 
-    configuration = load_json(
-        CONFIGURATION_PATH
-    )
+    configuration = load_json(CONFIGURATION_PATH)
 
     number_of_epochs = (
         arguments.epochs
@@ -746,21 +605,13 @@ def main() -> None:
     )
 
     if number_of_epochs <= 0:
-        raise ValueError(
-            "Epoch count must be positive"
-        )
+        raise ValueError("Epoch count must be positive")
 
-    device = torch.device(
-        configuration["device"]
-    )
+    device = torch.device(configuration["device"])
 
-    torch.manual_seed(
-        configuration["random_seed"]
-    )
+    torch.manual_seed(configuration["random_seed"])
 
-    data_report = load_json(
-        DATA_REPORT_PATH
-    )
+    data_report = load_json(DATA_REPORT_PATH)
 
     training_dataset = load_character_dataset(
         "training",
@@ -777,14 +628,10 @@ def main() -> None:
         batch_size=configuration["batch_size"],
         shuffle=False,
         num_workers=0,
-        generator=torch.Generator().manual_seed(
-            configuration["random_seed"]
-        ),
+        generator=torch.Generator().manual_seed(configuration["random_seed"]),
     )
 
-    model = CharacterTrajectoryVAE(
-        CharacterVAEConfiguration()
-    ).to(device)
+    model = CharacterTrajectoryVAE(CharacterVAEConfiguration()).to(device)
 
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -792,27 +639,18 @@ def main() -> None:
         weight_decay=configuration["weight_decay"],
     )
 
-    checkpoint_directory = Path(
-        configuration["checkpoint_directory"]
-    )
+    checkpoint_directory = Path(configuration["checkpoint_directory"])
 
     checkpoint_directory.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    latest_checkpoint = (
-        checkpoint_directory / "latest.pt"
-    )
+    latest_checkpoint = checkpoint_directory / "latest.pt"
 
-    best_checkpoint = (
-        checkpoint_directory / "best.pt"
-    )
+    best_checkpoint = checkpoint_directory / "best.pt"
 
-    report_path = (
-        Path(configuration["report_directory"])
-        / "summary.json"
-    )
+    report_path = Path(configuration["report_directory"]) / "summary.json"
 
     provenance = {
         str(path): calculate_file_fingerprint(path)
@@ -836,38 +674,24 @@ def main() -> None:
         )
 
         if checkpoint["provenance"] != provenance:
-            raise ValueError(
-                "Checkpoint provenance mismatch"
-            )
+            raise ValueError("Checkpoint provenance mismatch")
 
-        if checkpoint["architecture"] != (
-            "character_trajectory_cvae"
-        ):
-            raise ValueError(
-                "Checkpoint architecture mismatch"
-            )
+        if checkpoint["architecture"] != ("character_trajectory_cvae"):
+            raise ValueError("Checkpoint architecture mismatch")
 
         if checkpoint["training_device"] != str(device):
-            raise ValueError(
-                "Checkpoint device mismatch"
-            )
+            raise ValueError("Checkpoint device mismatch")
 
         model.load_state_dict(
             checkpoint["model_state_dict"],
             strict=True,
         )
 
-        optimizer.load_state_dict(
-            checkpoint["optimizer_state_dict"]
-        )
+        optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
 
-        completed_epochs = checkpoint[
-            "completed_epochs"
-        ]
+        completed_epochs = checkpoint["completed_epochs"]
 
-        best_validation_loss = checkpoint[
-            "best_validation_loss"
-        ]
+        best_validation_loss = checkpoint["best_validation_loss"]
 
         best_epoch = checkpoint["best_epoch"]
 
@@ -878,14 +702,9 @@ def main() -> None:
             device,
         )
 
-    elif (
-        latest_checkpoint.exists()
-        or best_checkpoint.exists()
-        or report_path.exists()
-    ):
+    elif latest_checkpoint.exists() or best_checkpoint.exists() or report_path.exists():
         raise FileExistsError(
-            "Existing training artifacts found. "
-            "Use --resume to continue training."
+            "Existing training artifacts found. Use --resume to continue training."
         )
 
     print("=== CHARACTER VAE TRAINING ===")
@@ -914,9 +733,7 @@ def main() -> None:
     print("Completed epochs:", completed_epochs)
     print("Additional epochs:", number_of_epochs)
 
-    final_epoch = (
-        completed_epochs + number_of_epochs
-    )
+    final_epoch = completed_epochs + number_of_epochs
 
     for epoch in range(
         completed_epochs + 1,
@@ -953,19 +770,12 @@ def main() -> None:
             kl_weight=kl_weight,
         )
 
-        validation_selection_loss = (
-            validation["fixed_weight_loss"]
-        )
+        validation_selection_loss = validation["fixed_weight_loss"]
 
-        is_best = (
-            validation_selection_loss
-            < best_validation_loss
-        )
+        is_best = validation_selection_loss < best_validation_loss
 
         if is_best:
-            best_validation_loss = (
-                validation_selection_loss
-            )
+            best_validation_loss = validation_selection_loss
 
             best_epoch = epoch
 
@@ -980,30 +790,18 @@ def main() -> None:
 
         checkpoint = {
             "format_version": 1,
-            "architecture": (
-                "character_trajectory_cvae"
-            ),
-            "model_configuration": asdict(
-                model.configuration
-            ),
-            "supported_characters": (
-                SUPPORTED_CHARACTERS
-            ),
+            "architecture": ("character_trajectory_cvae"),
+            "model_configuration": asdict(model.configuration),
+            "supported_characters": (SUPPORTED_CHARACTERS),
             "model_state_dict": model.state_dict(),
-            "optimizer_state_dict": (
-                optimizer.state_dict()
-            ),
+            "optimizer_state_dict": (optimizer.state_dict()),
             "completed_epochs": epoch,
             "best_epoch": best_epoch,
-            "best_validation_loss": (
-                best_validation_loss
-            ),
+            "best_validation_loss": (best_validation_loss),
             "training_history": history,
             "training_device": str(device),
             "provenance": provenance,
-            "random_states": capture_random_states(
-                device
-            ),
+            "random_states": capture_random_states(device),
         }
 
         if is_best:
@@ -1019,30 +817,23 @@ def main() -> None:
 
         evaluate_now = (
             epoch == 1
-            or epoch % configuration[
-                "evaluation_interval"
-            ] == 0
+            or epoch % configuration["evaluation_interval"] == 0
             or epoch == final_epoch
         )
 
         if evaluate_now:
             atomic_save(
                 checkpoint,
-                checkpoint_directory
-                / f"epoch_{epoch:03d}.pt",
+                checkpoint_directory / f"epoch_{epoch:03d}.pt",
             )
 
         report = {
             "experiment": "character_trajectory_cvae",
             "completed_epochs": epoch,
             "best_epoch": best_epoch,
-            "best_validation_loss": (
-                best_validation_loss
-            ),
+            "best_validation_loss": (best_validation_loss),
             "configuration": configuration,
-            "model_configuration": asdict(
-                model.configuration
-            ),
+            "model_configuration": asdict(model.configuration),
             "provenance": provenance,
             "training_history": history,
         }
@@ -1062,8 +853,7 @@ def main() -> None:
             f"KL {validation['kl_divergence']:.4f} | "
             f"Stroke F1 "
             f"{validation['stroke_end_metrics']['f1_score']:.4f} | "
-            f"Time {training['elapsed_seconds']:.2f}s"
-            + (" | Best" if is_best else ""),
+            f"Time {training['elapsed_seconds']:.2f}s" + (" | Best" if is_best else ""),
             flush=True,
         )
 
@@ -1088,8 +878,7 @@ def main() -> None:
 
             atomic_save(
                 checkpoint,
-                checkpoint_directory
-                / f"epoch_{epoch:03d}.pt",
+                checkpoint_directory / f"epoch_{epoch:03d}.pt",
             )
 
             if is_best:
