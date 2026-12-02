@@ -594,9 +594,17 @@ def main() -> None:
         action="store_true",
     )
 
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=CONFIGURATION_PATH,
+        help="Path to the training configuration file.",
+    )
+
     arguments = parser.parse_args()
 
-    configuration = load_json(CONFIGURATION_PATH)
+    configuration_path = arguments.config
+    configuration = load_json(configuration_path)
 
     number_of_epochs = (
         arguments.epochs
@@ -655,7 +663,7 @@ def main() -> None:
     provenance = {
         str(path): calculate_file_fingerprint(path)
         for path in (
-            CONFIGURATION_PATH,
+            configuration_path,
             DATA_REPORT_PATH,
         )
     }

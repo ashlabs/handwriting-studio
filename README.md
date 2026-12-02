@@ -121,31 +121,39 @@ Follow the [dataset preparation guide](data/README.md) to obtain and prepare the
 
 ### Train the Model
 
-From the project root:
+Complete the dataset preparation steps before training.
+
+Training parameters are defined in `configs/training_character_vae.json`.
+
+The repository retains the recorded training summary and evaluation results. To reproduce training independently, create a separate configuration with unique checkpoint, report, and generation directories.
+
+Run training using the new configuration:
 
 ```
-python scripts/audit_dataset.py
-python scripts/partition_dataset.py
-python scripts/prepare_character_trajectories.py
+python scripts/train_character_vae.py \
+    --config configs/reproduction_training.json \
+    --epochs 100
 ```
 
-Training settings are defined in `configs/training_character_vae.json`.
+The training script supports checkpoint-based continuation using `--resume` and protects existing training artifacts from accidental replacement.
 
-For a fresh training run, archive any existing checkpoints and training summary before starting. The training script protects existing training artifacts from accidental replacement.
+To use a newly trained model with the application, place its selected checkpoint at `checkpoints/character_vae/best.pt` in a separate working copy of the repository.
 
-```
-python scripts/train_character_vae.py --epochs 100
-```
-
-Estimate the character-specific latent distributions:
+Estimate character-specific latent statistics:
 
 ```
 python scripts/evaluate_character_vae_sampling.py
 ```
 
-The selected model checkpoint and latent statistics can then be used by the application.
+Launch the application:
+
+```
+python app.py --device mps
+```
 
 The recorded release was trained using Apple Metal Performance Shaders (MPS). Training on other devices requires updating the training configuration.
+
+Independent training reproduces the training methodology but does not guarantee identical checkpoint fingerprints or evaluation results. The notebook's frozen release verification requires the original model artifacts.
 
 ## Evaluation
 

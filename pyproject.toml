@@ -4,12 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "handwriting-studio"
-version = "0.1.0"
+version = "1.0.0"
 description = "Text-conditioned generative handwriting application"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
-    "numpy"
+    "numpy==2.5.5",
+    "torch==2.15.0",
+    "matplotlib==3.11.2",
+    "gradio==6.32.0",
+    "pillow==13.0.0",
 ]
 
 [tool.setuptools.packages.find]
