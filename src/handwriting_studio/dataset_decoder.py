@@ -26,7 +26,7 @@ EXPECTED_SERIALIZATION_STRINGS = (
     "dtype",
     "f8",
     "<",
-    "f8",
+    "f8"
 )
 
 ALLOWED_OPCODES = frozenset(
@@ -54,7 +54,7 @@ ALLOWED_OPCODES = frozenset(
         "NONE",
         "BUILD",
         "APPENDS",
-        "STOP",
+        "STOP"
     }
 )
 
@@ -83,9 +83,7 @@ class HandwritingRecord:
     alignment: NDArray[np.float64]
 
 
-def parse_serialization(
-    payload: bytes,
-) -> list[tuple[str, object]]:
+def parse_serialization(payload: bytes) -> list[tuple[str, object]]:
     """Extract supported pickle opcodes and their arguments.
 
     Pickle instructions are inspected as data and are never executed.
@@ -138,7 +136,7 @@ def parse_serialization(
 
 
 def extract_array_shapes(
-    instructions: list[tuple[str, object]],
+        instructions: list[tuple[str, object]]
 ) -> list[tuple[int, int]]:
     """Extract explicitly declared two-dimensional array shapes.
 
@@ -221,9 +219,7 @@ def construct_array(
     ).reshape(shape, order="C")
 
 
-def decode_handwriting_record(
-    payload: bytes,
-) -> HandwritingRecord:
+def decode_handwriting_record(payload: bytes) -> HandwritingRecord:
     """Decode an original or resampled BRUSH handwriting record.
 
     Args:
@@ -255,7 +251,7 @@ def decode_handwriting_record(
 
     if instructions[2:4] != [
         ("MARK", None),
-        ("SHORT_BINUNICODE", text),
+        ("SHORT_BINUNICODE", text)
     ]:
         raise DatasetDecodingError("Unexpected text field location")
 
@@ -274,7 +270,7 @@ def decode_handwriting_record(
 
     if alignment_shape != (
         number_of_points,
-        number_of_characters,
+        number_of_characters
     ):
         raise DatasetDecodingError("Alignment dimensions do not match drawing and text")
 
@@ -288,7 +284,7 @@ def decode_handwriting_record(
         # NEWFALSE indicates C order in the observed NumPy array state.
         if index < 2 or instructions[index - 2 : index] != [
             ("BUILD", None),
-            ("NEWFALSE", None),
+            ("NEWFALSE", None)
         ]:
             raise DatasetDecodingError("Unsupported array memory order or layout")
 

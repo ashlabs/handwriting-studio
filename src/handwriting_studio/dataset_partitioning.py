@@ -40,9 +40,7 @@ class DatasetPartitions:
     random_seed: int
 
 
-def get_writer_ids(
-    records: tuple[RecordMetadata, ...],
-) -> set[int]:
+def get_writer_ids(records: tuple[RecordMetadata, ...]) -> set[int]:
     """Return the distinct writer identifiers in a partition."""
     return {record["writer_id"] for record in records}
 
@@ -66,7 +64,7 @@ def create_dataset_partitions(
     records: list[RecordMetadata],
     random_seed: int = 42,
     training_fraction: float = 0.8,
-    validation_fraction: float = 0.1,
+    validation_fraction: float = 0.1
 ) -> DatasetPartitions:
     """Create deterministic partitions using writer identifiers.
 
@@ -172,7 +170,7 @@ def create_dataset_partitions(
         familiar_text_testing=familiar_text_testing,
         validation_only_text_testing=(validation_only_text_testing),
         unseen_text_testing=unseen_text_testing,
-        random_seed=random_seed,
+        random_seed=random_seed
     )
 
 
@@ -182,7 +180,7 @@ def summarize_partition(records: tuple[RecordMetadata, ...]) -> dict[str, int]:
         "records": len(records),
         "writers": len(get_writer_ids(records)),
         "distinct_texts": len(get_text_prompts(records)),
-        "distinct_characters": len(get_character_coverage(records)),
+        "distinct_characters": len(get_character_coverage(records))
     }
 
 
@@ -201,7 +199,7 @@ def validate_dataset_partitions(
     primary_partitions = (
         partitions.training,
         partitions.validation,
-        partitions.testing,
+        partitions.testing
     )
 
     writer_sets = [get_writer_ids(records) for records in primary_partitions]
@@ -234,7 +232,7 @@ def validate_dataset_partitions(
     test_subsets = (
         partitions.familiar_text_testing,
         partitions.validation_only_text_testing,
-        partitions.unseen_text_testing,
+        partitions.unseen_text_testing
     )
 
     test_subset_names = [
@@ -272,5 +270,5 @@ def validate_dataset_partitions(
         "all_test_records_classified": (
             set.union(*test_subset_names) == record_name_sets[2]
             and sum(len(records) for records in test_subsets) == len(partitions.testing)
-        ),
+        )
     }

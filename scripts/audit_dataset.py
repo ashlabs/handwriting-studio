@@ -54,7 +54,7 @@ def calculate_statistics(values: list[int]) -> dict[str, int | float]:
         "p95": float(np.percentile(numerical_values, 95)),
         "p99": float(np.percentile(numerical_values, 99)),
         "max": int(numerical_values.max()),
-        "mean": float(numerical_values.mean()),
+        "mean": float(numerical_values.mean())
     }
 
 
@@ -142,7 +142,7 @@ def audit_dataset(
             ),
             key=lambda name: tuple(
                 int(value) for value in ORIGINAL_RECORD_PATTERN.fullmatch(name).groups()
-            ),
+            )
         )
 
         if len(original_names) != len(set(original_names)):
@@ -153,7 +153,7 @@ def audit_dataset(
         print("=== BRUSH DATASET AUDIT ===")
         print(
             "Original records:",
-            counts["original_records"],
+            counts["original_records"]
         )
 
         for record_index, original_name in enumerate(original_names, start=1):
@@ -174,7 +174,7 @@ def audit_dataset(
                         "sample_id": sample_id,
                         "record_name": original_name,
                         "representation": "original",
-                        "issues": list(issues),
+                        "issues": list(issues)
                     }
                 )
 
@@ -208,7 +208,7 @@ def audit_dataset(
                             "sample_id": sample_id,
                             "record_name": resampled_name,
                             "representation": "resample20",
-                            "issues": list(issues),
+                            "issues": list(issues)
                         }
                     )
 
@@ -248,7 +248,7 @@ def audit_dataset(
                             "number_of_points": number_of_points,
                             "number_of_characters": len(text),
                             "number_of_strokes": number_of_strokes,
-                            "trajectory_sha256": trajectory_digest,
+                            "trajectory_sha256": trajectory_digest
                         }
                     )
 
@@ -275,7 +275,7 @@ def audit_dataset(
             "invalid_original_records": counts["invalid_original_records"],
             "resample20_candidates": counts["resample20_candidates"],
             "valid_resample20_records": counts["valid_resample20_records"],
-            "invalid_resample20_records": counts["invalid_resample20_records"],
+            "invalid_resample20_records": counts["invalid_resample20_records"]
         },
         "original_valid_percentage": original_valid_percentage,
         "resample20_valid_percentage": resampled_valid_percentage,
@@ -306,8 +306,8 @@ def audit_dataset(
             "all_writers_retained": len(writer_counts) == 170,
             "no_exact_duplicate_trajectories": all(
                 count == 1 for count in trajectory_hashes.values()
-            ),
-        },
+            )
+        }
     }
 
     # Record-level information remains in the ignored processed-data
@@ -329,10 +329,10 @@ def audit_dataset(
             {
                 "character": character,
                 "count": character_counts[character],
-                "writers": len(character_writers[character]),
+                "writers": len(character_writers[character])
             }
             for character in sorted(character_counts)
-        ],
+        ]
     )
 
     return summary

@@ -45,7 +45,7 @@ def eligible_records() -> list[RecordMetadata]:
                     "number_of_points": 20,
                     "number_of_characters": len(text),
                     "number_of_strokes": 3,
-                    "trajectory_sha256": (f"fixture-{writer_id}-{sample_id}"),
+                    "trajectory_sha256": (f"fixture-{writer_id}-{sample_id}")
                 }
             )
 
@@ -177,7 +177,7 @@ def test_validation_only_text_classification(
         modified_records,
         random_seed=42,
         training_fraction=0.6,
-        validation_fraction=0.2,
+        validation_fraction=0.2
     )
 
     assert len(result.validation_only_text_testing) == 1
@@ -188,7 +188,7 @@ def test_validation_only_text_classification(
 
 
 def test_complete_test_classification(
-    dataset_partitions: DatasetPartitions,
+    dataset_partitions: DatasetPartitions
 ) -> None:
     """Assign every test record to exactly one text subset."""
     classified_records = (
@@ -229,12 +229,12 @@ def test_reject_empty_records() -> None:
 
 @pytest.mark.parametrize(
     ("training_fraction", "validation_fraction"),
-    [(0.0, 0.1), (1.0, 0.1), (0.8, 0.0), (0.8, -0.1), (0.8, 0.2), (0.8, 0.4)],
+    [(0.0, 0.1), (1.0, 0.1), (0.8, 0.0), (0.8, -0.1), (0.8, 0.2), (0.8, 0.4)]
 )
 def test_reject_invalid_fractions(
     eligible_records: list[RecordMetadata],
     training_fraction: float,
-    validation_fraction: float,
+    validation_fraction: float
 ) -> None:
     """Reject invalid or incompatible partition fractions."""
     with pytest.raises(ValueError, match="Invalid partition fractions"):

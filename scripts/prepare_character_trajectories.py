@@ -13,12 +13,8 @@ from handwriting_studio.character_trajectory_preprocessing import (
     extract_character_strokes,
     prepare_character_trajectory,
 )
-from handwriting_studio.dataset_decoder import (
-    decode_handwriting_record,
-)
-from handwriting_studio.file_integrity import (
-    calculate_file_fingerprint,
-)
+from handwriting_studio.dataset_decoder import decode_handwriting_record
+from handwriting_studio.file_integrity import calculate_file_fingerprint
 
 DATASET_PATH = Path("data/raw/refined_BRUSH.zip")
 
@@ -33,10 +29,7 @@ CHARACTER_TO_INDEX = {
 }
 
 
-def prepare_partition(
-    archive: ZipFile,
-    partition: str,
-) -> dict:
+def prepare_partition(archive: ZipFile, partition: str) -> dict:
     """Extract and normalize individual character samples."""
     manifest_path = PARTITION_DIRECTORY / f"{partition}.json"
 
@@ -49,10 +42,7 @@ def prepare_partition(
     character_counts: Counter[str] = Counter()
     excluded: Counter[str] = Counter()
 
-    for record_index, metadata in enumerate(
-        manifest,
-        start=1,
-    ):
+    for record_index, metadata in enumerate(manifest, start=1):
         record = decode_handwriting_record(archive.read(metadata["record_name"]))
 
         alignment_indices = record.alignment.argmax(axis=1)
@@ -65,7 +55,7 @@ def prepare_partition(
             strokes = extract_character_strokes(
                 record.drawing,
                 alignment_indices,
-                character_index,
+                character_index
             )
 
             if not strokes:
@@ -78,7 +68,7 @@ def prepare_partition(
 
             coordinates = np.concatenate(
                 strokes,
-                axis=0,
+                axis=0
             )
 
             if not np.isfinite(coordinates).all():
@@ -111,25 +101,19 @@ def prepare_partition(
                 f"{partition}: "
                 f"{record_index:,}/{len(manifest):,} records | "
                 f"{len(trajectories):,} characters",
-                flush=True,
+                flush=True
             )
 
     trajectory_array = np.stack(trajectories).astype(np.float32)
 
-    label_array = np.asarray(
-        character_labels,
-        dtype=np.int64,
-    )
+    label_array = np.asarray(character_labels, dtype=np.int64)
 
-    writer_array = np.asarray(
-        writer_ids,
-        dtype=np.int64,
-    )
+    writer_array = np.asarray(writer_ids, dtype=np.int64)
 
     assert trajectory_array.shape == (
         len(label_array),
         CHARACTER_POINT_COUNT,
-        3,
+        3
     )
 
     assert len(writer_array) == len(label_array)
@@ -138,10 +122,7 @@ def prepare_partition(
 
     assert np.abs(trajectory_array[:, :, :2]).max() <= 1.000001
 
-    assert np.isin(
-        trajectory_array[:, :, 2],
-        [0, 1],
-    ).all()
+    assert np.isin(trajectory_array[:, :, 2], [0, 1]).all()
 
     assert np.all(trajectory_array[:, -1, 2] == 1)
 
@@ -151,7 +132,7 @@ def prepare_partition(
         destination,
         trajectories=trajectory_array,
         character_labels=label_array,
-        writer_ids=writer_array,
+        writer_ids=writer_array
     )
 
     return {
@@ -176,16 +157,13 @@ def prepare_partition(
         "excluded_character_occurrences": dict(excluded),
         "manifest_sha256": calculate_file_fingerprint(manifest_path),
         "cache_size_bytes": destination.stat().st_size,
-        "cache_sha256": calculate_file_fingerprint(destination),
+        "cache_sha256": calculate_file_fingerprint(destination)
     }
 
 
 def main() -> None:
     """Prepare character datasets without accessing test records."""
-    OUTPUT_DIRECTORY.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
+    OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
     partitions = {}
 
@@ -193,7 +171,7 @@ def main() -> None:
         for partition in ("training", "validation"):
             partitions[partition] = prepare_partition(
                 archive,
-                partition,
+                partition
             )
 
     training_writers = set(partitions["training"]["writer_ids"])
@@ -213,27 +191,20 @@ def main() -> None:
         "trajectory_features": [
             "x",
             "y",
-            "stroke_end",
+            "stroke_end"
         ],
         "coordinate_normalization": ("centered_uniform_extent_scaling"),
         "resampling_method": ("stroke_wise_arc_length_interpolation"),
         "writer_disjoint": True,
-        "partitions": partitions,
+        "partitions": partitions
     }
 
-    REPORT_PATH.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     REPORT_PATH.write_text(
-        json.dumps(
-            summary,
-            indent=2,
-            allow_nan=False,
-        )
+        json.dumps(summary, indent=2, allow_nan=False)
         + "\n",
-        encoding="utf-8",
+        encoding="utf-8"
     )
 
     print("\n=== CHARACTER-LOCAL DATA PREPARATION ===")

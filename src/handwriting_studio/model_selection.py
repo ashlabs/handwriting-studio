@@ -21,7 +21,7 @@ class ModelSelectionState:
         epoch: int,
         validation_loss: float,
         patience: int,
-        minimum_improvement: float,
+        minimum_improvement: float
     ) -> tuple[bool, bool]:
         """Update model selection state after a completed epoch.
 

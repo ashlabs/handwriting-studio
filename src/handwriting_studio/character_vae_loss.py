@@ -5,9 +5,7 @@ from dataclasses import dataclass
 import torch
 from torch.nn import functional
 
-from handwriting_studio.character_trajectory_vae import (
-    CharacterVAEOutput,
-)
+from handwriting_studio.character_trajectory_vae import CharacterVAEOutput
 
 
 @dataclass(frozen=True)
@@ -25,12 +23,12 @@ def calculate_character_vae_loss(
     targets: torch.Tensor,
     kl_weight: float = 0.001,
     stroke_loss_weight: float = 0.25,
-    stroke_positive_weight: float = 5.0,
+    stroke_positive_weight: float = 5.0
 ) -> CharacterVAELossResult:
     """Calculate geometry, stroke-ending, and latent regularization losses."""
     coordinate_loss = functional.mse_loss(
         output.prediction.coordinates,
-        targets[:, :, :2],
+        targets[:, :, :2]
     )
 
     positive_weight = targets.new_tensor(stroke_positive_weight)
@@ -38,7 +36,7 @@ def calculate_character_vae_loss(
     stroke_end_loss = functional.binary_cross_entropy_with_logits(
         output.prediction.stroke_end_logits,
         targets[:, :, 2],
-        pos_weight=positive_weight,
+        pos_weight=positive_weight
     )
 
     kl_divergence = (
@@ -63,5 +61,5 @@ def calculate_character_vae_loss(
         total_loss=total_loss,
         coordinate_loss=coordinate_loss,
         stroke_end_loss=stroke_end_loss,
-        kl_divergence=kl_divergence,
+        kl_divergence=kl_divergence
     )

@@ -15,7 +15,7 @@ def valid_record() -> HandwritingRecord:
     """Provide a controlled handwriting record for validation tests."""
     drawing = np.array(
         [[0.0, 0.0, 0.0], [1.0, 1.0, 1.0], [2.0, 1.0, 0.0], [3.0, 2.0, 1.0]],
-        dtype=np.float64,
+        dtype=np.float64
     )
 
     alignment = np.array(
@@ -48,7 +48,7 @@ def test_empty_text(valid_record: HandwritingRecord) -> None:
 
 @pytest.mark.parametrize(
     "drawing_shape",
-    [(0, 3), (4, 2), (4, 4), (4,)],
+    [(0, 3), (4, 2), (4, 4), (4,)]
 )
 def test_invalid_drawing_shape(
     valid_record: HandwritingRecord, drawing_shape: tuple[int, ...]
@@ -57,7 +57,7 @@ def test_invalid_drawing_shape(
     record = HandwritingRecord(
         text=valid_record.text,
         drawing=np.zeros(drawing_shape),
-        alignment=valid_record.alignment,
+        alignment=valid_record.alignment
     )
 
     result = validate_handwriting_record(record)

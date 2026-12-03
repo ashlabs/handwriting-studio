@@ -32,7 +32,7 @@ EXPECTED_RECORD_COUNT = 27635
 EXPECTED_WRITER_COUNTS = {
     "training": 136,
     "validation": 17,
-    "testing": 17,
+    "testing": 17
 }
 
 EXPECTED_PARTITION_COUNTS = {
@@ -41,18 +41,18 @@ EXPECTED_PARTITION_COUNTS = {
     "testing": 2726,
     "familiar_text_testing": 2464,
     "validation_only_text_testing": 6,
-    "unseen_text_testing": 256,
+    "unseen_text_testing": 256
 }
 
 
 def save_json(
     output_path: Path,
-    content: object,
+    content: object
 ) -> None:
     """Write JSON content using a deterministic representation."""
     output_path.parent.mkdir(
         parents=True,
-        exist_ok=True,
+        exist_ok=True
     )
 
     serialized_content = (
@@ -60,7 +60,7 @@ def save_json(
             content,
             indent=2,
             ensure_ascii=False,
-            sort_keys=True,
+            sort_keys=True
         )
         + "\n"
     )
@@ -69,7 +69,7 @@ def save_json(
 
 
 def calculate_file_fingerprint(
-    file_path: Path,
+    file_path: Path
 ) -> str:
     """Calculate the SHA-256 fingerprint of a file."""
     return hashlib.sha256(file_path.read_bytes()).hexdigest()
@@ -78,7 +78,7 @@ def calculate_file_fingerprint(
 def generate_partitions(
     manifest_path: Path,
     output_directory: Path,
-    report_directory: Path,
+    report_directory: Path
 ) -> dict:
     """Generate, validate, and persist dataset partitions.
 
@@ -113,7 +113,7 @@ def generate_partitions(
         "testing": partitions.testing,
         "familiar_text_testing": partitions.familiar_text_testing,
         "validation_only_text_testing": partitions.validation_only_text_testing,
-        "unseen_text_testing": partitions.unseen_text_testing,
+        "unseen_text_testing": partitions.unseen_text_testing
     }
 
     partition_statistics = {
@@ -123,7 +123,7 @@ def generate_partitions(
 
     acceptance_checks = validate_dataset_partitions(
         partitions,
-        records,
+        records
     )
 
     for partition_name, expected_writer_count in EXPECTED_WRITER_COUNTS.items():
@@ -141,7 +141,7 @@ def generate_partitions(
         records=records,
         random_seed=RANDOM_SEED,
         training_fraction=TRAINING_FRACTION,
-        validation_fraction=VALIDATION_FRACTION,
+        validation_fraction=VALIDATION_FRACTION
     )
 
     acceptance_checks["deterministic_partitioning"] = partitions == repeated_partitions
@@ -166,7 +166,7 @@ def generate_partitions(
 
         save_json(
             partition_path,
-            list(partition_records),
+            list(partition_records)
         )
 
         manifest_fingerprints[partition_name] = calculate_file_fingerprint(
@@ -187,19 +187,19 @@ def generate_partitions(
             "random_seed": RANDOM_SEED,
             "training_fraction": TRAINING_FRACTION,
             "validation_fraction": VALIDATION_FRACTION,
-            "testing_fraction": 0.1,
+            "testing_fraction": 0.1
         },
         "eligible_record_count": len(records),
         "input_manifest_sha256": calculate_file_fingerprint(manifest_path),
         "partitions": partition_statistics,
         "missing_unseen_text_characters": missing_unseen_characters,
         "partition_manifest_sha256": manifest_fingerprints,
-        "acceptance_checks": acceptance_checks,
+        "acceptance_checks": acceptance_checks
     }
 
     save_json(
         report_directory / "summary.json",
-        summary,
+        summary
     )
 
     save_json(
@@ -209,7 +209,7 @@ def generate_partitions(
                 sorted(get_character_coverage(partition_records).items())
             )
             for partition_name, partition_records in partition_collections.items()
-        },
+        }
     )
 
     return summary
@@ -226,19 +226,19 @@ def main() -> None:
     argument_parser.add_argument(
         "--manifest",
         type=Path,
-        default=DEFAULT_MANIFEST_PATH,
+        default=DEFAULT_MANIFEST_PATH
     )
 
     argument_parser.add_argument(
         "--output-directory",
         type=Path,
-        default=DEFAULT_OUTPUT_DIRECTORY,
+        default=DEFAULT_OUTPUT_DIRECTORY
     )
 
     argument_parser.add_argument(
         "--report-directory",
         type=Path,
-        default=DEFAULT_REPORT_DIRECTORY,
+        default=DEFAULT_REPORT_DIRECTORY
     )
 
     arguments = argument_parser.parse_args()
@@ -246,7 +246,7 @@ def main() -> None:
     summary = generate_partitions(
         manifest_path=arguments.manifest,
         output_directory=arguments.output_directory,
-        report_directory=arguments.report_directory,
+        report_directory=arguments.report_directory
     )
 
     print("=== DATASET PARTITION SUMMARY ===")
@@ -260,12 +260,12 @@ def main() -> None:
 
     print(
         "\nLocal partition manifests:",
-        arguments.output_directory,
+        arguments.output_directory
     )
 
     print(
         "Aggregate reports:",
-        arguments.report_directory,
+        arguments.report_directory
     )
 
 

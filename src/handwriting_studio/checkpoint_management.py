@@ -18,26 +18,20 @@ from typing import Any
 import torch
 from torch import nn
 
-from handwriting_studio.model_selection import (
-    ModelSelectionState,
-)
+from handwriting_studio.model_selection import ModelSelectionState
 
 CHECKPOINT_FORMAT_VERSION = 1
 
 
-def calculate_configuration_fingerprint(
-    path: Path,
-) -> str:
+def calculate_configuration_fingerprint(path: Path) -> str:
     """Calculate a SHA-256 fingerprint for a configuration file."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def capture_random_states(
-    device: torch.device,
-) -> dict[str, torch.Tensor]:
+def capture_random_states(device: torch.device) -> dict[str, torch.Tensor]:
     """Capture PyTorch random states used during training."""
     states = {
-        "cpu": torch.get_rng_state(),
+        "cpu": torch.get_rng_state()
     }
 
     if device.type == "mps":
@@ -51,7 +45,7 @@ def capture_random_states(
 
 def restore_random_states(
     states: dict[str, torch.Tensor],
-    device: torch.device,
+    device: torch.device
 ) -> None:
     """Restore saved PyTorch random generator states."""
     torch.set_rng_state(states["cpu"].cpu())
@@ -62,24 +56,21 @@ def restore_random_states(
     elif device.type == "cuda":
         torch.cuda.set_rng_state(
             states["cuda"].cpu(),
-            device=device,
+            device=device
         )
 
 
 def atomic_save(
     payload: dict[str, Any],
-    destination: Path,
+    destination: Path
 ) -> None:
     """Write a checkpoint before atomically replacing its destination."""
-    destination.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
+    destination.parent.mkdir(parents=True, exist_ok=True)
 
     descriptor, temporary_name = tempfile.mkstemp(
         prefix=f".{destination.name}.",
         suffix=".tmp",
-        dir=destination.parent,
+        dir=destination.parent
     )
 
     os.close(descriptor)
@@ -89,10 +80,7 @@ def atomic_save(
     try:
         torch.save(payload, temporary_path)
 
-        os.replace(
-            temporary_path,
-            destination,
-        )
+        os.replace(temporary_path, destination)
     finally:
         temporary_path.unlink(missing_ok=True)
 
@@ -104,7 +92,7 @@ def save_checkpoint(
     selection_state: ModelSelectionState,
     training_history: list[dict[str, Any]],
     provenance: dict[str, Any],
-    device: torch.device,
+    device: torch.device
 ) -> None:
     """Persist all state required for epoch-level training resumption."""
     if selection_state.completed_epochs <= 0:
@@ -121,13 +109,10 @@ def save_checkpoint(
         "training_history": training_history,
         "provenance": provenance,
         "random_states": capture_random_states(device),
-        "training_device": str(device),
+        "training_device": str(device)
     }
 
-    atomic_save(
-        payload=payload,
-        destination=destination,
-    )
+    atomic_save(payload=payload, destination=destination)
 
 
 def load_training_checkpoint(
@@ -135,7 +120,7 @@ def load_training_checkpoint(
     model: nn.Module,
     optimizer: torch.optim.Optimizer,
     expected_provenance: dict[str, Any],
-    device: torch.device,
+    device: torch.device
 ) -> tuple[ModelSelectionState, list[dict[str, Any]]]:
     """Restore a compatible local training checkpoint.
 
@@ -148,7 +133,7 @@ def load_training_checkpoint(
     payload = torch.load(
         checkpoint_path,
         map_location="cpu",
-        weights_only=True,
+        weights_only=True
     )
 
     if payload["format_version"] != CHECKPOINT_FORMAT_VERSION:
@@ -169,16 +154,10 @@ def load_training_checkpoint(
     if len(training_history) != selection_state.completed_epochs:
         raise ValueError("Checkpoint history does not match completed epochs")
 
-    model.load_state_dict(
-        payload["model_state_dict"],
-        strict=True,
-    )
+    model.load_state_dict(payload["model_state_dict"], strict=True)
 
     optimizer.load_state_dict(payload["optimizer_state_dict"])
 
-    restore_random_states(
-        states=payload["random_states"],
-        device=device,
-    )
+    restore_random_states(states=payload["random_states"], device=device)
 
     return selection_state, training_history

@@ -11,7 +11,7 @@ SUPPORTED_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123
 def extract_character_strokes(
     drawing: NDArray[np.float64],
     alignment_indices: NDArray[np.int64],
-    character_index: int,
+    character_index: int
 ) -> list[NDArray[np.float64]]:
     """Extract character strokes without joining discontinuities."""
     selected_indices = np.flatnonzero(alignment_indices == character_index)
@@ -33,7 +33,7 @@ def extract_character_strokes(
                 strokes.append(
                     np.asarray(
                         current_stroke,
-                        dtype=np.float64,
+                        dtype=np.float64
                     )
                 )
 
@@ -47,7 +47,7 @@ def extract_character_strokes(
         strokes.append(
             np.asarray(
                 current_stroke,
-                dtype=np.float64,
+                dtype=np.float64
             )
         )
 
@@ -55,20 +55,20 @@ def extract_character_strokes(
 
 
 def calculate_stroke_length(
-    stroke: NDArray[np.float64],
+    stroke: NDArray[np.float64]
 ) -> float:
     """Calculate the total arc length of a stroke."""
     return float(
         np.linalg.norm(
             np.diff(stroke, axis=0),
-            axis=1,
+            axis=1
         ).sum()
     )
 
 
 def resample_stroke(
     stroke: NDArray[np.float64],
-    number_of_points: int,
+    number_of_points: int
 ) -> NDArray[np.float64]:
     """Resample a stroke using arc-length interpolation."""
     if number_of_points <= 0:
@@ -78,12 +78,12 @@ def resample_stroke(
         return np.repeat(
             stroke,
             number_of_points,
-            axis=0,
+            axis=0
         )
 
     segment_lengths = np.linalg.norm(
         np.diff(stroke, axis=0),
-        axis=1,
+        axis=1
     )
 
     cumulative_lengths = np.concatenate(([0.0], np.cumsum(segment_lengths)))
@@ -99,13 +99,13 @@ def resample_stroke(
         return np.repeat(
             stroke[:1],
             number_of_points,
-            axis=0,
+            axis=0
         )
 
     target_lengths = np.linspace(
         0.0,
         cumulative_lengths[-1],
-        number_of_points,
+        number_of_points
     )
 
     return np.column_stack(
@@ -119,14 +119,14 @@ def resample_stroke(
                 target_lengths,
                 cumulative_lengths,
                 unique_coordinates[:, 1],
-            ),
+            )
         )
     )
 
 
 def allocate_stroke_points(
     strokes: list[NDArray[np.float64]],
-    total_points: int,
+    total_points: int
 ) -> NDArray[np.int64]:
     """Allocate resampling points while preserving every stroke."""
     if not strokes:
@@ -162,7 +162,7 @@ def allocate_stroke_points(
 
     allocation_order = np.argsort(
         -fractional_remainders,
-        kind="stable",
+        kind="stable"
     )
 
     additional_counts[allocation_order[:unallocated_points]] += 1
@@ -176,7 +176,7 @@ def allocate_stroke_points(
 
 def prepare_character_trajectory(
     strokes: list[NDArray[np.float64]],
-    number_of_points: int = CHARACTER_POINT_COUNT,
+    number_of_points: int = CHARACTER_POINT_COUNT
 ) -> NDArray[np.float32]:
     """Normalize and resample complete character trajectories.
 
@@ -192,7 +192,7 @@ def prepare_character_trajectory(
 
     coordinates = np.concatenate(
         strokes,
-        axis=0,
+        axis=0
     )
 
     if not np.isfinite(coordinates).all():
@@ -212,7 +212,7 @@ def prepare_character_trajectory(
 
     allocations = allocate_stroke_points(
         strokes,
-        number_of_points,
+        number_of_points
     )
 
     features = []
@@ -222,12 +222,12 @@ def prepare_character_trajectory(
 
         resampled = resample_stroke(
             normalized_stroke,
-            int(point_count),
+            int(point_count)
         )
 
         stroke_endings = np.zeros(
             (point_count, 1),
-            dtype=np.float64,
+            dtype=np.float64
         )
 
         stroke_endings[-1, 0] = 1.0
@@ -235,18 +235,18 @@ def prepare_character_trajectory(
         features.append(
             np.concatenate(
                 (resampled, stroke_endings),
-                axis=1,
+                axis=1
             )
         )
 
     trajectory = np.concatenate(
         features,
-        axis=0,
+        axis=0
     ).astype(np.float32)
 
     assert trajectory.shape == (
         number_of_points,
-        3,
+        3
     )
 
     assert np.isfinite(trajectory).all()

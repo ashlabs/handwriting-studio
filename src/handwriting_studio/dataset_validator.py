@@ -27,9 +27,7 @@ class ValidationResult:
         return not self.issues
 
 
-def validate_handwriting_record(
-    record: HandwritingRecord,
-) -> ValidationResult:
+def validate_handwriting_record(record: HandwritingRecord) -> ValidationResult:
     """Validate a decoded handwriting record.
 
     Validation covers structural consistency, numerical values,
@@ -57,7 +55,7 @@ def validate_handwriting_record(
 
     if alignment.ndim != 2 or alignment.shape != (
         drawing.shape[0] if drawing.ndim > 0 else 0,
-        len(text),
+        len(text)
     ):
         issues.add("invalid_alignment_shape")
 
